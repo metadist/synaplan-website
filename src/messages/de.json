@@ -622,6 +622,7 @@
     "pathOpenSourceF2": "Docker-Compose-Setup in Minuten",
     "pathOpenSourceF3": "Lokale KI via Ollama (keine API-Kosten)",
     "pathOpenSourceF4": "Community-Support & GitHub Discussions",
+    "pathOpenSourceF5": "Updates, die Ihre Daten über viele Versionen mitnehmen",
     "pathOpenSourceCta": "Auf GitHub ansehen",
     "pathPlatformTitle": "Plattform",
     "pathPlatformTagline": "Verwaltetes SaaS auf web.synaplan.com",
@@ -729,6 +730,10 @@
       {
         "q": "Kann ich Synaplan selbst hosten?",
         "a": "Ja. Dieselbe Software, ohne Lizenzgebühr. Der Startbefehl steht auf dieser Seite unter „Installieren“."
+      },
+      {
+        "q": "Was passiert mit unseren Daten bei einem Update?",
+        "a": "Sie bleiben. Auf dem eigenen Server stellen Sie eine neuere Version ein und starten sie. Die Daten ziehen von selbst mit, auch wenn Sie viele Versionen überspringen. Ein Modell, das sein Anbieter abgeschaltet hat, wird durch den Nachfolger ersetzt. Auf der gehosteten Plattform machen wir die Updates."
       },
       {
         "q": "Was sind Synaplan-Plugins?",
@@ -2533,6 +2538,10 @@
           "a": "Ja. Repository klonen, `make up` ausführen und http://localhost:5173 öffnen. Die Standardinstallation braucht etwa 4 GB und nutzt ein Cloud-Modell. Lokale KI (Ollama) ist ein extra Profil und etwa 5 GB. Ein lokales Chat-Modell kommt mit etwa 14 GB dazu."
         },
         {
+          "q": "Muss ich jede Version einspielen?",
+          "a": "Nein. Sie können Versionen überspringen: Eine Installation auf 4.2 geht direkt auf 6.1. Beim ersten Start führt der neue Container jede Datenbank-Migration aus, die diese Installation noch nicht kennt. Modelle, die ein Anbieter eingestellt hat, werden durch ihre Nachfolger ersetzt. Chats, Dateien, Vektoren und Einstellungen bleiben. Nach dieser Regel pflegen wir den Code, und daran halten wir uns in den kommenden Jahren. Ein Upgrade geht nur vorwärts, machen Sie deshalb vorher ein Backup."
+        },
+        {
           "q": "Was sind Synaplan-Plugins?",
           "a": "Plugins sind unternehmensspezifische KI-Erweiterungen, die Synaplan mit Ihren bestehenden Geschäftsprozessen verbinden. Beispiele sind SortX (KI-gestütztes Dateimanagement), Marketing-Automatisierung und Dokumenten-Workflows. Sie können vorhandene Plugins nutzen oder ein maßgeschneidertes Plugin in Auftrag geben."
         },
@@ -2755,6 +2764,10 @@
               {
                 "label": "Sitz und Nutzung",
                 "text": "Plattform-Pläne ab 19,95 € im Monat. Die Nutzung der Modelle steht extra auf der Antwort."
+              },
+              {
+                "label": "Updates erhalten Ihre Daten",
+                "text": "Eine neuere Version nimmt die Daten mit, auch wenn Sie viele Versionen überspringen. Ein Modell, das sein Anbieter abgeschaltet hat, wird durch den Nachfolger ersetzt."
               }
             ]
           }
@@ -2786,11 +2799,12 @@
             "id": "T-02",
             "label": "Server",
             "heading": "Auf einem Linux-Server betreiben.",
-            "text": "Ein Linux-Rechner, fertige Programmpakete und eine Webadresse davor. Das Programm aktualisiert sich beim Start.",
+            "text": "Ein Linux-Rechner, fertige Programmpakete und eine Webadresse davor. Für ein Update stellen Sie eine neuere Version ein und starten sie. Die Daten ziehen von selbst mit, auch wenn Sie viele Versionen überspringen.",
             "facts": [
               "ghcr.io/metadist/synaplan",
               "Automatisches TLS via Caddy",
-              "Läuft auf 4 vCPU / 8 GB"
+              "Läuft auf 4 vCPU / 8 GB",
+              "Updates: Daten ziehen mit"
             ]
           },
           {

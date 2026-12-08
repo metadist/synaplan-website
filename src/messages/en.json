@@ -622,6 +622,7 @@
     "pathOpenSourceF2": "Docker Compose setup in minutes",
     "pathOpenSourceF3": "Local AI via Ollama (no API costs)",
     "pathOpenSourceF4": "Community support & GitHub Discussions",
+    "pathOpenSourceF5": "Updates that carry your data across many releases",
     "pathOpenSourceCta": "View on GitHub",
     "pathPlatformTitle": "Platform",
     "pathPlatformTagline": "Managed SaaS at web.synaplan.com",
@@ -729,6 +730,10 @@
       {
         "q": "Can I self-host Synaplan?",
         "a": "Yes. The same software, with no licence fee. The start command is on this page, under Install."
+      },
+      {
+        "q": "What happens to our data when we update?",
+        "a": "It stays. On your own server you set a newer version and start it. The data moves along by itself, also when you skip many versions. A model its provider has switched off is replaced by its successor. On the hosted platform we do the updates."
       },
       {
         "q": "What are Synaplan plugins?",
@@ -2533,6 +2538,10 @@
           "a": "Yes. Clone the repository, run `make up`, and open http://localhost:5173. The standard install is about 4 GB and uses a cloud model. Local AI (Ollama) is an extra profile and about 5 GB. A local chat model adds about 14 GB."
         },
         {
+          "q": "Do I have to install every release?",
+          "a": "No. You can skip releases: an installation on 4.2 goes straight to 6.1. On its first start the new container applies every database migration that installation has not run yet. Models a provider has retired are replaced by their successors, and chats, files, vectors and settings are kept. We maintain the code to that rule and will keep to it in the coming years. An upgrade goes forward, so take a backup first."
+        },
+        {
           "q": "What are Synaplan plugins?",
           "a": "Plugins are company-specific AI extensions that connect Synaplan to your existing business processes. Examples include SortX (AI-powered file management), marketing automation, and document workflows. You can use existing plugins or commission a custom plugin tailored to your company."
         },
@@ -2755,6 +2764,10 @@
               {
                 "label": "Seat and usage",
                 "text": "Platform plans from €19.95 a month. Model usage is shown on the answer, separately."
+              },
+              {
+                "label": "Updates keep your data",
+                "text": "A newer version takes the data along, also when you skip many versions. A model its provider has switched off is replaced by its successor."
               }
             ]
           }
@@ -2786,11 +2799,12 @@
             "id": "T-02",
             "label": "Server",
             "heading": "Run it on one Linux server.",
-            "text": "One Linux computer, ready-made images, and a web address in front. The program updates itself when it starts.",
+            "text": "One Linux computer, ready-made images, and a web address in front. To update, you set a newer version and start it. The data moves along by itself, also when you skip many versions.",
             "facts": [
               "ghcr.io/metadist/synaplan",
               "Automatic TLS via Caddy",
-              "Runs on 4 vCPU / 8 GB"
+              "Runs on 4 vCPU / 8 GB",
+              "Updates keep your data"
             ]
           },
           {
