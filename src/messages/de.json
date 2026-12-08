@@ -733,7 +733,7 @@
       },
       {
         "q": "Was passiert mit unseren Daten bei einem Update?",
-        "a": "Sie bleiben. Auf dem eigenen Server stellen Sie eine neuere Version ein und starten sie. Die Daten ziehen von selbst mit, auch wenn Sie viele Versionen überspringen. Ein Modell, das sein Anbieter abgeschaltet hat, wird durch den Nachfolger ersetzt. Auf der gehosteten Plattform machen wir die Updates."
+        "a": "Sie bleiben. Auf dem eigenen Server stellen Sie eine neuere Version ein und starten sie. Die Daten ziehen von selbst mit, auch wenn Sie viele Versionen überspringen, zum Beispiel von 4.2 direkt auf 6.1. Ein Modell, das sein Anbieter abgeschaltet hat, wird durch den Nachfolger ersetzt. Ein Update geht nur vorwärts, machen Sie deshalb vorher ein Backup. Auf der gehosteten Plattform machen wir die Updates."
       },
       {
         "q": "Was sind Synaplan-Plugins?",
@@ -2536,10 +2536,6 @@
         {
           "q": "Kann ich Synaplan selbst hosten?",
           "a": "Ja. Repository klonen, `make up` ausführen und http://localhost:5173 öffnen. Die Standardinstallation braucht etwa 4 GB und nutzt ein Cloud-Modell. Lokale KI (Ollama) ist ein extra Profil und etwa 5 GB. Ein lokales Chat-Modell kommt mit etwa 14 GB dazu."
-        },
-        {
-          "q": "Muss ich jede Version einspielen?",
-          "a": "Nein. Sie können Versionen überspringen: Eine Installation auf 4.2 geht direkt auf 6.1. Beim ersten Start führt der neue Container jede Datenbank-Migration aus, die diese Installation noch nicht kennt. Modelle, die ein Anbieter eingestellt hat, werden durch ihre Nachfolger ersetzt. Chats, Dateien, Vektoren und Einstellungen bleiben. Nach dieser Regel pflegen wir den Code, und daran halten wir uns in den kommenden Jahren. Ein Upgrade geht nur vorwärts, machen Sie deshalb vorher ein Backup."
         },
         {
           "q": "Was sind Synaplan-Plugins?",

@@ -733,7 +733,7 @@
       },
       {
         "q": "What happens to our data when we update?",
-        "a": "It stays. On your own server you set a newer version and start it. The data moves along by itself, also when you skip many versions. A model its provider has switched off is replaced by its successor. On the hosted platform we do the updates."
+        "a": "It stays. On your own server you set a newer version and start it. The data moves along by itself, also when you skip many versions, for example from 4.2 straight to 6.1. A model its provider has switched off is replaced by its successor. An update goes forward, so take a backup first. On the hosted platform we do the updates."
       },
       {
         "q": "What are Synaplan plugins?",
@@ -2536,10 +2536,6 @@
         {
           "q": "Can I self-host Synaplan?",
           "a": "Yes. Clone the repository, run `make up`, and open http://localhost:5173. The standard install is about 4 GB and uses a cloud model. Local AI (Ollama) is an extra profile and about 5 GB. A local chat model adds about 14 GB."
-        },
-        {
-          "q": "Do I have to install every release?",
-          "a": "No. You can skip releases: an installation on 4.2 goes straight to 6.1. On its first start the new container applies every database migration that installation has not run yet. Models a provider has retired are replaced by their successors, and chats, files, vectors and settings are kept. We maintain the code to that rule and will keep to it in the coming years. An upgrade goes forward, so take a backup first."
         },
         {
           "q": "What are Synaplan plugins?",
