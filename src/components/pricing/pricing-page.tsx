@@ -124,6 +124,7 @@ export function PricingPage() {
     t("pathOpenSourceF2"),
     t("pathOpenSourceF3"),
     t("pathOpenSourceF4"),
+    t("pathOpenSourceF5"),
   ];
 
   const platformFeatures = [
