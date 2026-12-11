@@ -173,7 +173,7 @@
     "ctaTryChat": "Try the AI chat · no login needed"
   },
   "platformPreview": {
-    "titleBarUrl": "app.synaplan.com",
+    "titleBarUrl": "web.synaplan.com",
     "badgeDemo": "Demo",
     "sectionActivity": "Activity",
     "activityHint": "API · rolling",
@@ -456,7 +456,7 @@
     },
     "widget": {
       "title": "Chat Widget",
-      "description": "Integrate a KI chatbot into your website in minutes. GDPR-compliant, starting at €19.95/month."
+      "description": "Integrate a KI chatbot into your website in minutes. GDPR-compliant, part of every platform seat."
     }
   },
   "memoriesSection": {
@@ -606,8 +606,8 @@
     "license": "License"
   },
   "pricingPage": {
-    "metaTitle": "Pricing — Free Open Source, SaaS from €19.95",
-    "metaDescription": "Three ways to use the AI platform: self-host free (open source), managed SaaS from €19.95/month, or enterprise on-premise deployment.",
+    "metaTitle": "Pricing — Free Open Source, Platform Seats from {fromPrice}",
+    "metaDescription": "Three ways to use the AI platform: self-host free (open source), a seat on the managed platform from {fromPrice} a month (EDU, CORE or PRO), or enterprise on-premise deployment.",
     "breadcrumbHome": "Home",
     "breadcrumbPricing": "Pricing",
     "heroEyebrow": "Plans & pricing",
@@ -626,16 +626,15 @@
     "pathOpenSourceCta": "View on GitHub",
     "pathPlatformTitle": "Platform",
     "pathPlatformTagline": "Managed SaaS at web.synaplan.com",
-    "pathPlatformPrice": "€19.95",
     "pathPlatformPriceSub": "/month",
     "pathPlatformFrom": "from",
     "pathPlatformDesc": "Always up-to-date, no infrastructure to manage. Access via web.synaplan.com — ready in seconds.",
-    "pathPlatformF1": "Pro, Team & Business plans",
+    "pathPlatformF1": "Three seats: EDU, CORE and PRO",
     "pathPlatformF2": "Automatic updates & backups",
     "pathPlatformF3": "EU hosting, GDPR-compliant",
     "pathPlatformF4": "Priority support",
-    "pathPlatformCta": "Start now",
-    "pathPlatformSeeAll": "See all plans ↓",
+    "pathPlatformCta": "Choose your seat",
+    "popular": "Popular",
     "pathEnterpriseTitle": "Enterprise",
     "pathEnterpriseTagline": "Deployed on your servers",
     "pathEnterprisePrice": "Custom pricing",
@@ -646,10 +645,35 @@
     "pathEnterpriseF4": "Dedicated support & SLA",
     "pathEnterpriseF5": "Compliance & security review",
     "pathEnterpriseCta": "Contact us",
-    "platformSectionTitle": "Platform plans",
-    "platformSectionSub": "All plans give you access to web.synaplan.com — pick the tier that fits your team size and usage.",
-    "selectPlan": "Select plan",
-    "includedTitle": "Included in every platform plan",
+    "platformSectionTitle": "Three seats on the platform",
+    "platformSectionSub": "Every seat opens web.synaplan.com. The seats differ in the models you can use and in the usage they include.",
+    "seatSentence": "{seatPrices} a month.",
+    "markupSentence": "Models at list price in US dollars plus {markup}, one dollar counted as one euro.",
+    "reloadAuto": "Your budget reloads itself, so you never stop mid-chat.",
+    "reloadOneClick": "When your budget runs low, you reload it with one click.",
+    "vatNote": "Seat prices are per month and include VAT.",
+    "recommended": "Recommended",
+    "seats": {
+      "perMonth": "/month",
+      "vatIncluded": "incl. VAT",
+      "included": "{included} of model usage included in each billing month",
+      "reload": "Reload: {reload} of usage, plus VAT where it applies",
+      "apiKeys": "API keys",
+      "cta": "Choose {seat}",
+      "EDU": {
+        "audience": "For students, learners and light everyday use.",
+        "models": "Fast, inexpensive models"
+      },
+      "CORE": {
+        "audience": "For professionals who work with AI every day.",
+        "models": "Fast models and the strong all-rounders"
+      },
+      "PRO": {
+        "audience": "For power users and developers.",
+        "models": "Every model, including the frontier models"
+      }
+    },
+    "includedTitle": "Included in every seat",
     "includedLead": "Core capabilities you should not have to pay extra for as “add-ons”.",
     "included1": "Multi-model routing — switch models without juggling separate vendor dashboards",
     "included2": "RAG on your documents — semantic search wired into answers",
@@ -658,49 +682,23 @@
     "included5": "Audit-friendly logging — trace what the model used when stakeholders ask",
     "included6": "Open source core — inspect the code and self-host when your security team requires it",
     "faqTitle": "Pricing questions",
-    "faq1Q": "Can I change plans later?",
-    "faq1A": "Yes. Upgrade or downgrade when your team size or workload changes — billing details are handled in your account.",
+    "faqUsageQ": "What does model usage cost?",
+    "faqUsageA": "Models are billed at list price in US dollars plus {markup}, one dollar counted as one euro. Every seat includes usage in each billing month: {seatIncluded}.",
+    "faqReloadQ": "What happens when the included usage is used up?",
+    "faqReloadDefault": "The default reload is {seatReloads} of usage, plus VAT where it applies.",
+    "faqEduQ": "Is EDU only for students?",
+    "faqEduA": "No. Anyone can buy EDU. It is the seat for learning and for light everyday use.",
+    "faq1Q": "Can I change my seat later?",
+    "faq1A": "Yes. You change your seat on the plan page in your account.",
     "faq2Q": "Are taxes included in the price?",
-    "faq2A": "Prices on this page are shown without VAT or local sales tax. The checkout or invoice step applies the correct rate for your country and business status.",
+    "faq2A": "Seat prices include VAT. A reload shows its amount of usage, plus VAT where it applies.",
     "faq3Q": "Is there a free trial?",
     "faq3A": "The open-source edition is free to self-host. On web.synaplan.com you sign up with a paid plan. Friends and partners can ask us for an invitation code to try the platform. For a procurement or security review, chat with us on WhatsApp and we’ll walk through your checklist.",
-    "faq4Q": "What if we outgrow Business?",
+    "faq4Q": "What if we need more than PRO?",
     "faq4A": "For high-volume or regulated environments we offer enterprise-style agreements: custom SLAs, dedicated onboarding, and capacity planning. Contact us and we’ll shape something that fits.",
     "faq5Q": "How is the Enterprise pricing determined?",
     "faq5A": "Pricing is based on infrastructure, desired integrations, and support requirements. Get in touch — we will prepare a tailored quote for you.",
-    "pageFootnote": "Prices shown are indicative for new subscriptions and may change. Feature availability can vary as the product evolves — the in-app billing page is authoritative.",
-    "plans": {
-      "pro": {
-        "name": "Pro",
-        "tagline": "For professionals and lean teams who want full AI capability without enterprise overhead.",
-        "feature1plain": "Chat messages (fair use)",
-        "feature2": "100 images / month",
-        "feature3": "Advanced AI models",
-        "feature4": "Priority support",
-        "feature5": "5 GB storage"
-      },
-      "team": {
-        "name": "Team",
-        "tagline": "For growing teams that share workspaces, prompts, and integrations.",
-        "feature1": "Everything in Pro",
-        "feature2": "500 images / month",
-        "feature3": "Team collaboration",
-        "feature4": "Custom prompts",
-        "feature5": "20 GB storage",
-        "feature6": "API access"
-      },
-      "business": {
-        "name": "Business",
-        "tagline": "For organizations that need maximum capacity, branding control, and committed support.",
-        "feature1": "Everything in Team",
-        "feature2plain": "Image generation (fair use)",
-        "feature3plain": "Video generation (fair use)",
-        "feature4": "White-label widgets",
-        "feature5": "100 GB storage",
-        "feature6": "Dedicated support",
-        "feature7": "SLA guarantee"
-      }
-    }
+    "pageFootnote": "Prices shown are indicative for new subscriptions and may change. Feature availability can vary as the product evolves — the in-app billing page is authoritative."
   },
   "faq": {
     "label": "FAQ",
@@ -779,7 +777,7 @@
   "chatWidget": {
     "hub": {
       "metaTitle": "AI Chatbot Widget for Your Website — GDPR-Compliant",
-      "metaDescription": "Build an AI chatbot for your website in minutes. Grounded in your content — crawled pages, PDFs, FAQs. GDPR-compliant customer service AI from €19.95/month.",
+      "metaDescription": "Build an AI chatbot for your website in minutes. Grounded in your content — crawled pages, PDFs, FAQs. GDPR-compliant customer service AI from {fromPrice}/month.",
       "breadcrumbHome": "Home",
       "breadcrumbChatWidget": "Chat widget",
       "heroTitle": "AI chatbot for your website — grounded in your content",
@@ -788,7 +786,7 @@
       "sectionEmbedP1": "Add a small script snippet or the WordPress plugin, match colors and placement to your layout, and publish. No separate bot stack — the widget uses your Synaplan workspace, including routing and cost controls.",
       "sectionEmbedP2": "Visitors get instant help on opening hours, pricing, downloads, and contact options while your team stays focused on complex cases.",
       "sectionKnowledgeTitle": "Knowledge that matches your business",
-      "sectionKnowledgeP1": "Combine public crawl targets (e.g. /hours, /pricing) with private sources: PDF handbooks, Word quotes, FAQ bullets, and Pro connectors to CRM or your own API for personalized answers.",
+      "sectionKnowledgeP1": "Combine public crawl targets (e.g. /hours, /pricing) with private sources: PDF handbooks, Word quotes, FAQ bullets, and connectors to CRM or your own API for personalized answers.",
       "sectionKnowledgeP2": "You decide what each question type may read — similar to the interactive flow on our homepage: map visitor intents to the right source, swap when content changes.",
       "sectionComplianceTitle": "Built for European expectations",
       "sectionComplianceP1": "Host in the EU, define retention for uploads, and rely on audit-friendly logs when you need to explain what the model saw. Self-host Synaplan when your security team requires full data sovereignty.",
@@ -847,7 +845,7 @@
       "benefit3Title": "Open source, inspectable",
       "benefit3Desc": "No black box — your security team can review what ships. Self-host when required.",
       "docsCtaLabel": "Technical docs & embed guides",
-      "pricingHighlight": "Plans from €19.95/mo for website widgets — scale when traffic grows.",
+      "pricingHighlight": "Seats from {fromPrice} a month. The website widget is included.",
       "demoCaption": "Interactive preview — scripted demo, not live data.",
       "midCtaTitle": "Try it",
       "midCtaLead": "Sign up with a paid plan or an invitation code, or try it via WhatsApp — we cover embed, your knowledge sources, and settings for your website widget."
@@ -891,7 +889,7 @@
       "heroTitle": "Guest questions, consistent answers",
       "heroLead": "Hotels and hosts publish the same facts in many places. The widget pulls from your chosen pages and lists so “breakfast time” and “pet policy” don’t drift between the website, OTA copy, and reception scripts.",
       "section1Title": "What to connect",
-      "section1Body": "Point visitor questions at your rates and policy pages, PDF brochures, and a curated FAQ list for things that change seasonally. For member or loyalty data, use Pro connectors with your CRM rules.",
+      "section1Body": "Point visitor questions at your rates and policy pages, PDF brochures, and a curated FAQ list for things that change seasonally. For member or loyalty data, use connectors with your CRM rules.",
       "section2Title": "Languages and tone",
       "section2Body": "Align the widget with your brand voice in Synaplan and serve international guests with multilingual models — still grounded in your approved text.",
       "section3Title": "Built for guest intents and discovery",
@@ -914,7 +912,7 @@
       "benefit3Title": "One page for your offer",
       "benefit3Desc": "Link from your site so guests see the story and demo in one flow.",
       "bottomCtaTitle": "Add hospitality AI to your site",
-      "bottomCtaLead": "Sign up with a paid plan or an invitation code, connect your official pages, then add Pro connectors when you need them."
+      "bottomCtaLead": "Sign up with a paid plan or an invitation code, connect your official pages, then add connectors when you need them."
     },
     "customers": {
       "metaTitle": "AI Chatbot Customer Stories — Real Deployments",
@@ -2759,7 +2757,7 @@
               },
               {
                 "label": "Seat and usage",
-                "text": "Platform plans from €19.95 a month. Model usage is shown on the answer, separately."
+                "text": "Platform seats from {fromPrice} a month. Model usage is shown on the answer, separately."
               },
               {
                 "label": "Updates keep your data",

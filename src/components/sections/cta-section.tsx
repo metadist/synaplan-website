@@ -44,8 +44,8 @@ export function CTASection() {
             </p>
 
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <a
-                href={LINKS.register}
+              <Link
+                href="/pricing"
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "gap-2 border-transparent bg-white px-8 text-base font-semibold text-brand-700 shadow-xl shadow-black/10 hover:bg-white/95 hover:shadow-2xl"
@@ -53,7 +53,7 @@ export function CTASection() {
               >
                 {tc("startForFree")}
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
               <a
                 href={LINKS.whatsappDE}
                 className={cn(

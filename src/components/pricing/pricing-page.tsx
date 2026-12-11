@@ -4,10 +4,20 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
-import { LINKS, registerUrl } from "@/lib/constants";
+import { LINKS } from "@/lib/constants";
+import {
+  RECOMMENDED_SEAT,
+  SEATS,
+  priceValues,
+  reloadSentenceKey,
+  seatUrl,
+  seatValues,
+  type Seat,
+} from "@/lib/seats";
 import { GithubIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import {
+  ArrowDown,
   ArrowRight,
   Building2,
   Check,
@@ -45,26 +55,23 @@ function Feature({ text, light = false }: { text: string; light?: boolean }) {
   );
 }
 
-// ─── Plan card (Platform sub-tiers) ─────────────────────────────────────────
-function PlanCard({
-  id,
-  name,
-  tagline,
-  price,
-  features,
-  recommended,
-  cta,
-}: {
-  id: "pro" | "team" | "business";
-  name: string;
-  tagline: string;
-  price: string;
-  features: string[];
-  recommended: boolean;
-  cta: string;
-}) {
+// ─── Seat card ───────────────────────────────────────────────────────────────
+/** One seat: who it is for, its price, what it includes, and its start link. */
+function SeatCard({ seat }: { seat: Seat }) {
+  const t = useTranslations("pricingPage");
+  const locale = useLocale();
+  const values = seatValues(seat, locale);
+  const recommended = seat.code === RECOMMENDED_SEAT;
+  const features = [
+    t("seats.included", values),
+    t(`seats.${seat.code}.models`),
+    t("seats.reload", values),
+    t("seats.apiKeys"),
+  ];
+
   return (
     <div
+      data-seat={seat.code}
       className={cn(
         "relative flex flex-col rounded-2xl border p-6 transition-shadow duration-200",
         recommended
@@ -73,21 +80,22 @@ function PlanCard({
       )}
     >
       {recommended && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-600 px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white shadow-sm">
-          Recommended
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-600 px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white shadow-sm">
+          {t("recommended")}
         </span>
       )}
 
       <div className="mb-4">
-        <p className="text-base font-bold text-foreground">{name}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{tagline}</p>
+        <h3 className="text-base font-bold text-foreground">{seat.code}</h3>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t(`seats.${seat.code}.audience`)}</p>
       </div>
 
-      <div className="mb-5 flex items-baseline gap-1">
-        <span className="text-3xl font-bold tracking-tight text-foreground">
-          {price}
-        </span>
-        <span className="text-sm text-muted-foreground">/mo</span>
+      <div className="mb-5">
+        <div className="flex items-baseline gap-1">
+          <span className="text-3xl font-bold tracking-tight text-foreground">{values.price}</span>
+          <span className="text-sm text-muted-foreground">{t("seats.perMonth")}</span>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">{t("seats.vatIncluded")}</p>
       </div>
 
       <ul className="mb-6 flex flex-col gap-2.5 flex-1">
@@ -97,7 +105,7 @@ function PlanCard({
       </ul>
 
       <a
-        href={registerUrl(id)}
+        href={seatUrl(seat.code)}
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
@@ -108,7 +116,7 @@ function PlanCard({
           "w-full justify-center rounded-xl text-sm font-semibold",
         )}
       >
-        {cta}
+        {t("seats.cta", values)}
       </a>
     </div>
   );
@@ -142,55 +150,18 @@ export function PricingPage() {
     t("pathEnterpriseF5"),
   ];
 
-  const plans = [
-    {
-      id: "pro" as const,
-      name: t("plans.pro.name"),
-      tagline: t("plans.pro.tagline"),
-      price: "€19.95",
-      features: [
-        t("plans.pro.feature1plain"),
-        t("plans.pro.feature2"),
-        t("plans.pro.feature3"),
-        t("plans.pro.feature4"),
-        t("plans.pro.feature5"),
-      ],
-      recommended: false,
-      cta: t("selectPlan"),
-    },
-    {
-      id: "team" as const,
-      name: t("plans.team.name"),
-      tagline: t("plans.team.tagline"),
-      price: "€49.95",
-      features: [
-        t("plans.team.feature1"),
-        t("plans.team.feature2"),
-        t("plans.team.feature3"),
-        t("plans.team.feature4"),
-        t("plans.team.feature5"),
-        t("plans.team.feature6"),
-      ],
-      recommended: true,
-      cta: t("selectPlan"),
-    },
-    {
-      id: "business" as const,
-      name: t("plans.business.name"),
-      tagline: t("plans.business.tagline"),
-      price: "€99.95",
-      features: [
-        t("plans.business.feature1"),
-        t("plans.business.feature2plain"),
-        t("plans.business.feature3plain"),
-        t("plans.business.feature4"),
-        t("plans.business.feature5"),
-        t("plans.business.feature6"),
-        t("plans.business.feature7"),
-      ],
-      recommended: false,
-      cta: t("selectPlan"),
-    },
+  const prices = priceValues(locale);
+  const reloadSentence = t(reloadSentenceKey());
+
+  const faqs = [
+    { q: t("faqUsageQ"), a: t("faqUsageA", prices) },
+    { q: t("faqReloadQ"), a: `${reloadSentence} ${t("faqReloadDefault", prices)}` },
+    { q: t("faq2Q"), a: t("faq2A") },
+    { q: t("faqEduQ"), a: t("faqEduA") },
+    { q: t("faq1Q"), a: t("faq1A") },
+    { q: t("faq3Q"), a: t("faq3A") },
+    { q: t("faq4Q"), a: t("faq4A") },
+    { q: t("faq5Q"), a: t("faq5A") },
   ];
 
   return (
@@ -265,7 +236,7 @@ export function PricingPage() {
           {/* Platform — featured */}
           <div className="relative flex flex-col rounded-2xl border-2 border-brand-500 bg-[var(--mc-ink-3)] p-7 shadow-xl ring-1 ring-brand-500/20">
             <div className="absolute -top-3.5 left-7 rounded-full bg-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white shadow">
-              Popular
+              {t("popular")}
             </div>
             <div className="mb-5 flex size-10 items-center justify-center rounded-xl bg-brand-100">
               <Globe className="size-5 text-brand-700" />
@@ -277,7 +248,7 @@ export function PricingPage() {
             <div className="my-4 flex items-baseline gap-1.5">
               <span className="text-xs font-medium text-muted-foreground">{t("pathPlatformFrom")}</span>
               <span className="text-4xl font-bold tracking-tight text-foreground">
-                {t("pathPlatformPrice")}
+                {prices.fromPrice}
               </span>
               <span className="text-sm text-muted-foreground">{t("pathPlatformPriceSub")}</span>
             </div>
@@ -289,26 +260,16 @@ export function PricingPage() {
                 <Feature key={f} text={f} />
               ))}
             </ul>
-            <div className="flex flex-col gap-2">
-              <a
-                href={LINKS.web}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ size: "sm" }),
-                  "btn-figma-primary w-full justify-center gap-1.5 rounded-xl border-0 text-white shadow-none hover:opacity-95 font-semibold",
-                )}
-              >
-                {t("pathPlatformCta")}
-                <ArrowRight className="size-3.5" />
-              </a>
-              <a
-                href="#platform-plans"
-                className="text-center text-xs font-medium text-brand-600 hover:underline"
-              >
-                {t("pathPlatformSeeAll")}
-              </a>
-            </div>
+            <a
+              href="#platform-plans"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "btn-figma-primary w-full justify-center gap-1.5 rounded-xl border-0 text-white shadow-none hover:opacity-95 font-semibold",
+              )}
+            >
+              {t("pathPlatformCta")}
+              <ArrowDown className="size-3.5" />
+            </a>
           </div>
 
           {/* Enterprise */}
@@ -355,27 +316,34 @@ export function PricingPage() {
           </div>
         </motion.div>
 
-        {/* ── Platform plan details ───────────────────────────────────────── */}
-        <motion.section id="platform-plans" {...fadeUp}>
-          <div className="mb-8 text-center">
+        {/* ── The three seats ─────────────────────────────────────────────── */}
+        <motion.section id="platform-plans" className="scroll-mt-24" {...fadeUp}>
+          <div className="mb-10 text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
               {t("platformSectionTitle")}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
               {t("platformSectionSub")}
             </p>
+            <p className="mt-5 text-lg font-semibold text-foreground md:text-xl">
+              {t("seatSentence", prices)}
+            </p>
+            <p className="mt-1.5 text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              {t("markupSentence", prices)} {reloadSentence}
+            </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3">
-            {plans.map((plan) => (
-              <PlanCard key={plan.id} {...plan} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {SEATS.map((seat) => (
+              <SeatCard key={seat.code} seat={seat} />
             ))}
           </div>
-          <p className="mt-5 text-center text-xs text-muted-foreground/60">
+          <p className="mt-5 text-center text-sm text-muted-foreground">{t("vatNote")}</p>
+          <p className="mt-2 text-center text-xs text-muted-foreground/60">
             {t("pageFootnote")}
           </p>
         </motion.section>
 
-        {/* ── Included in every platform plan ────────────────────────────── */}
+        {/* ── Included in every seat ─────────────────────────────────────── */}
         <motion.section {...fadeUp}>
           <div className="rounded-2xl border border-[rgb(196_197_215/0.35)] bg-white/80 p-8 md:p-10">
             <div className="mb-8 text-center">
@@ -403,8 +371,8 @@ export function PricingPage() {
             <h2 className="text-xl font-bold text-foreground md:text-2xl">{t("faqTitle")}</h2>
           </div>
           <div className="mx-auto max-w-2xl divide-y divide-[rgb(196_197_215/0.3)]">
-            {(["faq1","faq2","faq3","faq4","faq5"] as const).map((key) => (
-              <FaqItem key={key} q={t(`${key}Q`)} a={t(`${key}A`)} />
+            {faqs.map((faq) => (
+              <FaqItem key={faq.q} q={faq.q} a={faq.a} />
             ))}
           </div>
         </motion.section>

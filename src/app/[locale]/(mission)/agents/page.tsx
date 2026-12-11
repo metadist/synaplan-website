@@ -53,7 +53,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
         locale={locale}
         title={t("cta.title")}
         text={t("cta.text")}
-        primary={{ label: t("cta.primary"), href: LINKS.web, external: true }}
+        primary={{ label: t("cta.primary"), href: "/pricing" }}
         secondary={{ label: t("cta.secondary"), href: LINKS.docs, external: true, newTab: true }}
       />
     </>

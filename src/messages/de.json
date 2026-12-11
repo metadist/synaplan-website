@@ -173,7 +173,7 @@
     "ctaTryChat": "KI-Chat ausprobieren · ohne Login"
   },
   "platformPreview": {
-    "titleBarUrl": "app.synaplan.com",
+    "titleBarUrl": "web.synaplan.com",
     "badgeDemo": "Demo",
     "sectionActivity": "Aktivität",
     "activityHint": "API · laufend",
@@ -456,7 +456,7 @@
     },
     "widget": {
       "title": "Chat-Widget",
-      "description": "Integrieren Sie einen KI-Chatbot in Ihre Website in Minuten. DSGVO-konform, ab 19,95 €/Monat."
+      "description": "Integrieren Sie einen KI-Chatbot in Ihre Website in Minuten. DSGVO-konform, in jedem Plattform-Sitz enthalten."
     }
   },
   "memoriesSection": {
@@ -606,8 +606,8 @@
     "license": "Lizenz"
   },
   "pricingPage": {
-    "metaTitle": "Preise — Kostenlos Open Source, SaaS ab 19,95 €",
-    "metaDescription": "Drei Wege, die KI-Plattform zu nutzen: selbst hosten (kostenlos, Open Source), verwaltete SaaS ab 19,95 €/Monat oder Enterprise On-Premise.",
+    "metaTitle": "Preise — Kostenlos Open Source, Plattform-Sitze ab {fromPrice}",
+    "metaDescription": "Drei Wege, die KI-Plattform zu nutzen: selbst hosten (kostenlos, Open Source), ein Sitz auf der verwalteten Plattform ab {fromPrice} im Monat (EDU, CORE oder PRO) oder Enterprise On-Premise.",
     "breadcrumbHome": "Startseite",
     "breadcrumbPricing": "Preise",
     "heroEyebrow": "Pläne & Preise",
@@ -626,16 +626,15 @@
     "pathOpenSourceCta": "Auf GitHub ansehen",
     "pathPlatformTitle": "Plattform",
     "pathPlatformTagline": "Verwaltetes SaaS auf web.synaplan.com",
-    "pathPlatformPrice": "€19,95",
     "pathPlatformPriceSub": "/Monat",
     "pathPlatformFrom": "ab",
     "pathPlatformDesc": "Immer aktuell, keine Infrastruktur nötig. Zugriff über web.synaplan.com — in Sekunden startklar.",
-    "pathPlatformF1": "Pro-, Team- und Business-Tarife",
+    "pathPlatformF1": "Drei Sitze: EDU, CORE und PRO",
     "pathPlatformF2": "Automatische Updates & Backups",
     "pathPlatformF3": "EU-Hosting, DSGVO-konform",
     "pathPlatformF4": "Prioritäts-Support",
-    "pathPlatformCta": "Jetzt starten",
-    "pathPlatformSeeAll": "Alle Tarife ansehen ↓",
+    "pathPlatformCta": "Sitz wählen",
+    "popular": "Beliebt",
     "pathEnterpriseTitle": "Enterprise",
     "pathEnterpriseTagline": "Auf Ihren Servern betrieben",
     "pathEnterprisePrice": "Individueller Preis",
@@ -646,10 +645,35 @@
     "pathEnterpriseF4": "Dedizierter Support & SLA",
     "pathEnterpriseF5": "Compliance- & Sicherheits-Review",
     "pathEnterpriseCta": "Kontakt aufnehmen",
-    "platformSectionTitle": "Plattform-Tarife",
-    "platformSectionSub": "Alle Tarife geben Zugriff auf web.synaplan.com — wählen Sie den passenden Tarif für Ihre Teamgröße und Nutzung.",
-    "selectPlan": "Plan wählen",
-    "includedTitle": "In jedem Plattform-Tarif enthalten",
+    "platformSectionTitle": "Drei Sitze auf der Plattform",
+    "platformSectionSub": "Jeder Sitz öffnet web.synaplan.com. Die Sitze unterscheiden sich in den Modellen, die Sie nutzen können, und in der enthaltenen Nutzung.",
+    "seatSentence": "{seatPrices} im Monat.",
+    "markupSentence": "Modelle zum Listenpreis in US-Dollar plus {markup}, ein Dollar zählt als ein Euro.",
+    "reloadAuto": "Ihr Budget lädt sich von selbst nach, damit Sie nie mitten im Chat stehen bleiben.",
+    "reloadOneClick": "Geht Ihr Budget zur Neige, laden Sie es mit einem Klick nach.",
+    "vatNote": "Die Preise der Sitze gelten pro Monat und enthalten die Mehrwertsteuer.",
+    "recommended": "Empfohlen",
+    "seats": {
+      "perMonth": "/Monat",
+      "vatIncluded": "inkl. MwSt.",
+      "included": "{included} Modellnutzung in jedem Abrechnungsmonat enthalten",
+      "reload": "Nachladen: {reload} Nutzung, zzgl. MwSt., soweit sie anfällt",
+      "apiKeys": "API-Schlüssel",
+      "cta": "{seat} wählen",
+      "EDU": {
+        "audience": "Für Studierende, Lernende und die leichte Nutzung im Alltag.",
+        "models": "Schnelle, günstige Modelle"
+      },
+      "CORE": {
+        "audience": "Für alle, die beruflich jeden Tag mit KI arbeiten.",
+        "models": "Schnelle Modelle und die starken Allrounder"
+      },
+      "PRO": {
+        "audience": "Für Power-User und Entwickler.",
+        "models": "Alle Modelle, auch die Spitzenmodelle"
+      }
+    },
+    "includedTitle": "In jedem Sitz enthalten",
     "includedLead": "Kernfunktionen, die Sie nicht als teure Zusatzmodule kaufen sollten.",
     "included1": "Multi-Model-Routing — Modelle wechseln ohne fünf Vendor-Oberflächen",
     "included2": "RAG auf Ihren Dokumenten — semantische Suche in den Antworten",
@@ -658,49 +682,23 @@
     "included5": "Audit-freundliche Logs — nachvollziehbar, was das Modell genutzt hat",
     "included6": "Open-Source-Kern — Code einsehbar, bei Bedarf selbst gehostet",
     "faqTitle": "Fragen zu Preisen & Tarifen",
-    "faq1Q": "Kann ich den Tarif später wechseln?",
-    "faq1A": "Ja. Upgrade oder Downgrade, wenn Teamgröße oder Auslastung sich ändern — Abrechnung erfolgt in Ihrem Konto.",
+    "faqUsageQ": "Was kostet die Nutzung der Modelle?",
+    "faqUsageA": "Modelle werden zum Listenpreis in US-Dollar plus {markup} abgerechnet, ein Dollar zählt als ein Euro. Jeder Sitz enthält in jedem Abrechnungsmonat Nutzung: {seatIncluded}.",
+    "faqReloadQ": "Was passiert, wenn die enthaltene Nutzung verbraucht ist?",
+    "faqReloadDefault": "Der Standardbetrag beim Nachladen: {seatReloads} Nutzung, zzgl. MwSt., soweit sie anfällt.",
+    "faqEduQ": "Ist EDU nur für Studierende?",
+    "faqEduA": "Nein. Jeder kann EDU kaufen. Es ist der Sitz zum Lernen und für die leichte Nutzung im Alltag.",
+    "faq1Q": "Kann ich den Sitz später wechseln?",
+    "faq1A": "Ja. Sie wechseln den Sitz auf der Tarifseite in Ihrem Konto.",
     "faq2Q": "Sind Steuern im Preis enthalten?",
-    "faq2A": "Die hier gezeigten Preise verstehen sich ohne MwSt. oder lokale Umsatzsteuer. Beim Checkout bzw. auf der Rechnung wird der passende Satz für Land und Unternehmensstatus ausgewiesen.",
+    "faq2A": "Die Preise der Sitze enthalten die Mehrwertsteuer. Beim Nachladen steht der Betrag der Nutzung, zzgl. MwSt., soweit sie anfällt.",
     "faq3Q": "Gibt es eine kostenlose Testphase?",
     "faq3A": "Die Open-Source-Ausgabe können Sie kostenlos selbst hosten. Auf web.synaplan.com registrieren Sie sich mit einem kostenpflichtigen Tarif. Freunde und Partner können einen Einladungscode anfragen, um die Plattform zu testen. Für Security- oder Einkaufs-Reviews chatten Sie mit uns via WhatsApp.",
-    "faq4Q": "Was, wenn wir über Business hinauswachsen?",
+    "faq4Q": "Was, wenn PRO nicht mehr reicht?",
     "faq4A": "Für hohe Volumina oder regulierte Umgebungen gibt es Enterprise-Vereinbarungen: individuelle SLAs, Onboarding und Kapazitätsplanung. Sprechen Sie uns an.",
     "faq5Q": "Was kostet die Enterprise-Installation?",
     "faq5A": "Der Preis richtet sich nach Infrastruktur, gewuenschten Integrationen und individuellem Supportbedarf. Nehmen Sie Kontakt auf - wir erstellen Ihnen ein masgeschneidertes Angebot.",
-    "pageFootnote": "Preise sind Richtwerte für neue Abos und können sich ändern. Der Funktionsumfang entwickelt sich weiter — maßgeblich ist die Abrechnung in der App.",
-    "plans": {
-      "pro": {
-        "name": "Pro",
-        "tagline": "Für Profis und schlanke Teams — volle KI-Leistung ohne Enterprise-Overhead.",
-        "feature1plain": "Chat-Nachrichten (Fair Use)",
-        "feature2": "100 Bilder / Monat",
-        "feature3": "Erweiterte KI-Modelle",
-        "feature4": "Priorisierter Support",
-        "feature5": "5 GB Speicher"
-      },
-      "team": {
-        "name": "Team",
-        "tagline": "Für wachsende Teams mit gemeinsamen Workspaces, Prompts und Integrationen.",
-        "feature1": "Alles aus Pro",
-        "feature2": "500 Bilder / Monat",
-        "feature3": "Team-Zusammenarbeit",
-        "feature4": "Eigene Prompts",
-        "feature5": "20 GB Speicher",
-        "feature6": "API-Zugang"
-      },
-      "business": {
-        "name": "Business",
-        "tagline": "Für Organisationen mit hohen Kapazitäten, Branding-Kontrolle und verbindlichem Support.",
-        "feature1": "Alles aus Team",
-        "feature2plain": "Bildgenerierung (Fair Use)",
-        "feature3plain": "Videogenerierung (Fair Use)",
-        "feature4": "White-Label-Widgets",
-        "feature5": "100 GB Speicher",
-        "feature6": "Dedizierter Support",
-        "feature7": "SLA-Garantie"
-      }
-    }
+    "pageFootnote": "Preise sind Richtwerte für neue Abos und können sich ändern. Der Funktionsumfang entwickelt sich weiter — maßgeblich ist die Abrechnung in der App."
   },
   "faq": {
     "label": "FAQ",
@@ -779,7 +777,7 @@
   "chatWidget": {
     "hub": {
       "metaTitle": "KI-Chatbot für Ihre Website — DSGVO-konformer Kundenservice",
-      "metaDescription": "KI-Chatbot für Ihre Website in Minuten erstellen. Fundiert auf Ihren Inhalten — Seiten, PDFs, FAQs. DSGVO-konformer KI-Kundenservice ab 19,95 €/Monat.",
+      "metaDescription": "KI-Chatbot für Ihre Website in Minuten erstellen. Fundiert auf Ihren Inhalten — Seiten, PDFs, FAQs. DSGVO-konformer KI-Kundenservice ab {fromPrice}/Monat.",
       "breadcrumbHome": "Start",
       "breadcrumbChatWidget": "Chat-Widget",
       "heroTitle": "KI-Chatbot für Ihre Website — fundiert auf Ihren Inhalten",
@@ -788,7 +786,7 @@
       "sectionEmbedP1": "Einbindung per Snippet oder WordPress-Plugin, Farben und Position an Layout anpassen und veröffentlichen — ohne separaten Bot-Stack; das Widget nutzt Ihren Synaplan-Workspace inkl. Routing und Kostenkontrolle.",
       "sectionEmbedP2": "Besucher erhalten Hilfe zu Öffnungszeiten, Preisen, Downloads und Kontakt — Ihr Team konzentriert sich auf komplexe Fälle.",
       "sectionKnowledgeTitle": "Wissen, das zum Betrieb passt",
-      "sectionKnowledgeP1": "Öffentliche Crawl-Ziele (z. B. /zeiten, /preise) mit privaten Quellen kombinieren: PDF-Handbücher, Word-Angebote, FAQ-Listen und mit Pro CRM oder eigene APIs für personalisierte Antworten.",
+      "sectionKnowledgeP1": "Öffentliche Crawl-Ziele (z. B. /zeiten, /preise) mit privaten Quellen kombinieren: PDF-Handbücher, Word-Angebote, FAQ-Listen und über Connectoren CRM oder eigene APIs für personalisierte Antworten.",
       "sectionKnowledgeP2": "Sie steuern, welche Intent-Typen was lesen dürfen — ähnlich dem interaktiven Flow auf der Startseite: Fragen den passenden Quellen zuordnen und bei Content-Änderungen anpassen.",
       "sectionComplianceTitle": "Für europäische Erwartungen gebaut",
       "sectionComplianceP1": "Hosting in der EU, Aufbewahrung für Uploads definieren und nachvollziehbare Logs, wenn Sie erklären müssen, was das Modell gesehen hat. Synaplan bei Bedarf selbst hosten, wenn Ihre Security volle Datensouveränität verlangt.",
@@ -847,7 +845,7 @@
       "benefit3Title": "Open Source, prüfbar",
       "benefit3Desc": "Keine Blackbox — Security kann reviewen. Bei Bedarf selbst hosten.",
       "docsCtaLabel": "Technische Doku & Embed-Guides",
-      "pricingHighlight": "Tarife ab 19,95 €/Monat fürs Website-Widget — skalieren wenn Traffic wächst.",
+      "pricingHighlight": "Sitze ab {fromPrice} im Monat. Das Website-Widget ist enthalten.",
       "demoCaption": "Interaktive Vorschau — Demo-Skript, keine Live-Daten.",
       "midCtaTitle": "Jetzt ausprobieren",
       "midCtaLead": "Mit einem Tarif oder Einladungscode starten oder direkt via WhatsApp ausprobieren — Einbindung, Ihre Wissensquellen und die Einstellungen für Ihr Website-Widget."
@@ -891,7 +889,7 @@
       "heroTitle": "Gästefragen, konsistente Antworten",
       "heroLead": "Hotels und Gastgeber:innen pflegen Fakten an vielen Stellen. Das Widget zieht aus gewählten Seiten und Listen, damit Frühstückszeiten und Haustierregeln nicht zwischen Website, OTA und Rezeption auseinanderlaufen.",
       "section1Title": "Was anbinden",
-      "section1Body": "Fragen auf Preis- und Policy-Seiten, PDFs und saisonal gepflegte FAQ-Listen lenken. Für Treue- oder Mitgliedsdaten Pro-Connectoren mit CRM-Regeln nutzen.",
+      "section1Body": "Fragen auf Preis- und Policy-Seiten, PDFs und saisonal gepflegte FAQ-Listen lenken. Für Treue- oder Mitgliedsdaten Connectoren mit CRM-Regeln nutzen.",
       "section2Title": "Sprache und Ton",
       "section2Body": "Stimmen Sie Stimme und Markenauftritt in Synaplan ab und bedienen Sie internationale Gäste mit mehrsprachigen Modellen — weiterhin auf freigegebenen Texten.",
       "section3Title": "Für Gäste-Intents und Auffindbarkeit",
@@ -914,7 +912,7 @@
       "benefit3Title": "Ein Angebot auf einer Seite",
       "benefit3Desc": "Verlinken Sie von Ihrer Website — Gäste sehen Nutzen und Demo in einem Ablauf.",
       "bottomCtaTitle": "Hospitality-KI auf der Website",
-      "bottomCtaLead": "Mit einem Tarif oder Einladungscode starten, offizielle Seiten anbinden — Pro-Connectoren bei Bedarf nachziehen."
+      "bottomCtaLead": "Mit einem Tarif oder Einladungscode starten, offizielle Seiten anbinden — Connectoren bei Bedarf nachziehen."
     },
     "customers": {
       "metaTitle": "KI-Chatbot Kundenbeispiele — Echte Einsätze",
@@ -2759,7 +2757,7 @@
               },
               {
                 "label": "Sitz und Nutzung",
-                "text": "Plattform-Pläne ab 19,95 € im Monat. Die Nutzung der Modelle steht extra auf der Antwort."
+                "text": "Plattform-Sitze ab {fromPrice} im Monat. Die Nutzung der Modelle steht extra auf der Antwort."
               },
               {
                 "label": "Updates erhalten Ihre Daten",

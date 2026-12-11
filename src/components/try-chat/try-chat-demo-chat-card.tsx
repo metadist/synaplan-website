@@ -252,15 +252,15 @@ export function TryChatDemoChatCard({
               {t("ctaWeb")}
               <ArrowUpRight className="size-4" />
             </a>
-            <a
-              href={LINKS.register}
+            <Link
+              href="/pricing"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "rounded-xl",
               )}
             >
               {t("ctaRegister")}
-            </a>
+            </Link>
           </div>
           <p className="mt-4 text-xs text-[#747686]">
             <Link
