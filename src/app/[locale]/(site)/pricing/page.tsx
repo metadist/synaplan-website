@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PricingPage } from "@/components/pricing/pricing-page";
 import { alternateLanguageUrls, canonicalUrl } from "@/lib/seo";
 import { buildBreadcrumbSchema, buildPricingFaqSchema, buildProductPricingSchema, SITE_URL } from "@/lib/jsonld";
+import { priceValues } from "@/lib/seats";
 
 export const dynamic = "force-static";
 
@@ -15,9 +16,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pricingPage" });
-  const title = t("metaTitle");
-  const description = t("metaDescription");
-  const isDE = locale === "de";
+  const title = t("metaTitle", priceValues(locale));
+  const description = t("metaDescription", priceValues(locale));
   return {
     title,
     description,
@@ -49,33 +49,20 @@ export default async function PricingRoutePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const isDE = locale === "de";
+  const t = await getTranslations({ locale, namespace: "pricingPage" });
   const pageUrl = canonicalUrl(locale, PATH);
-
-  const offers = isDE
-    ? [
-        { name: "Open Source", description: "Kostenlos, selbst gehostet via GitHub", price: "0" },
-        { name: "Pro", description: "Verwaltetes SaaS auf web.synaplan.com", price: "19.95" },
-        { name: "Team", description: "Team-Zusammenarbeit und API-Zugang", price: "49.95" },
-        { name: "Business", description: "White-Label, Fair-Use-Medien, dedizierter Support", price: "99.95" },
-        { name: "Enterprise", description: "On-Premise-Deployment auf Ihrer Infrastruktur", price: "0", priceSpecification: "custom" },
-      ]
-    : [
-        { name: "Open Source", description: "Free, self-hosted via GitHub", price: "0" },
-        { name: "Pro", description: "Managed SaaS on web.synaplan.com", price: "19.95" },
-        { name: "Team", description: "Team collaboration and API access", price: "49.95" },
-        { name: "Business", description: "White-label, fair-use media, dedicated support", price: "99.95" },
-        { name: "Enterprise", description: "On-premise deployment on your infrastructure", price: "0", priceSpecification: "custom" },
-      ];
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      buildProductPricingSchema(locale, offers),
+      buildProductPricingSchema(locale, {
+        openSource: { name: t("pathOpenSourceTitle"), description: t("pathOpenSourceTagline") },
+        seatDescription: (code) => t(`seats.${code}.audience`),
+      }),
       buildPricingFaqSchema(locale),
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: isDE ? "Preise" : "Pricing", url: pageUrl },
+        { name: t("breadcrumbHome"), url: SITE_URL },
+        { name: t("breadcrumbPricing"), url: pageUrl },
       ]),
     ],
   };

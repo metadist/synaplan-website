@@ -54,8 +54,8 @@ export function HeroSection() {
               </p>
 
               <div className="mt-8 flex w-full min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
-                <a
-                  href={LINKS.web}
+                <Link
+                  href="/pricing"
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "btn-figma-primary h-auto min-h-11 w-full gap-2 whitespace-normal rounded-xl border-0 px-6 text-base text-white sm:w-auto sm:px-8",
@@ -63,7 +63,7 @@ export function HeroSection() {
                 >
                   {t("common.startForFree")}
                   <ArrowRight className="size-4 shrink-0" />
-                </a>
+                </Link>
                 <a
                   href={LINKS.whatsappDE}
                   className={cn(

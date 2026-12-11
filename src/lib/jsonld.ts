@@ -8,6 +8,7 @@
  */
 
 import { storeLinksFor } from "@/lib/constants";
+import { SEATS, formatEuro, lowestSeatPrice, type SeatCode } from "@/lib/seats";
 
 export const SITE_URL = "https://www.synaplan.com";
 
@@ -60,6 +61,22 @@ export const PUBLISHER = {
     availableLanguage: ["German", "English"],
   },
 };
+
+// ─── Seat offers ─────────────────────────────────────────────────────────────
+
+/**
+ * One schema.org Offer per seat. The price comes from the seat data, so a
+ * page cannot publish an amount of its own.
+ */
+function seatOffers(describe: (code: SeatCode) => string) {
+  return SEATS.map((seat) => ({
+    "@type": "Offer",
+    name: seat.code,
+    description: describe(seat.code),
+    price: String(seat.monthlyPrice),
+    priceCurrency: "EUR",
+  }));
+}
 
 // ─── Global schemas (injected in layout) ────────────────────────────────────
 
@@ -145,14 +162,11 @@ export function buildSoftwareAppSchema(locale: string) {
         priceCurrency: "EUR",
         description: "Self-hosted, free forever",
       },
-      {
-        "@type": "Offer",
-        name: "Chat Widget",
-        price: "19.95",
-        priceCurrency: "EUR",
-        billingIncrement: "monthly",
-        description: "Managed chat widget for websites",
-      },
+      ...seatOffers(() =>
+        locale === "de"
+          ? "Sitz auf der gehosteten Plattform, Preis pro Monat"
+          : "Seat on the hosted platform, price per month",
+      ),
     ],
     author: { "@id": "https://metadist.de/#organization" },
     publisher: { "@id": "https://metadist.de/#organization" },
@@ -211,6 +225,38 @@ export function buildServiceSchema({ name, description, url, locale }: ServiceSc
     provider: { "@id": "https://metadist.de/#organization" },
     serviceType: "AI Software Service",
     areaServed: ["DE", "AT", "CH", "EU"],
+  };
+}
+
+/**
+ * Schema.org Service for /solutions/chat-widget. It carries the one price
+ * offer of that page: the cheapest seat, because the widget is part of every
+ * seat.
+ */
+export function buildChatWidgetServiceSchema(locale: string, pageUrl: string) {
+  const isDE = locale === "de";
+  const fromPrice = formatEuro(lowestSeatPrice(), locale);
+  return {
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: isDE ? "KI Chatbot & Chat-Widget für Websites" : "AI Chatbot & Chat Widget for Websites",
+    alternateName: isDE
+      ? ["KI Kundenservice", "Chatbot Website", "DSGVO Chatbot"]
+      : ["AI customer service", "website chatbot", "GDPR chatbot"],
+    description: isDE
+      ? `Einbettbarer KI-Chatbot für Websites. DSGVO-konform, RAG auf Ihren Dokumenten, White-Label-Design, ab ${fromPrice}/Monat.`
+      : `Embeddable AI chatbot for websites. GDPR-compliant, RAG on your documents, white-label design, from ${fromPrice}/month.`,
+    url: pageUrl,
+    inLanguage: isDE ? "de-DE" : "en-US",
+    provider: { "@id": "https://metadist.de/#organization" },
+    serviceType: "AI Chatbot Service",
+    areaServed: ["DE", "AT", "CH", "EU"],
+    offers: {
+      "@type": "Offer",
+      price: String(lowestSeatPrice()),
+      priceCurrency: "EUR",
+      description: isDE ? "Monatliches Abonnement, jederzeit kündbar" : "Monthly subscription, cancel anytime",
+    },
   };
 }
 
@@ -376,15 +422,16 @@ export function buildBlogSchema(locale: string) {
 /** FAQPage for /pricing — enables FAQ rich results on the pricing page */
 export function buildPricingFaqSchema(locale: string) {
   const isDE = locale === "de";
+  const fromPrice = formatEuro(lowestSeatPrice(), locale);
   const items = isDE
     ? [
         {
           q: "Ist Synaplan wirklich kostenlos?",
-          a: "Die Open-Source-Version von Synaplan ist komplett kostenlos. Du kannst sie von GitHub herunterladen und auf deiner eigenen Infrastruktur betreiben. Für das verwaltete Chat-Widget auf web.synaplan.com fallen ab 19,95 €/Monat Kosten an.",
+          a: `Die Open-Source-Version von Synaplan ist komplett kostenlos. Du kannst sie von GitHub herunterladen und auf deiner eigenen Infrastruktur betreiben. Für das verwaltete Chat-Widget auf web.synaplan.com fallen ab ${fromPrice}/Monat Kosten an.`,
         },
         {
           q: "Was kostet das Chat-Widget?",
-          a: "Das Synaplan Chat-Widget für Websites ist ab 19,95 €/Monat erhältlich. Der Preis beinhaltet Hosting, Updates und Support. Es gibt keine versteckten Kosten — das Abonnement ist monatlich kündbar.",
+          a: `Das Synaplan Chat-Widget für Websites ist ab ${fromPrice}/Monat erhältlich. Der Preis beinhaltet Hosting, Updates und Support. Modellnutzung über das hinaus, was der Sitz enthält, wird extra berechnet. Das Abonnement ist monatlich kündbar.`,
         },
         {
           q: "Gibt es eine kostenlose Testphase?",
@@ -402,11 +449,11 @@ export function buildPricingFaqSchema(locale: string) {
     : [
         {
           q: "Is Synaplan really free?",
-          a: "The open-source version of Synaplan is completely free. You can download it from GitHub and run it on your own infrastructure. The managed chat widget on web.synaplan.com starts at €19.95/month.",
+          a: `The open-source version of Synaplan is completely free. You can download it from GitHub and run it on your own infrastructure. The managed chat widget on web.synaplan.com starts at ${fromPrice}/month.`,
         },
         {
           q: "How much does the chat widget cost?",
-          a: "The Synaplan chat widget for websites starts at €19.95/month. The price includes hosting, updates and support. No hidden costs — cancel anytime.",
+          a: `The Synaplan chat widget for websites starts at ${fromPrice}/month. The price includes hosting, updates and support. Model usage beyond what the seat includes is billed separately. Cancel anytime.`,
         },
         {
           q: "Is there a free trial?",
@@ -436,20 +483,24 @@ export function buildPricingFaqSchema(locale: string) {
 
 // ─── Pricing ─────────────────────────────────────────────────────────────────
 
-type PricingOffer = {
-  name: string;
-  description: string;
-  price: string;
-  priceCurrency?: string;
-  priceSpecification?: string;
+/** The words of the pricing offers. The amounts come from the seat data. */
+type PricingCopy = {
+  /** The free, self-hosted way to use Synaplan. */
+  openSource: { name: string; description: string };
+  /** One line on who a seat is for. */
+  seatDescription: (code: SeatCode) => string;
 };
 
-/** Schema.org Product with Offer array — enables pricing rich results in Google */
-export function buildProductPricingSchema(
-  locale: string,
-  offers: PricingOffer[],
-) {
+/**
+ * Schema.org Product with one Offer for open source and one per seat.
+ * Enterprise has no public price, so it is not published as an offer.
+ */
+export function buildProductPricingSchema(locale: string, copy: PricingCopy) {
   const url = locale === "de" ? `${SITE_URL}/de/pricing` : `${SITE_URL}/pricing`;
+  const offers = [
+    { "@type": "Offer", ...copy.openSource, price: "0", priceCurrency: "EUR" },
+    ...seatOffers(copy.seatDescription),
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -462,12 +513,8 @@ export function buildProductPricingSchema(
     url,
     brand: { "@id": "https://metadist.de/#organization" },
     manufacturer: { "@id": "https://metadist.de/#organization" },
-    offers: offers.map((o) => ({
-      "@type": "Offer",
-      name: o.name,
-      description: o.description,
-      price: o.price,
-      priceCurrency: o.priceCurrency ?? "EUR",
+    offers: offers.map((offer) => ({
+      ...offer,
       availability: "https://schema.org/InStock",
       url,
       seller: { "@id": "https://metadist.de/#organization" },

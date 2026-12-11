@@ -147,13 +147,13 @@ export async function DevelopersHubPage({ locale }: { locale: string }) {
 
       {/* Bottom CTAs */}
       <div className="mx-auto mt-10 flex max-w-xl flex-col items-center justify-center gap-4 sm:flex-row">
-        <a
-          href={LINKS.web}
+        <Link
+          href="/pricing"
           className="btn-figma-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgb(0_44_146/0.35)] sm:w-auto"
         >
           {t("ctaTertiary")}
           <ArrowRight className="size-4" />
-        </a>
+        </Link>
         <a
           href={LINKS.github}
           target="_blank"

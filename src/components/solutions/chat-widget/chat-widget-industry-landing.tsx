@@ -52,13 +52,13 @@ export function ChatWidgetIndustryLanding({ slug }: { slug: IndustrySlug }) {
                 {t(`${p}landingCtaHint`)}
               </p>
               <div className="mt-8 flex w-full flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
-                <a
-                  href={LINKS.web}
+                <Link
+                  href="/pricing"
                   className="btn-figma-primary inline-flex h-12 items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgb(0_44_146/0.35)]"
                 >
                   {tc("startForFree")}
                   <ArrowRight className="size-4" />
-                </a>
+                </Link>
                 <a
                   href={LINKS.whatsappDE}
                   className="inline-flex h-12 items-center justify-center rounded-xl border-0 bg-soft-accent px-8 text-base font-bold text-[#002c92] transition-colors hover:bg-soft-accent-hover"
@@ -195,13 +195,13 @@ export function ChatWidgetIndustryLanding({ slug }: { slug: IndustrySlug }) {
             </h2>
             <p className="max-w-lg text-muted-foreground">{t(`${p}bottomCtaLead`)}</p>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={LINKS.web}
+              <Link
+                href="/pricing"
                 className="btn-figma-primary inline-flex h-11 items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white"
               >
                 {tc("startForFree")}
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
               <Link
                 href="/solutions/chat-widget"
                 className="inline-flex h-11 items-center justify-center rounded-xl border border-[#002c92]/25 bg-white px-8 text-sm font-semibold text-[#002c92] hover:bg-[#002c92]/5"
