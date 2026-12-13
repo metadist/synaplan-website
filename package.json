@@ -30,7 +30,7 @@
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "motion": "^12.38.0",
+    "motion": "^15.0.0",
     "lucide-react": "^1.23.0",
     "matter-js": "^0.20.0",
     "next": "16.5.1",
@@ -56,11 +56,11 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.0.1",
     "dotenv": "^18.0.0",
-    "eslint": "^9",
+    "eslint": "^10.0.0",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^7.0.0",
-    "vitest": "^4.1.9"
+    "vitest": "^5.0.0"
   }
 }
