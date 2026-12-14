@@ -1124,7 +1124,7 @@
     "pageSubtitle": "Die Bedingungen für die Nutzung des gehosteten Synaplan-Dienstes unter synaplan.com und der offiziellen Synaplan-Apps. Synaplan ist Open-Source-Software und unter der Apache-Lizenz 2.0 lizenziert.",
     "badge": "Apache-2.0 Open Source",
     "breadcrumbHome": "Startseite",
-    "lastUpdated": "Zuletzt aktualisiert: 25. Oktober 2026",
+    "lastUpdated": "Zuletzt aktualisiert: 14. Dezember 2026",
     "linkPrivacy": "Zur Datenschutzerklärung",
     "linkImprint": "Zum Impressum",
     "sections": [
@@ -1168,6 +1168,10 @@
         "title": "Abonnements und Zahlungen",
         "body": [
           "Auf web.synaplan.com ist ein Konto ein kostenpflichtiger Tarif oder ein Einladungscode, den wir Freunden und Partnern auf Anfrage ausstellen, wenn sie die Plattform testen möchten. Die Open-Source-Software bleibt unter der Apache-Lizenz 2.0 kostenlos selbst zu hosten. Kostenpflichtige Abonnements schalten die Nutzung und Funktionen des gewählten Tarifs frei.",
+          "Im Web verkaufen wir die Seats EDU, CORE und PRO als Monatsabonnements. Der Preis eines Seats enthält die Umsatzsteuer. Er umfasst den Zugang zur Plattform und ein Nutzungsbudget für jeden Abrechnungsmonat. Was ein Seat enthält und welche KI-Modelle er erreicht, sehen Sie auf der Preisseite und vor dem Kauf. Das enthaltene Budget beginnt mit jedem Abrechnungsmonat neu; ein nicht genutzter Teil wird nicht übertragen.",
+          "Jede KI-Anfrage wird zum Listenpreis des Anbieters für das genutzte Modell zuzüglich 2,5 % von Ihrem Budget abgezogen. Die Preise der Anbieter sind in US-Dollar angegeben; ein US-Dollar wird als ein Euro gerechnet.",
+          "Ist Ihr Budget aufgebraucht, können Sie es mit einem Betrag Ihrer Wahl aufladen, in ganzen Euro von 10 € bis 200 €. Eine Aufladung wird als „X € Nutzung, zuzüglich Umsatzsteuer, soweit sie anfällt“ berechnet und erhöht Ihr Budget um X €. Aufgeladenes Guthaben bleibt erhalten, bis es verbraucht ist. Wenn Sie in Ihrem Konto die automatische Aufladung einschalten, wird der gewählte Betrag immer dann von der für Ihr Abonnement hinterlegten Zahlungsart abgebucht, wenn noch etwa 1 € Budget übrig ist, auch mehrmals im selben Monat. Sie können sie jederzeit in Ihrem Konto ausschalten. Aufladungen gibt es nur für Abonnements, die im Web gekauft wurden.",
+          "Tarife, die wir nicht mehr verkaufen, etwa die früheren Tarife Pro, Team und Business, behalten ihren Preis und ihre enthaltene Nutzung, solange das Abonnement läuft.",
           "In den mobilen Apps werden Abonnements über Ihr App-Store-Konto verkauft und abgerechnet und dort verwaltet oder gekündigt. Im Web werden Abonnements über unsere Website abgewickelt. Der jeweils geltende Preis, Steuern und Abrechnungsbedingungen werden Ihnen vor dem Kauf angezeigt."
         ]
       },
