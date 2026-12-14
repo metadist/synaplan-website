@@ -1124,7 +1124,7 @@
     "pageSubtitle": "The terms for using the Synaplan hosted service at synaplan.com and the official Synaplan mobile apps. Synaplan is open-source software, licensed under the Apache License 2.0.",
     "badge": "Apache-2.0 Open Source",
     "breadcrumbHome": "Home",
-    "lastUpdated": "Last updated: 25 October 2026",
+    "lastUpdated": "Last updated: 14 December 2026",
     "linkPrivacy": "View Privacy Policy",
     "linkImprint": "View Imprint",
     "sections": [
@@ -1168,6 +1168,10 @@
         "title": "Subscriptions and payments",
         "body": [
           "On web.synaplan.com an account is a paid plan, or an invitation code we issue on request to friends and partners who want to try the platform. The open-source software remains free to self-host under the Apache License 2.0. Paid subscriptions unlock the usage and features of the plan you choose.",
+          "On the web we sell the seats EDU, CORE and PRO as monthly subscriptions. The price of a seat includes VAT. It covers access to the platform and a usage budget for each billing month. What a seat includes, and which AI models it reaches, is shown on the pricing page and at the point of purchase. The included budget starts again when the billing month turns; an unused part does not carry over.",
+          "Each AI request is charged against your budget at the provider's list price for the model used, plus 2.5%. Provider prices are in US dollars, and one US dollar is counted as one euro.",
+          "When your budget is used up, you can reload it with an amount you choose, in whole euros from €10 to €200. A reload is invoiced as \"€X of usage, plus VAT where it applies\" and adds €X to your budget. Reloaded credit stays until it is used. If you turn on automatic reload in your account, the amount you chose is charged to the payment method saved for your subscription whenever about €1 of budget is left, also within the same month. You can turn it off at any time in your account. Reloads are available for subscriptions bought on the web only.",
+          "Plans we no longer sell, such as the earlier Pro, Team and Business plans, keep their price and their included usage for as long as the subscription runs.",
           "In the mobile apps, subscriptions are sold and billed through your app store account and are managed or cancelled there. On the web, subscriptions are handled through our website. The applicable price, taxes and billing terms are shown to you at the point of purchase."
         ]
       },
