@@ -1,0 +1,117 @@
+/**
+ * The seats sold on the hosted platform.
+ *
+ * This is the one file of the website that holds a price. The pricing page,
+ * the page metadata, and the structured data read their amounts from here.
+ * The words around the amounts live in the message files, which carry
+ * placeholders such as `{fromPrice}` and are filled by `priceValues()` and
+ * `seatValues()`.
+ */
+
+import { LINKS } from "@/lib/constants";
+
+export const SEAT_CODES = ["EDU", "CORE", "PRO"] as const;
+
+export type SeatCode = (typeof SEAT_CODES)[number];
+
+export type Seat = {
+  code: SeatCode;
+  /** Price of the seat for one month, in euros, VAT included. */
+  monthlyPrice: number;
+  /** Model usage that is part of the seat in each billing month, in euros. */
+  includedUsage: number;
+  /** Amount of one reload unless the person picks another, in euros of usage. */
+  defaultReload: number;
+};
+
+export const SEATS: readonly Seat[] = [
+  { code: "EDU", monthlyPrice: 10, includedUsage: 3, defaultReload: 10 },
+  { code: "CORE", monthlyPrice: 30, includedUsage: 10, defaultReload: 30 },
+  { code: "PRO", monthlyPrice: 50, includedUsage: 20, defaultReload: 50 },
+];
+
+/** The seat that the pricing page marks as recommended. */
+export const RECOMMENDED_SEAT: SeatCode = "CORE";
+
+/** What is added to the list price of a model, in percent. */
+export const USAGE_MARKUP_PERCENT = 2.5;
+
+/**
+ * Which reload sentence the site shows.
+ *
+ * `false`: "you reload it with one click" (`pricingPage.reloadOneClick`).
+ * `true`: "your budget reloads itself" (`pricingPage.reloadAuto`).
+ *
+ * Set it to `true` on the day the platform reloads a budget by itself.
+ */
+export const AUTO_RELOAD_LIVE = false;
+
+export type ReloadSentenceKey = "reloadAuto" | "reloadOneClick";
+
+/** The message key of the reload sentence that is true today. */
+export function reloadSentenceKey(autoReloadLive: boolean = AUTO_RELOAD_LIVE): ReloadSentenceKey {
+  return autoReloadLive ? "reloadAuto" : "reloadOneClick";
+}
+
+/** The start page of the hosted app with that seat chosen. */
+export function seatUrl(code: SeatCode): string {
+  return `${LINKS.web}start?plan=${code}`;
+}
+
+/** The price of the cheapest seat, for every "from" text. */
+export function lowestSeatPrice(): number {
+  return Math.min(...SEATS.map((seat) => seat.monthlyPrice));
+}
+
+/** A space that keeps a number and its unit on one line. */
+const NO_BREAK_SPACE = "\u00a0";
+
+/**
+ * An amount in euros the way the language writes it: "€10" in English and
+ * "10 €" in German. Written by hand so that the server and the browser
+ * always agree on the same characters.
+ */
+export function formatEuro(amount: number, locale: string): string {
+  const digits = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+  return locale.startsWith("de") ? `${digits.replace(".", ",")}${NO_BREAK_SPACE}€` : `€${digits}`;
+}
+
+/** A percentage the way the language writes it: "2.5%" and "2,5 %". */
+export function formatPercent(value: number, locale: string): string {
+  return locale.startsWith("de") ? `${String(value).replace(".", ",")}${NO_BREAK_SPACE}%` : `${value}%`;
+}
+
+/** "EDU €10, CORE €30, PRO €50": one amount of every seat, in seat order. */
+function perSeat(amountOf: (seat: Seat) => number, locale: string): string {
+  return SEATS.map((seat) => `${seat.code} ${formatEuro(amountOf(seat), locale)}`).join(", ");
+}
+
+/** The values of the price placeholders that are the same on every page. */
+export function priceValues(locale: string) {
+  return {
+    fromPrice: formatEuro(lowestSeatPrice(), locale),
+    seatPrices: perSeat((seat) => seat.monthlyPrice, locale),
+    seatIncluded: perSeat((seat) => seat.includedUsage, locale),
+    seatReloads: perSeat((seat) => seat.defaultReload, locale),
+    markup: formatPercent(USAGE_MARKUP_PERCENT, locale),
+  };
+}
+
+/** The values of the placeholders of one seat card. */
+export function seatValues(seat: Seat, locale: string) {
+  return {
+    seat: seat.code,
+    price: formatEuro(seat.monthlyPrice, locale),
+    included: formatEuro(seat.includedUsage, locale),
+    reload: formatEuro(seat.defaultReload, locale),
+  };
+}
+
+/**
+ * Fills the price placeholders of a text that a page reads as raw data, where
+ * the translator does not fill them.
+ */
+export function fillPrices(text: string, locale: string): string {
+  const values: Record<string, string> = priceValues(locale);
+  return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => values[name] ?? placeholder);
+}

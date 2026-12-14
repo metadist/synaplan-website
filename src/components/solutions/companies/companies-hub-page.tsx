@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SolutionArticleShell } from "@/components/solutions/solution-article-shell";
+import { Link } from "@/i18n/navigation";
 import { LINKS, USE_CASES, trustCenterUrl } from "@/lib/constants";
 import {
   ArrowRight,
@@ -52,13 +53,13 @@ export async function CompaniesHubPage({ locale }: { locale: string }) {
           {t("heroLead")}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
-            href={LINKS.register}
+          <Link
+            href="/pricing"
             className="btn-figma-primary inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgb(0_44_146/0.35)] sm:w-auto"
           >
             {t("ctaPrimary")}
             <ArrowRight className="size-4" />
-          </a>
+          </Link>
           <a
             href={LINKS.whatsappDE}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#002c92]/25 bg-soft-accent px-8 text-base font-semibold text-[#002c92] transition-colors hover:bg-soft-accent-hover sm:w-auto"
@@ -166,13 +167,13 @@ export async function CompaniesHubPage({ locale }: { locale: string }) {
           {t("ctaBannerBody")}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
-            href={LINKS.web}
+          <Link
+            href="/pricing"
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-8 text-base font-bold text-[#002c92] transition-opacity hover:opacity-90 sm:w-auto"
           >
             {tc("startForFree")}
             <ArrowRight className="size-4" />
-          </a>
+          </Link>
           <a
             href={LINKS.whatsappDE}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/30 px-8 text-base font-medium text-white transition-colors hover:bg-white/10 sm:w-auto"

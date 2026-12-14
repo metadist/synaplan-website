@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ChatWidgetHubLanding } from "@/components/solutions/chat-widget/chat-widget-hub-landing";
+import { priceValues } from "@/lib/seats";
 
 export async function ChatWidgetHubPage({ locale }: { locale: string }) {
   setRequestLocale(locale);
@@ -23,7 +24,7 @@ export async function ChatWidgetHubPage({ locale }: { locale: string }) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: t("hub.heroTitle"),
-    description: t("hub.metaDescription"),
+    description: t("hub.metaDescription", priceValues(locale)),
     serviceType: "AI chat widget for websites",
     provider: {
       "@type": "Organization",
@@ -33,13 +34,6 @@ export async function ChatWidgetHubPage({ locale }: { locale: string }) {
     areaServed: {
       "@type": "Place",
       name: "European Union",
-    },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "EUR",
-      price: "19.95",
-      description: t("hub.pricingHighlight"),
-      url: "https://www.synaplan.com",
     },
   };
 

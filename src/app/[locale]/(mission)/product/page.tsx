@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { missionMetadata, missionPageJsonLd } from "@/lib/mission-seo";
 import { FeaturePanel, IdCardGrid, PageHero, type PanelSection } from "@/components/mission/sub-page";
 import { LaunchCta } from "@/components/mission/home-sections";
+import { fillPrices } from "@/lib/seats";
 
 const PATH = "/product";
 
@@ -20,7 +21,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const t = await getTranslations({ locale, namespace: "mission.pages.product" });
   const tm = await getTranslations({ locale, namespace: "mission.meta.product" });
   const inventory = t.raw("inventory") as Inventory[];
-  const sections = t.raw("sections") as PanelSection[];
+  // The sections are read as raw data, so their price placeholders are filled here.
+  const sections = (t.raw("sections") as PanelSection[]).map((section) => ({
+    ...section,
+    items: section.items.map((item) => ({ ...item, text: fillPrices(item.text, locale) })),
+  }));
 
   return (
     <>

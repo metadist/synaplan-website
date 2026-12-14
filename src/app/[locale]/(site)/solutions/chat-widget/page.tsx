@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChatWidgetHubPage } from "@/components/solutions/chat-widget/hub-page";
 import { alternateLanguageUrls, canonicalUrl } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/jsonld";
+import { buildBreadcrumbSchema, buildChatWidgetServiceSchema, SITE_URL } from "@/lib/jsonld";
 
 export const dynamic = "force-static";
 
@@ -68,28 +68,7 @@ export default async function ChatWidgetSolutionPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        name: isDE ? "KI Chatbot & Chat-Widget für Websites" : "AI Chatbot & Chat Widget for Websites",
-        alternateName: isDE
-          ? ["KI Kundenservice", "Chatbot Website", "DSGVO Chatbot"]
-          : ["AI customer service", "website chatbot", "GDPR chatbot"],
-        description: isDE
-          ? "Einbettbarer KI-Chatbot für Websites. DSGVO-konform, RAG auf Ihren Dokumenten, White-Label-Design, ab €19,95/Monat."
-          : "Embeddable AI chatbot for websites. GDPR-compliant, RAG on your documents, white-label design, from €19.95/month.",
-        url: pageUrl,
-        inLanguage: isDE ? "de-DE" : "en-US",
-        provider: { "@id": "https://metadist.de/#organization" },
-        serviceType: "AI Chatbot Service",
-        areaServed: ["DE", "AT", "CH", "EU"],
-        offers: {
-          "@type": "Offer",
-          price: "19.95",
-          priceCurrency: "EUR",
-          description: isDE ? "Monatliches Abonnement, jederzeit kündbar" : "Monthly subscription, cancel anytime",
-        },
-      },
+      buildChatWidgetServiceSchema(locale, pageUrl),
       buildBreadcrumbSchema([
         { name: isDE ? "Startseite" : "Home", url: SITE_URL },
         { name: isDE ? "Lösungen" : "Solutions", url: `${SITE_URL}${isDE ? "/de" : ""}/solutions` },

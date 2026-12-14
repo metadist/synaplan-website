@@ -10,7 +10,6 @@ import {
 import { ArrowRight, Send, Bot, User, MoreVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LINKS } from "@/lib/constants";
 import { useMotionPerformance } from "@/contexts/motion-performance-context";
 import { cn } from "@/lib/utils";
 
@@ -213,8 +212,8 @@ export function ChatWidgetPreview() {
         </div>
 
         <div className="shrink-0 border-t border-[rgb(196_197_215/0.1)] bg-chat-input-bg p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-          <a
-            href={LINKS.register}
+          <Link
+            href="/pricing"
             aria-label={t("inputCta")}
             title={t("inputCta")}
             className="flex items-center justify-between gap-3 rounded-xl border border-[rgb(196_197_215/0.2)] bg-white px-4 py-2.5 transition-colors hover:border-[#002c92]/40 hover:bg-[#002c92]/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002c92]/35 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-[#4f74e3]/50 dark:hover:bg-zinc-700/60"
@@ -223,7 +222,7 @@ export function ChatWidgetPreview() {
               {t("placeholder")}
             </span>
             <Send className="size-[18px] shrink-0 text-[#434654]/60" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -9,7 +9,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Link } from "@/i18n/navigation";
 import { LINKS } from "@/lib/constants";
+import { priceValues } from "@/lib/seats";
 import { FloatingOrbs } from "@/components/interactive/floating-orbs";
 import { ChatWidgetLandingDemo } from "@/components/solutions/chat-widget/chat-widget-landing-demo";
 import { ChatWidgetHubUseCaseCards } from "@/components/solutions/chat-widget/hub-use-case-cards";
@@ -32,6 +34,7 @@ const stepNums = [1, 2, 3, 4] as const;
 export function ChatWidgetHubLanding() {
   const t = useTranslations("chatWidget");
   const tc = useTranslations("common");
+  const locale = useLocale();
 
   return (
     <div className="relative">
@@ -56,16 +59,16 @@ export function ChatWidgetHubLanding() {
                 {t("hub.heroLead")}
               </p>
               <p className="mt-3 max-w-xl rounded-2xl border border-[#002c92]/15 bg-[#002c92]/[0.04] px-4 py-3 text-center text-sm font-medium text-[#002c92] lg:text-left">
-                {t("hub.pricingHighlight")}
+                {t("hub.pricingHighlight", priceValues(locale))}
               </p>
               <div className="mt-8 flex w-full flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
-                <a
-                  href={LINKS.web}
+                <Link
+                  href="/pricing"
                   className="btn-figma-primary inline-flex h-12 items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white shadow-[0_14px_40px_-12px_rgb(0_44_146/0.35)]"
                 >
                   {tc("startForFree")}
                   <ArrowRight className="size-4" />
-                </a>
+                </Link>
                 <a
                   href={LINKS.whatsappDE}
                   className="inline-flex h-12 items-center justify-center rounded-xl border-0 bg-soft-accent px-8 text-base font-bold text-[#002c92] transition-colors hover:bg-soft-accent-hover"
@@ -248,13 +251,13 @@ export function ChatWidgetHubLanding() {
             </h2>
             <p className="mt-2 text-muted-foreground">{t("hub.midCtaLead")}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={LINKS.web}
+              <Link
+                href="/pricing"
                 className="btn-figma-primary inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border-0 px-6 text-sm font-semibold text-white sm:flex-initial"
               >
                 {tc("startForFree")}
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
               <a
                 href={LINKS.whatsappDE}
                 className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-soft-accent px-6 text-sm font-bold text-[#002c92] hover:bg-soft-accent-hover sm:flex-initial"
@@ -318,13 +321,13 @@ export function ChatWidgetHubLanding() {
             </h2>
             <p className="max-w-lg text-muted-foreground">{t("hub.bottomCtaLead")}</p>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href={LINKS.web}
+              <Link
+                href="/pricing"
                 className="btn-figma-primary inline-flex h-11 items-center justify-center gap-2 rounded-xl border-0 px-8 text-base font-medium text-white"
               >
                 {tc("startForFree")}
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
               <a
                 href={LINKS.whatsappDE}
                 className="inline-flex h-11 items-center justify-center rounded-xl border-0 bg-soft-accent px-8 text-base font-semibold text-[#002c92] transition-colors hover:bg-soft-accent-hover"

@@ -218,15 +218,15 @@ export function Header() {
                   </div>
                 </div>
               </div>
-              <a
-                href={LINKS.register}
+              <Link
+                href="/pricing"
                 className={cn(
                   buttonVariants({ size: "sm" }),
                   "btn-figma-primary rounded-lg border-0 px-5 text-white shadow-none hover:opacity-95"
                 )}
               >
                 {t("common.startForFree")}
-              </a>
+              </Link>
             </div>
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -333,12 +333,12 @@ export function Header() {
                     ))}
                   </div>
                   <div className="flex flex-col gap-2 pt-4 border-t border-border">
-                    <a
-                      href={LINKS.register}
+                    <Link
+                      href="/pricing"
                       className={cn(buttonVariants(), "w-full")}
                     >
                       {t("common.startForFree")}
-                    </a>
+                    </Link>
                     <div className="flex gap-2">
                       <a
                         href={LINKS.whatsappDE}
