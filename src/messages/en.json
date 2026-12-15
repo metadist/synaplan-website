@@ -3057,11 +3057,11 @@
       },
       "partnerOffer": {
         "metaTitle": "AI for systems integrators — Become a Synaplan partner",
-        "metaDescription": "Become a Synaplan partner. You sell AI for your customers' cloud, email, and website: rollout, integration, and operations. Ask now.",
+        "metaDescription": "Become a Synaplan partner. 30% on support contracts, 15% on integration, no commission on tokens. AI for your customers' cloud, email, and website.",
         "eyebrow": "AI FOR SYSTEMS INTEGRATORS",
         "title": "Become a Synaplan partner now.",
-        "lead": "You are a systems integrator and not a partner yet. Synaplan is the AI you offer on your customers' cloud, in their email, and on their website. You bill the rollout, the integration, and operations yourself.",
-        "note": "Open source under Apache 2.0 · Run it yourself or use the hosted platform · Choose the model",
+        "lead": "You are a systems integrator and not a partner yet. You sell AI for cloud, email, and the website. You earn 30% on support contracts and 15% on integration. Nothing on tokens.",
+        "note": "Open source under Apache 2.0 · Access to the partner area and the partner channel · No commission on tokens",
         "ctaPartner": "Become a Synaplan partner",
         "ctaProject": "Bring a first customer project",
         "mailPartnerSubject": "Partner conversation about Synaplan",
@@ -3069,20 +3069,48 @@
         "mailQuestionSubject": "Question for Synaplan",
         "mailBody": "Company:\nContact:\nWhat we already look after for customers:\nA typical task:\n",
         "earnNum": "01",
-        "earnTitle": "How you earn",
+        "earnTitle": "What you earn",
         "earn": [
           {
-            "id": "PRJ",
-            "name": "Once, in the project",
-            "text": "You scope the need, set up the pilot, connect the source, and train the team."
+            "id": "Support",
+            "name": "30%",
+            "text": "Commission on support contracts for as long as the contract runs."
           },
           {
-            "id": "OPS",
-            "name": "Regularly, in operations",
-            "text": "You offer updates, support, cost control, and quality checks as an ongoing service."
+            "id": "Integration",
+            "name": "15%",
+            "text": "Commission on integration work, meaning advice and consulting."
+          },
+          {
+            "id": "Tokens",
+            "name": "0%",
+            "text": "There is no commission on model usage."
           }
         ],
-        "examplesNum": "02",
+        "priceNum": "02",
+        "priceTitle": "Prices for installations",
+        "prices": [
+          {
+            "id": "Installation",
+            "name": "€990",
+            "text": "Per year. That includes 50 seats."
+          },
+          {
+            "id": "Cluster",
+            "name": "€1,990",
+            "text": "Per year, up to 1,000 seats."
+          },
+          {
+            "id": "Above that",
+            "name": "€3.95",
+            "text": "Per seat and year as the basis above 1,000 seats. The price is agreed each year."
+          }
+        ],
+        "distributorTitle": "Are you a distributor with your own partner network?",
+        "distributorText": "That earns 50% commission. Write to us.",
+        "distributorCta": "Ask as a distributor",
+        "mailDistributorSubject": "Become a distributor",
+        "examplesNum": "03",
         "examplesTitle": "What you can offer a customer",
         "examplesNote": "Examples of an offer, not customer references.",
         "examples": [
@@ -3102,32 +3130,32 @@
             "text": "The same questions about delivery and returns reach the service team. You put the chat widget on a test page. It goes live after they sign it off."
           }
         ],
-        "modelsNum": "03",
+        "modelsNum": "04",
         "modelsTitle": "Ways to work together",
         "models": [
           {
             "id": "INT",
-            "name": "Integration and operations",
-            "text": "You invoice consulting, setup, training, and care yourself. Who runs the platform is decided in the project."
+            "name": "Partner",
+            "text": "30% on support contracts for as long as the contract runs. 15% on advice and integration."
           },
           {
-            "id": "REF",
-            "name": "Referral",
-            "text": "Your customer can take a Synaplan subscription directly. Whether a share comes back to you is a separate conversation."
+            "id": "DIS",
+            "name": "Distributor",
+            "text": "You have your own partner network. That earns 50% commission. Write to us."
           },
           {
-            "id": "RES",
-            "name": "Resale",
-            "text": "You bundle the platform with your own services and invoice your customer. Contract and data protection are agreed for that case."
+            "id": "TOK",
+            "name": "Tokens",
+            "text": "There is no commission on model usage. Installations use the yearly prices above."
           }
         ],
-        "sidesNum": "04",
+        "sidesNum": "05",
         "sidesTitle": "What each side brings",
         "youName": "Your firm",
         "youText": "You know your customers' systems and how they work. You lead the project and agree what care you will provide.",
         "weName": "Synaplan",
         "weText": "We provide the open platform and the connections. In the conversation we agree the demo, where it runs, and who answers a product question.",
-        "stepsNum": "05",
+        "stepsNum": "06",
         "stepsTitle": "From the first conversation to a customer offer",
         "steps": [
           {
@@ -3146,7 +3174,7 @@
             "text": "You write a pilot offer with the checks both sides will use to accept it."
           }
         ],
-        "offerNum": "06",
+        "offerNum": "07",
         "offerTitle": "An offer in four parts",
         "offer": [
           {
@@ -3170,7 +3198,7 @@
             "text": "Updates, tests, and an agreed support scope. Hosting and model costs are separate lines in the offer."
           }
         ],
-        "faqNum": "07",
+        "faqNum": "08",
         "faqTitle": "Common questions",
         "faq": [
           {
@@ -3183,14 +3211,14 @@
           },
           {
             "q": "Is there a commission?",
-            "a": "A commission is not part of the open-source licence. If you want to refer subscriptions or resell services, talk to us about it."
+            "a": "Yes. 30% on support contracts for as long as the contract runs. 15% on advice and integration. No commission on tokens. Distributors with their own partner network earn 50%."
           },
           {
             "q": "Can I start without a named customer?",
             "a": "Yes. A typical task from your customer work is enough for the first conversation."
           }
         ],
-        "practiceNum": "08",
+        "practiceNum": "09",
         "practiceTitle": "What we talk about with partners",
         "practiceLead": "This becomes the section “Synaplan in practice”. Until those articles exist, send us the question directly.",
         "practice": [

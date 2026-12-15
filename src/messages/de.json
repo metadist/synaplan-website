@@ -3057,11 +3057,11 @@
       },
       "partnerOffer": {
         "metaTitle": "KI für Systemhäuser — Jetzt Synaplan-Partner werden",
-        "metaDescription": "Werden Sie Synaplan-Partner. Sie verkaufen KI für die Cloud, die E-Mail und die Website Ihrer Kunden: Einführung, Integration und Betrieb. Jetzt anfragen.",
+        "metaDescription": "Werden Sie Synaplan-Partner. 30 % auf Supportverträge, 15 % auf Integration, keine Provision auf Tokens. KI für Cloud, E-Mail und Website Ihrer Kunden.",
         "eyebrow": "KI FÜR SYSTEMHÄUSER",
         "title": "Jetzt Synaplan-Partner werden.",
-        "lead": "Sie sind ein Systemhaus und noch kein Partner. Synaplan ist die KI, die Sie Ihren Kunden auf deren Cloud, in der E-Mail und auf der Website anbieten. Sie rechnen Einführung, Integration und Betrieb selbst ab.",
-        "note": "Open Source unter Apache 2.0 · Selbst betreiben oder gehostet nutzen · Modell frei wählen",
+        "lead": "Sie sind ein Systemhaus und noch kein Partner. Sie verkaufen KI für Cloud, E-Mail und Website. Dafür gibt es 30 % auf Supportverträge und 15 % auf Integration. Auf Tokens gibt es nichts.",
+        "note": "Open Source unter Apache 2.0 · Zugang zum Partnerbereich und zum Partnerkanal · Keine Provision auf Tokens",
         "ctaPartner": "Jetzt Synaplan-Partner werden",
         "ctaProject": "Erstes Kundenprojekt anfragen",
         "mailPartnerSubject": "Partnergespräch zu Synaplan",
@@ -3069,20 +3069,48 @@
         "mailQuestionSubject": "Frage an Synaplan",
         "mailBody": "Firma:\nAnsprechpartner:\nWas wir Kunden heute betreuen:\nEine typische Aufgabe:\n",
         "earnNum": "01",
-        "earnTitle": "Womit Sie Geld verdienen",
+        "earnTitle": "Was Sie bekommen",
         "earn": [
           {
-            "id": "PRJ",
-            "name": "Einmalig im Projekt",
-            "text": "Sie ermitteln den Bedarf, richten den Pilot ein, binden die Datenquelle an und schulen das Team."
+            "id": "Support",
+            "name": "30 %",
+            "text": "Provision auf Supportverträge, solange der Vertrag läuft."
           },
           {
-            "id": "OPS",
-            "name": "Regelmäßig im Betrieb",
-            "text": "Sie bieten Updates, Support, Kostenkontrolle und Qualitätstests als laufende Leistung an."
+            "id": "Integration",
+            "name": "15 %",
+            "text": "Provision auf Integrationsaufträge, also Beratung und Consulting."
+          },
+          {
+            "id": "Tokens",
+            "name": "0 %",
+            "text": "Auf den Verbrauch der Modelle gibt es keine Provision."
           }
         ],
-        "examplesNum": "02",
+        "priceNum": "02",
+        "priceTitle": "Preise für Installationen",
+        "prices": [
+          {
+            "id": "Installation",
+            "name": "990 €",
+            "text": "Pro Jahr. Darin sind 50 Plätze enthalten."
+          },
+          {
+            "id": "Cluster",
+            "name": "1.990 €",
+            "text": "Pro Jahr, bis 1.000 Plätze."
+          },
+          {
+            "id": "Darüber",
+            "name": "3,95 €",
+            "text": "Pro Platz und Jahr als Grundlage, wenn es mehr als 1.000 Plätze sind. Der Preis wird jährlich vereinbart."
+          }
+        ],
+        "distributorTitle": "Sie sind Distributor mit eigenem Partnernetzwerk?",
+        "distributorText": "Dafür gibt es 50 % Provision. Schreiben Sie uns.",
+        "distributorCta": "Als Distributor anfragen",
+        "mailDistributorSubject": "Distributor werden",
+        "examplesNum": "03",
         "examplesTitle": "Was Sie einem Kunden anbieten können",
         "examplesNote": "Beispiele für ein Angebot, keine Kundenreferenzen.",
         "examples": [
@@ -3102,32 +3130,32 @@
             "text": "Dieselben Fragen zu Lieferung und Rückgabe erreichen den Service. Sie setzen das Chat-Widget auf eine Testseite. Online geht es erst nach der Freigabe."
           }
         ],
-        "modelsNum": "03",
+        "modelsNum": "04",
         "modelsTitle": "Wie die Zusammenarbeit aussehen kann",
         "models": [
           {
             "id": "INT",
-            "name": "Integration und Betrieb",
-            "text": "Sie rechnen Beratung, Einrichtung, Schulung und Betreuung selbst ab. Wer die Plattform betreibt, legen Sie mit uns im Projekt fest."
+            "name": "Partner",
+            "text": "30 % auf Supportverträge, solange der Vertrag läuft. 15 % auf Beratung und Integration."
           },
           {
-            "id": "REF",
-            "name": "Vermittlung",
-            "text": "Ihr Kunde kann ein Synaplan-Abo direkt abschließen. Ob eine Beteiligung für Sie dazukommt, besprechen wir einzeln."
+            "id": "DIS",
+            "name": "Distributor",
+            "text": "Sie haben ein eigenes Partnernetzwerk. Dafür gibt es 50 % Provision. Schreiben Sie uns."
           },
           {
-            "id": "RES",
-            "name": "Weiterverkauf",
-            "text": "Sie fassen Plattform und eigene Leistungen in einem Angebot zusammen und stellen Ihrem Kunden die Rechnung. Vertrag und Datenschutz klären wir dafür gesondert."
+            "id": "TOK",
+            "name": "Tokens",
+            "text": "Auf den Verbrauch der Modelle gibt es keine Provision. Die Installation hat die Jahrespreise oben."
           }
         ],
-        "sidesNum": "04",
+        "sidesNum": "05",
         "sidesTitle": "Was beide Seiten mitbringen",
         "youName": "Ihr Haus",
         "youText": "Sie kennen die Systeme und Abläufe Ihrer Kunden. Sie führen das Projekt und vereinbaren, welche Betreuung Sie übernehmen.",
         "weName": "Synaplan",
         "weText": "Wir liefern die offene Plattform und die Anbindungen. Im Gespräch klären wir die Demo, den Betriebsort und wer bei einer Produktfrage erreichbar ist.",
-        "stepsNum": "05",
+        "stepsNum": "06",
         "stepsTitle": "Vom Erstgespräch zum Kundenangebot",
         "steps": [
           {
@@ -3146,7 +3174,7 @@
             "text": "Sie erstellen ein Pilotangebot mit den Prüfkriterien, an denen beide die Abnahme erkennen."
           }
         ],
-        "offerNum": "06",
+        "offerNum": "07",
         "offerTitle": "Ein Angebot in vier Positionen",
         "offer": [
           {
@@ -3170,7 +3198,7 @@
             "text": "Updates, Tests und ein vereinbarter Supportumfang. Hosting und Modellkosten stehen separat im Angebot."
           }
         ],
-        "faqNum": "07",
+        "faqNum": "08",
         "faqTitle": "Häufige Fragen",
         "faq": [
           {
@@ -3183,14 +3211,14 @@
           },
           {
             "q": "Gibt es eine Provision?",
-            "a": "Eine Provision ist nicht Bestandteil der Open-Source-Lizenz. Wenn Sie Abos vermitteln oder Leistungen weiterverkaufen möchten, sprechen Sie uns darauf an."
+            "a": "Ja. 30 % auf Supportverträge, solange der Vertrag läuft. 15 % auf Beratung und Integration. Auf Tokens gibt es keine Provision. Distributoren mit eigenem Partnernetzwerk bekommen 50 %."
           },
           {
             "q": "Kann ich ohne konkreten Kunden starten?",
             "a": "Ja. Für das erste Gespräch genügt eine typische Aufgabe aus Ihrem Kundenalltag."
           }
         ],
-        "practiceNum": "08",
+        "practiceNum": "09",
         "practiceTitle": "Worüber wir mit Partnern sprechen",
         "practiceLead": "Daraus wird der Bereich „Synaplan in der Praxis“. Bis die Beiträge stehen, schicken Sie uns die Frage direkt.",
         "practice": [
