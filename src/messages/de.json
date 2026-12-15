@@ -3057,10 +3057,10 @@
       },
       "partnerOffer": {
         "metaTitle": "Synaplan für Systemhäuser",
-        "metaDescription": "Erweitern Sie Ihr IT-Angebot um KI für Nextcloud, Outlook und die Website Ihrer Kunden. Sie verkaufen Einführung, Integration und Betrieb.",
+        "metaDescription": "Erweitern Sie Ihr IT-Angebot um KI für Cloud, E-Mail und Website Ihrer Kunden. Sie verkaufen Einführung, Integration und Betrieb.",
         "eyebrow": "SYNAPLAN SERVICE PARTNER",
         "title": "Erweitern Sie Ihr IT-Angebot um KI für die Systeme, die Sie schon betreuen.",
-        "lead": "Ihre Kunden arbeiten mit Nextcloud, Outlook oder einer eigenen Website. Mit Synaplan ergänzen Sie diese Umgebung um KI, die mit den Unterlagen Ihrer Kunden arbeitet. Sie verkaufen die Einführung, die Integration und auf Wunsch den laufenden Betrieb.",
+        "lead": "Ihre Kunden arbeiten mit einem Cloud-Dienst, mit E-Mail oder auf der eigenen Website. Mit Synaplan ergänzen Sie diese Umgebung um KI, die mit den Unterlagen Ihrer Kunden arbeitet. Sie verkaufen die Einführung, die Integration und auf Wunsch den laufenden Betrieb.",
         "note": "Open Source unter Apache 2.0 · Selbst betreiben oder gehostet nutzen · Modell frei wählen",
         "ctaPartner": "Partnergespräch anfragen",
         "ctaProject": "Kundenprojekt besprechen",
@@ -3087,17 +3087,17 @@
         "examplesNote": "Beispiele für ein Angebot, keine Kundenreferenzen.",
         "examples": [
           {
-            "id": "NC",
-            "name": "Nextcloud",
+            "id": "01",
+            "name": "Cloud-Dienst",
             "text": "Die Buchhaltung beantwortet immer wieder dieselben Fragen zu den Reisekosten. Sie binden freigegebene Dokumente an. Zehn Fragen werden gegen die Originalstellen geprüft."
           },
           {
-            "id": "OL",
-            "name": "Outlook",
-            "text": "Jede Kundenantwort beginnt mit der Suche nach früheren Anfragen. Sie richten das Add-in ein. Das Team entscheidet selbst, was verschickt wird."
+            "id": "02",
+            "name": "E-Mail",
+            "text": "Jede Kundenantwort beginnt mit der Suche nach früheren Anfragen. Sie richten die Anbindung ein. Das Team entscheidet selbst, was verschickt wird."
           },
           {
-            "id": "WEB",
+            "id": "03",
             "name": "Website",
             "text": "Dieselben Fragen zu Lieferung und Rückgabe erreichen den Service. Sie setzen das Chat-Widget auf eine Testseite. Online geht es erst nach der Freigabe."
           }
@@ -3195,7 +3195,7 @@
         "practiceLead": "Daraus wird der Bereich „Synaplan in der Praxis“. Bis die Beiträge stehen, schicken Sie uns die Frage direkt.",
         "practice": [
           "Wie ein Systemhaus ein KI-Projekt für Bestandskunden kalkuliert",
-          "Nextcloud und Synaplan: zehn Fragen für die Pilotabnahme",
+          "Zehn Fragen für die Pilotabnahme in der Cloud",
           "Self-Hosting oder gehostete Plattform",
           "Wer nach dem Update welche Frage beantwortet",
           "Vom Mail-Eingang zum geprüften Entwurf"

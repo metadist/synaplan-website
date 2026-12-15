@@ -3057,10 +3057,10 @@
       },
       "partnerOffer": {
         "metaTitle": "Synaplan for systems integrators",
-        "metaDescription": "Add AI for your customers' Nextcloud, Outlook, and website to your IT offer. You sell the rollout, the integration, and operations.",
+        "metaDescription": "Add AI for your customers' cloud, email, and website to your IT offer. You sell the rollout, the integration, and operations.",
         "eyebrow": "SYNAPLAN SERVICE PARTNER",
         "title": "Add AI for the systems you already look after.",
-        "lead": "Your customers work in Nextcloud, Outlook, or on their own website. Synaplan adds AI that works with the documents they already have. You sell the rollout, the integration, and operations if they want them.",
+        "lead": "Your customers work in a cloud service, in email, or on their own website. Synaplan adds AI that works with the documents they already have. You sell the rollout, the integration, and operations if they want them.",
         "note": "Open source under Apache 2.0 · Run it yourself or use the hosted platform · Choose the model",
         "ctaPartner": "Request a partner conversation",
         "ctaProject": "Discuss a customer project",
@@ -3087,17 +3087,17 @@
         "examplesNote": "Examples of an offer, not customer references.",
         "examples": [
           {
-            "id": "NC",
-            "name": "Nextcloud",
+            "id": "01",
+            "name": "Cloud service",
             "text": "Accounting answers the same travel-expense questions again and again. You connect approved documents. Ten questions are checked against the original passages."
           },
           {
-            "id": "OL",
-            "name": "Outlook",
-            "text": "Every customer reply starts with a search through earlier requests. You set up the add-in. The team decides what actually gets sent."
+            "id": "02",
+            "name": "Email",
+            "text": "Every customer reply starts with a search through earlier requests. You connect the mailbox. The team decides what actually gets sent."
           },
           {
-            "id": "WEB",
+            "id": "03",
             "name": "Website",
             "text": "The same questions about delivery and returns reach the service team. You put the chat widget on a test page. It goes live after they sign it off."
           }
@@ -3195,7 +3195,7 @@
         "practiceLead": "This becomes the section “Synaplan in practice”. Until those articles exist, send us the question directly.",
         "practice": [
           "How a systems house prices an AI project for existing customers",
-          "Nextcloud and Synaplan: ten questions for accepting a pilot",
+          "Ten questions for accepting a cloud pilot",
           "Self-hosting or the hosted platform",
           "Who answers which question after an update",
           "From an incoming email to a checked draft"
