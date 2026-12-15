@@ -13,16 +13,20 @@ import {
 import {
   AUTO_RELOAD_LIVE,
   RECOMMENDED_SEAT,
+  USD_CHECKOUT_LIVE,
   SEATS,
   fillPrices,
   formatEuro,
   formatPercent,
+  formatSeatAmount,
   lowestSeatPrice,
   priceValues,
   reloadSentenceKey,
+  seatCurrency,
   seatUrl,
   seatValues,
 } from "@/lib/seats";
+import { GET_STARTED_COPY } from "@/lib/get-started-copy";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 
@@ -265,5 +269,69 @@ describe("the message files", () => {
   it("say that seat prices include VAT", () => {
     expect(en.pricingPage.vatNote).toContain("include VAT");
     expect(de.pricingPage.vatNote).toContain("enthalten die Mehrwertsteuer");
+  });
+});
+
+describe("the seat currency", () => {
+  it("stays euros until Stripe Checkout bills dollars", () => {
+    expect(USD_CHECKOUT_LIVE).toBe(false);
+    expect(seatCurrency("en")).toBe("EUR");
+    expect(seatCurrency("de")).toBe("EUR");
+  });
+
+  it("is dollars on English pages and euros on German pages once dollars are live", () => {
+    expect(seatCurrency("en", true)).toBe("USD");
+    expect(seatCurrency("de", true)).toBe("EUR");
+    expect(formatSeatAmount(30, "en", "USD")).toBe("$30");
+    expect(formatSeatAmount(12.5, "en", "USD")).toBe("$12.50");
+    expect(formatSeatAmount(30, "de", "EUR")).toBe("30\u00a0€");
+    expect(seatValues(SEATS[1], "en", "USD")).toEqual({ seat: "CORE", price: "$30", included: "$10", reload: "$30" });
+    expect(priceValues("en", "USD").fromPrice).toBe("$10");
+  });
+
+  it("keeps the euro amounts of every page that names no currency", () => {
+    expect(seatValues(SEATS[1], "en").price).toBe("€30");
+    expect(priceValues("de").seatPrices).toBe("EDU 10\u00a0€, CORE 30\u00a0€, PRO 50\u00a0€");
+  });
+});
+
+describe("the get-started copy", () => {
+  const copy = { en: GET_STARTED_COPY.en as Json, de: GET_STARTED_COPY.de as Json };
+
+  it("has the same keys and placeholders in English and German", () => {
+    const english = new Map(flatten(copy.en));
+    const german = new Map(flatten(copy.de));
+    expect([...german.keys()].sort()).toEqual([...english.keys()].sort());
+    for (const [path, text] of english) {
+      expect(placeholders(german.get(path) ?? ""), path).toEqual(placeholders(text));
+    }
+  });
+
+  it("names no amount: every price comes from the seat data", () => {
+    for (const locale of LOCALES) {
+      expect(JSON.stringify(copy[locale])).not.toMatch(/€|\$|EUR|USD|\d+[.,]\d/);
+    }
+  });
+
+  it("fills every placeholder from the seat data, in euros and in dollars", () => {
+    for (const locale of LOCALES) {
+      for (const currency of ["EUR", "USD"] as const) {
+        const values: Record<string, string> = {
+          ...priceValues(locale, currency),
+          seat: RECOMMENDED_SEAT,
+        };
+        for (const [path, text] of flatten(copy[locale])) {
+          const t = createTranslator({
+            locale,
+            messages: { probe: { text } },
+            namespace: "probe",
+            onError: (error) => {
+              throw error;
+            },
+          });
+          expect(t("text", values), path).not.toMatch(/[{}]/);
+        }
+      }
+    }
   });
 });

@@ -41,7 +41,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const t = await getTranslations({ locale, namespace: "privacyPolicy" });
   const isDE = locale === "de";
 
-  const toc = Array.from({ length: 13 }, (_, i) => {
+  const toc = Array.from({ length: 14 }, (_, i) => {
     const id = `s${i + 1}`;
     return { id, title: t(`${id}Title`) };
   });
@@ -169,6 +169,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
                         [t("s8Row1"), t("s8Dur1")],
                         [t("s8Row2"), t("s8Dur2")],
                         [t("s8Row3"), t("s8Dur3")],
+                        [t("s8Row4"), t("s8Dur4")],
                       ] as [string, string][]
                     ).map(([row, dur]) => (
                       <tr key={row} className="border-t border-[var(--mc-line)]">
@@ -247,6 +248,19 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
 
             <Section id="s13" title={t("s13Title")}>
               <p>{t("s13Body")}</p>
+            </Section>
+
+            <Section id="s14" title={t("s14Title")}>
+              <p>{t("s14Body")}</p>
+              <Box>
+                <Row label={t("providerLabel")} value={t("s14Provider")} />
+                <Row label={t("dataProcessedLabel")} value={t("s14Data")} />
+                <Row label={t("purposeLabel")} value={t("s14Purpose")} />
+                <Row label={t("legalBasis")} value={t("s14Legal")} />
+                <Row label={t("dpaLabel")} value={t("s14Dpa")} />
+                <Row label={t("usTransferLabel")} value={t("s14Transfer")} />
+                <Row label={t("moreInfoLabel")} value={t("s14More")} />
+              </Box>
             </Section>
 
             <div className="flex flex-wrap gap-3 pt-4">
