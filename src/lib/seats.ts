@@ -53,6 +53,24 @@ export function reloadSentenceKey(autoReloadLive: boolean = AUTO_RELOAD_LIVE): R
   return autoReloadLive ? "reloadAuto" : "reloadOneClick";
 }
 
+/**
+ * Whether the English pages show the seats in US dollars.
+ *
+ * A seat costs the same number in dollars as in euros, as model usage counts
+ * one dollar as one euro. Set it to `true` on the day Stripe Checkout bills
+ * visitors in the US in dollars (a USD option on each seat price) and the app
+ * reloads a dollar seat in dollars. Until then every page shows euros, which
+ * is what Checkout charges.
+ */
+export const USD_CHECKOUT_LIVE = false;
+
+export type SeatCurrency = "EUR" | "USD";
+
+/** German pages always read euros; English pages read dollars once Checkout bills them. */
+export function seatCurrency(locale: string, usdLive: boolean = USD_CHECKOUT_LIVE): SeatCurrency {
+  return usdLive && !locale.startsWith("de") ? "USD" : "EUR";
+}
+
 /** The start page of the hosted app with that seat chosen. */
 export function seatUrl(code: SeatCode): string {
   return `${LINKS.web}start?plan=${code}`;
@@ -76,34 +94,47 @@ export function formatEuro(amount: number, locale: string): string {
   return locale.startsWith("de") ? `${digits.replace(".", ",")}${NO_BREAK_SPACE}€` : `€${digits}`;
 }
 
+/** An amount in the seat currency of the page: "$30", "€30" or "30 €". */
+export function formatSeatAmount(
+  amount: number,
+  locale: string,
+  currency: SeatCurrency = seatCurrency(locale),
+): string {
+  if (currency === "EUR") return formatEuro(amount, locale);
+  return `$${Number.isInteger(amount) ? String(amount) : amount.toFixed(2)}`;
+}
+
 /** A percentage the way the language writes it: "2.5%" and "2,5 %". */
 export function formatPercent(value: number, locale: string): string {
   return locale.startsWith("de") ? `${String(value).replace(".", ",")}${NO_BREAK_SPACE}%` : `${value}%`;
 }
 
 /** "EDU €10, CORE €30, PRO €50": one amount of every seat, in seat order. */
-function perSeat(amountOf: (seat: Seat) => number, locale: string): string {
-  return SEATS.map((seat) => `${seat.code} ${formatEuro(amountOf(seat), locale)}`).join(", ");
+function perSeat(amountOf: (seat: Seat) => number, locale: string, currency: SeatCurrency): string {
+  return SEATS.map((seat) => `${seat.code} ${formatSeatAmount(amountOf(seat), locale, currency)}`).join(", ");
 }
 
-/** The values of the price placeholders that are the same on every page. */
-export function priceValues(locale: string) {
+/**
+ * The values of the price placeholders that are the same on every page. In
+ * euros unless a page passes the currency it sells in ({@link seatCurrency}).
+ */
+export function priceValues(locale: string, currency: SeatCurrency = "EUR") {
   return {
-    fromPrice: formatEuro(lowestSeatPrice(), locale),
-    seatPrices: perSeat((seat) => seat.monthlyPrice, locale),
-    seatIncluded: perSeat((seat) => seat.includedUsage, locale),
-    seatReloads: perSeat((seat) => seat.defaultReload, locale),
+    fromPrice: formatSeatAmount(lowestSeatPrice(), locale, currency),
+    seatPrices: perSeat((seat) => seat.monthlyPrice, locale, currency),
+    seatIncluded: perSeat((seat) => seat.includedUsage, locale, currency),
+    seatReloads: perSeat((seat) => seat.defaultReload, locale, currency),
     markup: formatPercent(USAGE_MARKUP_PERCENT, locale),
   };
 }
 
-/** The values of the placeholders of one seat card. */
-export function seatValues(seat: Seat, locale: string) {
+/** The values of the placeholders of one seat card, in euros unless a currency is given. */
+export function seatValues(seat: Seat, locale: string, currency: SeatCurrency = "EUR") {
   return {
     seat: seat.code,
-    price: formatEuro(seat.monthlyPrice, locale),
-    included: formatEuro(seat.includedUsage, locale),
-    reload: formatEuro(seat.defaultReload, locale),
+    price: formatSeatAmount(seat.monthlyPrice, locale, currency),
+    included: formatSeatAmount(seat.includedUsage, locale, currency),
+    reload: formatSeatAmount(seat.defaultReload, locale, currency),
   };
 }
 

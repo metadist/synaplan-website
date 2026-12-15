@@ -119,7 +119,7 @@ export function PageHero({
     <section className="relative overflow-hidden pt-14 pb-12 sm:pt-20 lg:pt-24 lg:pb-16">
       <div className="mc-grid" aria-hidden />
       <div className={`mc-wrap relative grid gap-10 ${aside ? "lg:grid-cols-[1.1fr_0.9fr] lg:items-center" : ""}`}>
-        <div>
+        <div className="min-w-0">
           <p className="mc-label flex items-center gap-2">
             <Lamp tone="green" pulse />
             {eyebrow}
@@ -129,7 +129,7 @@ export function PageHero({
           <p className="mc-lead mt-6 max-w-2xl">{lead}</p>
           {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
         </div>
-        {aside ? <div>{aside}</div> : null}
+        {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>
     </section>
   );
