@@ -220,14 +220,14 @@ export async function GetStartedPage({ locale, faq }: { locale: string; faq: Faq
           <div className="mc-card mt-8">
             <h3 className="text-lg font-semibold">{t("plans.appsTitle")}</h3>
             <p className="mt-2 max-w-3xl text-[1.0625rem] leading-relaxed">{t("plans.appsText")}</p>
-            <p className="mt-5 flex flex-wrap gap-3">
+            <p className="mt-5 flex flex-wrap gap-3 [&_.mc-btn]:text-center [&_.mc-btn]:whitespace-normal">
               <a
                 href={storeUrlWithCampaign(stores.appStore, "get-started")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mc-btn"
               >
-                {t("plans.appStore")} ↗
+                {t("plans.appStore")}&nbsp;↗
               </a>
               <a
                 href={storeUrlWithCampaign(stores.playStore, "get-started")}
@@ -235,7 +235,7 @@ export async function GetStartedPage({ locale, faq }: { locale: string; faq: Faq
                 rel="noopener noreferrer"
                 className="mc-btn"
               >
-                {t("plans.playStore")} ↗
+                {t("plans.playStore")}&nbsp;↗
               </a>
             </p>
           </div>
