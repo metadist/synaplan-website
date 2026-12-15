@@ -3093,7 +3093,7 @@
             "text": "Auf den Verbrauch der Modelle gibt es keine Provision."
           }
         ],
-        "priceNum": "02",
+        "priceNum": "01",
         "priceTitle": "Preise für Installationen",
         "prices": [
           {
@@ -3116,7 +3116,7 @@
         "distributorText": "Dafür gibt es 50 % Provision. Schreiben Sie uns.",
         "distributorCta": "Als Distributor anfragen",
         "mailDistributorSubject": "Distributor werden",
-        "examplesNum": "03",
+        "examplesNum": "02",
         "examplesTitle": "Was Sie einem Kunden anbieten können",
         "examplesNote": "Beispiele für ein Angebot, keine Kundenreferenzen.",
         "examples": [
@@ -3136,7 +3136,7 @@
             "text": "Dieselben Fragen zu Lieferung und Rückgabe erreichen den Service. Sie setzen das Chat-Widget auf eine Testseite. Online geht es erst nach der Freigabe."
           }
         ],
-        "modelsNum": "04",
+        "modelsNum": "03",
         "modelsTitle": "Wie die Zusammenarbeit aussehen kann",
         "models": [
           {
@@ -3155,13 +3155,13 @@
             "text": "Auf den Verbrauch der Modelle gibt es keine Provision. Die Installation hat die Jahrespreise oben."
           }
         ],
-        "sidesNum": "05",
+        "sidesNum": "04",
         "sidesTitle": "Was beide Seiten mitbringen",
         "youName": "Ihr Haus",
         "youText": "Sie kennen die Systeme und Abläufe Ihrer Kunden. Sie führen das Projekt und vereinbaren, welche Betreuung Sie übernehmen.",
         "weName": "Synaplan",
         "weText": "Wir liefern die offene Plattform und die Anbindungen. Im Gespräch klären wir die Demo, den Betriebsort und wer bei einer Produktfrage erreichbar ist.",
-        "stepsNum": "06",
+        "stepsNum": "05",
         "stepsTitle": "Vom Erstgespräch zum Kundenangebot",
         "steps": [
           {
@@ -3180,7 +3180,7 @@
             "text": "Sie erstellen ein Pilotangebot mit den Prüfkriterien, an denen beide die Abnahme erkennen."
           }
         ],
-        "offerNum": "07",
+        "offerNum": "06",
         "offerTitle": "Ein Angebot in vier Positionen",
         "offer": [
           {
@@ -3204,7 +3204,7 @@
             "text": "Updates, Tests und ein vereinbarter Supportumfang. Hosting und Modellkosten stehen separat im Angebot."
           }
         ],
-        "faqNum": "08",
+        "faqNum": "07",
         "faqTitle": "Häufige Fragen",
         "faq": [
           {
@@ -3224,7 +3224,7 @@
             "a": "Ja. Für das erste Gespräch genügt eine typische Aufgabe aus Ihrem Kundenalltag."
           }
         ],
-        "practiceNum": "09",
+        "practiceNum": "08",
         "practiceTitle": "Worüber wir mit Partnern sprechen",
         "practiceLead": "Daraus wird der Bereich „Synaplan in der Praxis“. Bis die Beiträge stehen, schicken Sie uns die Frage direkt.",
         "practice": [

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PartnerOrbit, PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
+import { PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
 import { Lamp, SectionHead } from "@/components/mission/primitives";
 import { LINKS } from "@/lib/constants";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
@@ -93,7 +93,17 @@ export default async function PartnerOfferPage({
             </div>
             <p className="mc-lead mt-6 max-w-2xl">{t("lead")}</p>
           </div>
-          <PartnerOrbit cards={examples} note={t("examplesNote")} />
+          <div className="grid gap-3">
+            {earn.map((item) => (
+              <article key={item.id} className="mc-card mc-frame flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <p className="mc-section-num">{item.id}</p>
+                  <p className="mt-2 max-w-xs text-[1.0625rem] leading-relaxed">{item.text}</p>
+                </div>
+                <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{item.name}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -109,21 +119,6 @@ export default async function PartnerOfferPage({
             ))}
           </ul>
           <p className="mc-label mt-8">{t("note")}</p>
-        </div>
-      </section>
-
-      <section className="mc-section">
-        <div className="mc-wrap">
-          <SectionHead num={t("earnNum")} title={t("earnTitle")} />
-          <div className="grid gap-px overflow-hidden rounded-[var(--mc-radius)] border border-[var(--mc-line)] md:grid-cols-3">
-            {earn.map((item) => (
-              <article key={item.id} className="bg-white p-7 sm:p-10">
-                <p className="mc-section-num">{item.id}</p>
-                <h2 className="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">{item.name}</h2>
-                <p className="mt-4 text-[1.0625rem] leading-relaxed">{item.text}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
