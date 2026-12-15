@@ -11,9 +11,10 @@
       "primary": "Mit {seat} starten",
       "secondary": "Sitze vergleichen",
       "chips": [
-        "Hosting in der EU",
+        "Modelle aus USA, Asien und EU",
         "Open Source",
         "OpenAI- und Anthropic-kompatible API",
+        "Apps für iPhone und Android",
         "Monatliche Abrechnung"
       ],
       "meterTitle": "Live-Kostenanzeige",
@@ -147,7 +148,11 @@
       "lead": "Jeder Sitz öffnet web.synaplan.com mit Chat, API und MCP. Die Sitze unterscheiden sich in den Modellen, die Sie nutzen können, und in der enthaltenen Nutzung.",
       "taxIncluded": "inkl. Steuern",
       "taxNoteUsd": "Die Preise der Sitze gelten pro Monat und enthalten Steuern, soweit sie anfallen.",
-      "allPrices": "Alle Preise und Tarife"
+      "allPrices": "Alle Preise und Tarife",
+      "appsTitle": "Ihr Sitz auf dem Smartphone",
+      "appsText": "Synaplan gibt es als App für iPhone und Android. Melden Sie sich mit dem Konto an, das Sie hier registrieren: Chats, Dateien und Budget sind dieselben. Die Registrierung im Web ist der günstigere Weg: Abos, die Sie in den Apps abschließen, kosten mehr, weil die App-Stores einen Anteil einbehalten.",
+      "appStore": "App Store (iPhone)",
+      "playStore": "Google Play (Android)"
     },
     "trust": {
       "title": "Vertrauen",
@@ -195,6 +200,10 @@
         {
           "q": "Kann ich meinen Sitz wechseln oder kündigen?",
           "a": "Ja. Sie wechseln oder kündigen Ihren Sitz auf der Tarifseite in Ihrem Konto. Ein gekündigter Sitz läuft bis zum Ende des bezahlten Monats."
+        },
+        {
+          "q": "Gibt es eine App für mein Smartphone?",
+          "a": "Ja, für iPhone und Android. Melden Sie sich mit dem Konto an, das Sie im Web registrieren: Sitz, Chats, Dateien und Budget sind dieselben. Die Registrierung im Web ist günstiger als ein Abo in den Apps, dessen Preis die Gebühren der App-Stores enthält."
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "getStarted": {
     "metaTitle": "A ChatGPT and Claude alternative with every top model, from {fromPrice}",
-    "metaDescription": "GPT, Claude, Gemini, Mistral and open models in one chat and one API. Usage at list price plus {markup}, a live cost meter, EU hosting and open source code. Seats from {fromPrice} a month.",
+    "metaDescription": "GPT, Claude, Gemini, Mistral and open models from the US, Asia and the EU in one chat and one API. Usage at list price plus {markup}, a live cost meter and open source code. Seats from {fromPrice} a month.",
     "breadcrumbHome": "Home",
     "breadcrumb": "Get started",
     "hero": {
@@ -11,9 +11,10 @@
       "primary": "Start with {seat}",
       "secondary": "Compare the seats",
       "chips": [
-        "Hosted in the EU",
+        "US, Asian and EU models",
         "Open source",
         "OpenAI- and Anthropic-compatible API",
+        "Apps for iPhone and Android",
         "Billed monthly"
       ],
       "meterTitle": "live cost meter",
@@ -147,7 +148,11 @@
       "lead": "Every seat opens web.synaplan.com with chat, API and MCP. The seats differ in the models you can use and in the usage they include.",
       "taxIncluded": "taxes included",
       "taxNoteUsd": "Seat prices are per month and include taxes where they apply.",
-      "allPrices": "All prices and plans"
+      "allPrices": "All prices and plans",
+      "appsTitle": "Your seat on your phone",
+      "appsText": "Synaplan has apps for iPhone and Android. Sign in with the account you register here, and your chats, files and budget come along. Registering on the web is the cheaper way: subscriptions bought inside the apps cost more, because the app stores keep a share.",
+      "appStore": "App Store (iPhone)",
+      "playStore": "Google Play (Android)"
     },
     "trust": {
       "title": "Trust",
@@ -195,6 +200,10 @@
         {
           "q": "Can I change or cancel my seat?",
           "a": "Yes. You change or cancel your seat from the plan page in your account. A cancelled seat runs until the end of the month you paid for."
+        },
+        {
+          "q": "Is there an app for my phone?",
+          "a": "Yes, for iPhone and Android. Sign in with the account you register on the web: your seat, chats, files and budget are the same. Registering on the web is cheaper than subscribing inside the apps, where prices include the app stores’ fees."
         }
       ]
     },
