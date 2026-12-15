@@ -67,7 +67,8 @@ export default async function PartnerOfferPage({
   const steps = t.raw("steps") as Card[];
   const offer = t.raw("offer") as Card[];
   const earn = t.raw("earn") as Card[];
-  const prices = t.raw("prices") as Card[];
+  const ways = t.raw("ways") as Card[];
+  const members = t.raw("members") as Card[];
   const practice = t.raw("practice") as string[];
   const proofs = t.raw("proofs") as { name: string; text: string }[];
 
@@ -122,6 +123,21 @@ export default async function PartnerOfferPage({
         </div>
       </section>
 
+      <section className="mc-section">
+        <div className="mc-wrap">
+          <SectionHead num={t("waysNum")} title={t("waysTitle")} />
+          <div className="grid gap-3 lg:grid-cols-2">
+            {ways.map((item) => (
+              <article key={item.id} className="mc-card mc-frame p-7 sm:p-10">
+                <p className="mc-section-num">{item.id}</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mc-section mc-panel-light">
         <div className="mc-wrap">
           <SectionHead num={t("priceNum")} title={t("priceTitle")} />
@@ -143,6 +159,22 @@ export default async function PartnerOfferPage({
               {t("distributorCta")}
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mc-section">
+        <div className="mc-wrap">
+          <SectionHead num={t("memberNum")} title={t("memberTitle")} />
+          <div className="grid gap-3 lg:grid-cols-3">
+            {members.map((item) => (
+              <article key={item.id} className="mc-card h-full p-7">
+                <p className="mc-section-num">{item.id}</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 max-w-3xl text-[1.0625rem] leading-relaxed">{t("extras")}</p>
         </div>
       </section>
 

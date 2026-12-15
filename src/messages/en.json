@@ -3093,30 +3093,64 @@
             "text": "There is no commission on model usage."
           }
         ],
-        "priceNum": "01",
-        "priceTitle": "Prices for installations",
+        "waysNum": "01",
+        "waysTitle": "Two ways",
+        "ways": [
+          {
+            "id": "SaaS",
+            "name": "Hosted by us",
+            "text": "We run Synaplan. Your customer uses it as SaaS. You sell it, roll it out, and look after them."
+          },
+          {
+            "id": "Server",
+            "name": "Their own server",
+            "text": "The instance runs at the customer or at your firm. Co-branded, with your name beside ours."
+          }
+        ],
+        "priceNum": "02",
+        "priceTitle": "Prices on your own server",
         "prices": [
           {
-            "id": "Installation",
+            "id": "Single server",
             "name": "€990",
             "text": "Per year. That includes 50 seats."
           },
           {
             "id": "Cluster",
             "name": "€1,990",
-            "text": "Per year, up to 1,000 seats."
+            "text": "Per year, up to 150 seats."
           },
           {
             "id": "Above that",
             "name": "€3.95",
-            "text": "Per seat and year as the basis above 1,000 seats. The price is agreed each year."
+            "text": "Per seat and year as the basis above 150 seats. The price is agreed each year."
           }
         ],
         "distributorTitle": "Are you a distributor with your own partner network?",
         "distributorText": "That earns 50% commission. Write to us.",
         "distributorCta": "Ask as a distributor",
         "mailDistributorSubject": "Become a distributor",
-        "examplesNum": "02",
+        "memberNum": "03",
+        "memberTitle": "Inside the partner area",
+        "members": [
+          {
+            "id": "Customer",
+            "name": "End customer",
+            "text": "Paying users are assigned to a partner."
+          },
+          {
+            "id": "Partner",
+            "name": "Partner",
+            "text": "You see your customer installs and reach us by phone, email, and chat. Signups sit with you."
+          },
+          {
+            "id": "Network",
+            "name": "Distributor",
+            "text": "You see your partners and the purchase prices."
+          }
+        ],
+        "extras": "We work in German and English and help with translations into Spanish, Italian, French, and Portuguese. Trade-fair dates, invitations, and a partner newsletter come with that.",
+        "examplesNum": "04",
         "examplesTitle": "What you can offer a customer",
         "examplesNote": "Examples of an offer, not customer references.",
         "examples": [
@@ -3136,7 +3170,7 @@
             "text": "The same questions about delivery and returns reach the service team. You put the chat widget on a test page. It goes live after they sign it off."
           }
         ],
-        "modelsNum": "03",
+        "modelsNum": "05",
         "modelsTitle": "Ways to work together",
         "models": [
           {
@@ -3155,13 +3189,13 @@
             "text": "There is no commission on model usage. Installations use the yearly prices above."
           }
         ],
-        "sidesNum": "04",
+        "sidesNum": "06",
         "sidesTitle": "What each side brings",
         "youName": "Your firm",
         "youText": "You know your customers' systems and how they work. You lead the project and agree what care you will provide.",
         "weName": "Synaplan",
         "weText": "We provide the open platform and the connections. In the conversation we agree the demo, where it runs, and who answers a product question.",
-        "stepsNum": "05",
+        "stepsNum": "07",
         "stepsTitle": "From the first conversation to a customer offer",
         "steps": [
           {
@@ -3180,7 +3214,7 @@
             "text": "You write a pilot offer with the checks both sides will use to accept it."
           }
         ],
-        "offerNum": "06",
+        "offerNum": "08",
         "offerTitle": "An offer in four parts",
         "offer": [
           {
@@ -3204,7 +3238,7 @@
             "text": "Updates, tests, and an agreed support scope. Hosting and model costs are separate lines in the offer."
           }
         ],
-        "faqNum": "07",
+        "faqNum": "09",
         "faqTitle": "Common questions",
         "faq": [
           {
@@ -3224,7 +3258,7 @@
             "a": "Yes. A typical task from your customer work is enough for the first conversation."
           }
         ],
-        "practiceNum": "08",
+        "practiceNum": "10",
         "practiceTitle": "What we talk about with partners",
         "practiceLead": "This becomes the section “Synaplan in practice”. Until those articles exist, send us the question directly.",
         "practice": [
