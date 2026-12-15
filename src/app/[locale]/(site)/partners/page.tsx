@@ -68,9 +68,11 @@ export default async function PartnerOfferPage({
   const offer = t.raw("offer") as Card[];
   const earn = t.raw("earn") as Card[];
   const ways = t.raw("ways") as Card[];
+  const prices = t.raw("prices") as Card[];
   const members = t.raw("members") as Card[];
   const practice = t.raw("practice") as string[];
   const proofs = t.raw("proofs") as { name: string; text: string }[];
+  const faq = t.raw("faq") as Qa[];
 
   return (
     <>
