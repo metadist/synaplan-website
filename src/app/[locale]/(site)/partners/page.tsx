@@ -61,11 +61,13 @@ export default async function PartnerOfferPage({
   const partnerMail = mailLink(t("mailPartnerSubject"), body);
   const projectMail = mailLink(t("mailProjectSubject"), body);
   const questionMail = mailLink(t("mailQuestionSubject"), body);
+  const distributorMail = mailLink(t("mailDistributorSubject"), body);
   const examples = t.raw("examples") as Card[];
   const models = t.raw("models") as Card[];
   const steps = t.raw("steps") as Card[];
   const offer = t.raw("offer") as Card[];
   const earn = t.raw("earn") as Card[];
+  const prices = t.raw("prices") as Card[];
   const practice = t.raw("practice") as string[];
   const faq = t.raw("faq") as Qa[];
 
@@ -98,12 +100,12 @@ export default async function PartnerOfferPage({
       <section className="mc-section">
         <div className="mc-wrap">
           <SectionHead num={t("earnNum")} title={t("earnTitle")} />
-          <div className="grid gap-px overflow-hidden rounded-[var(--mc-radius)] border border-[var(--mc-line)] md:grid-cols-2">
-            {earn.map((item, index) => (
-              <article key={item.id} className={index === 0 ? "bg-white p-7 sm:p-10" : "bg-[var(--mc-cream-3)] p-7 sm:p-10"}>
+          <div className="grid gap-px overflow-hidden rounded-[var(--mc-radius)] border border-[var(--mc-line)] md:grid-cols-3">
+            {earn.map((item) => (
+              <article key={item.id} className="bg-white p-7 sm:p-10">
                 <p className="mc-section-num">{item.id}</p>
-                <h2 className="mt-4 max-w-md text-3xl font-semibold tracking-tight">{item.name}</h2>
-                <p className="mt-4 max-w-md text-[1.0625rem] leading-relaxed">{item.text}</p>
+                <h2 className="mt-4 text-4xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-4 text-[1.0625rem] leading-relaxed">{item.text}</p>
               </article>
             ))}
           </div>
@@ -111,6 +113,30 @@ export default async function PartnerOfferPage({
       </section>
 
       <section className="mc-section mc-panel-light">
+        <div className="mc-wrap">
+          <SectionHead num={t("priceNum")} title={t("priceTitle")} />
+          <div className="grid gap-3 md:grid-cols-3">
+            {prices.map((item) => (
+              <article key={item.id} className="mc-card h-full p-7">
+                <p className="mc-section-num">{item.id}</p>
+                <h2 className="mt-3 text-4xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-4 border-t border-[var(--mc-line-on-cream)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight">{t("distributorTitle")}</h2>
+              <p className="mt-2 max-w-2xl text-[1.0625rem] leading-relaxed">{t("distributorText")}</p>
+            </div>
+            <a href={distributorMail} className="mc-btn shrink-0">
+              {t("distributorCta")}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mc-section">
         <div className="mc-wrap">
           <SectionHead num={t("examplesNum")} title={t("examplesTitle")} />
           <p className="mb-6 max-w-2xl text-[1.0625rem] leading-relaxed">{t("examplesNote")}</p>
