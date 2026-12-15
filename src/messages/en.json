@@ -3057,11 +3057,11 @@
       },
       "partnerOffer": {
         "metaTitle": "AI for systems integrators — Become a Synaplan partner",
-        "metaDescription": "Hardcore open source for systems integrators. Become a Synaplan partner: 30% on support, 15% on integration, nothing on tokens.",
+        "metaDescription": "Hardcore open source for systems integrators. Become a Synaplan partner: 30% on support, 15% on integration. No markup on tokens.",
         "eyebrow": "HARDCORE OPEN SOURCE",
         "title": "Become a Synaplan partner now.",
         "manifesto": "The coolest hardcore open-source AI for systems integrators.",
-        "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. Tokens: nothing.",
+        "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. No markup on tokens.",
         "note": "One edition · The whole code · No licence fee",
         "proofs": [
           { "name": "Code", "text": "Public. Readable. Forkable." },
@@ -3089,8 +3089,8 @@
           },
           {
             "id": "Tokens",
-            "name": "0%",
-            "text": "There is no commission on model usage."
+            "name": "1:1",
+            "text": "We pass on token costs without a markup. Your customers see exactly what each AI request costs."
           }
         ],
         "waysNum": "01",

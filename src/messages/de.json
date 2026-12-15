@@ -3057,11 +3057,11 @@
       },
       "partnerOffer": {
         "metaTitle": "KI für Systemhäuser — Jetzt Synaplan-Partner werden",
-        "metaDescription": "Hardcore Open Source für Systemhäuser. Werden Sie Synaplan-Partner: 30 % auf Support, 15 % auf Integration, nichts auf Tokens.",
+        "metaDescription": "Hardcore Open Source für Systemhäuser. Werden Sie Synaplan-Partner: 30 % auf Support, 15 % auf Integration. Tokenkosten ohne Aufschlag.",
         "eyebrow": "HARDCORE OPEN SOURCE",
         "title": "Jetzt Synaplan-Partner werden.",
         "manifesto": "Die coolste hardcore Open-Source-KI für Systemhäuser.",
-        "lead": "Der Code ist öffentlich. Die Lizenz ist Apache-2.0. Daneben gibt es keine abgespeckte Ausgabe. Sie verkaufen diese KI für Cloud, E-Mail und Website. 30 % auf Support, 15 % auf Integration. Tokens: nichts.",
+        "lead": "Der Code ist öffentlich. Die Lizenz ist Apache-2.0. Daneben gibt es keine abgespeckte Ausgabe. Sie verkaufen diese KI für Cloud, E-Mail und Website. 30 % auf Support, 15 % auf Integration. Tokenkosten geben wir 1:1 weiter.",
         "note": "Eine Ausgabe · Der ganze Code · Keine Lizenzgebühr",
         "proofs": [
           { "name": "Code", "text": "Öffentlich. Lesbar. Forkbar." },
@@ -3089,8 +3089,8 @@
           },
           {
             "id": "Tokens",
-            "name": "0 %",
-            "text": "Auf den Verbrauch der Modelle gibt es keine Provision."
+            "name": "1:1",
+            "text": "Wir geben die Tokenkosten ohne Aufschlag weiter. Ihre Kunden sehen genau, was jede KI-Anfrage kostet."
           }
         ],
         "waysNum": "01",
