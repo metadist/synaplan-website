@@ -32,7 +32,10 @@
         "Llama",
         "Qwen",
         "Whisper"
-      ]
+      ],
+      "motion": "Animation",
+      "motionOn": "On",
+      "motionOff": "Off"
     },
     "more": {
       "title": "Want to know more?",

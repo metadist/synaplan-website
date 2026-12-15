@@ -21,14 +21,26 @@ const SIGN_UP_URL = `${LINKS.web}start`;
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 /** Model names placed evenly on a ring, starting at `offset` degrees. */
-function Ring({ names, offset, className }: { names: string[]; offset: number; className: string }) {
+function Ring({
+  names,
+  offset,
+  className,
+}: {
+  names: string[];
+  offset: number;
+  className: string;
+}) {
   return (
     <div className={`${styles.ring} ${className}`}>
       {names.map((name, i) => (
         <span
           key={name}
           className={styles.slot}
-          style={{ "--angle": `${offset + (360 / names.length) * i}deg` } as CSSProperties}
+          style={
+            {
+              "--angle": `${offset + (360 / names.length) * i}deg`,
+            } as CSSProperties
+          }
         >
           <span className={styles.chip}>{name}</span>
         </span>
@@ -92,32 +104,74 @@ export function GetStartedPage({ locale }: { locale: string }) {
           </div>
         </div>
 
-        <div className={styles.scene} aria-hidden>
-          <div className={styles.glow} />
-          <div className={styles.ripple} />
-          <div className={styles.ripple} style={{ animationDelay: "1.6s" }} />
-          <div className={styles.ripple} style={{ animationDelay: "3.2s" }} />
-          <Ring names={t.raw("hero.orbitOuter") as string[]} offset={30} className={styles.ringOuter} />
-          <Ring names={t.raw("hero.orbitInner") as string[]} offset={0} className={styles.ringInner} />
-          <div className={styles.bird}>
-            <ParrotGlyph className={styles.birdGlyph} />
+        <div className={styles.sceneCol}>
+          <div className={styles.scene} aria-hidden>
+            <div className={styles.glow} />
+            <div className={styles.ripple} />
+            <div className={styles.ripple} style={{ animationDelay: "1.6s" }} />
+            <div className={styles.ripple} style={{ animationDelay: "3.2s" }} />
+            <Ring
+              names={t.raw("hero.orbitOuter") as string[]}
+              offset={30}
+              className={styles.ringOuter}
+            />
+            <Ring
+              names={t.raw("hero.orbitInner") as string[]}
+              offset={0}
+              className={styles.ringInner}
+            />
+            <div className={styles.bird}>
+              <ParrotGlyph className={styles.birdGlyph} />
+            </div>
+          </div>
+          {/* Stops the looping motion (WCAG 2.2.2) without a script: the page reads the box with :has(). */}
+          <div className={styles.motion}>
+            <input
+              id="get-started-motion"
+              type="checkbox"
+              role="switch"
+              defaultChecked
+              className={styles.motionInput}
+            />
+            <label htmlFor="get-started-motion" className={styles.motionLabel}>
+              <span>{t("hero.motion")}</span>
+              <span className={styles.motionTrack} aria-hidden>
+                <span className={styles.motionOn}>{t("hero.motionOn")}</span>
+                <span className={styles.motionOff}>{t("hero.motionOff")}</span>
+              </span>
+            </label>
           </div>
         </div>
       </div>
 
-      <nav className={`mc-wrap ${styles.more}`} aria-labelledby="get-started-more">
-        <h2 id="get-started-more" className={`mc-label ${styles.rise}`} style={delay(420)}>
+      <nav
+        className={`mc-wrap ${styles.more}`}
+        aria-labelledby="get-started-more"
+      >
+        <h2
+          id="get-started-more"
+          className={`mc-label ${styles.rise}`}
+          style={delay(420)}
+        >
           {t("more.title")}
         </h2>
         <ul className={styles.tiles}>
           {MORE.map((item, i) => (
-            <li key={item.key} className={styles.rise} style={delay(480 + i * 90)}>
+            <li
+              key={item.key}
+              className={styles.rise}
+              style={delay(480 + i * 90)}
+            >
               <Link href={item.href} className={styles.tile}>
                 <span className={styles.tileNum} aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className={styles.tileTitle}>{t(`more.links.${item.key}.title`)}</span>
-                <span className={styles.tileText}>{t(`more.links.${item.key}.text`)}</span>
+                <span className={styles.tileTitle}>
+                  {t(`more.links.${item.key}.title`)}
+                </span>
+                <span className={styles.tileText}>
+                  {t(`more.links.${item.key}.text`)}
+                </span>
                 <span className={styles.tileArrow} aria-hidden>
                   →
                 </span>
