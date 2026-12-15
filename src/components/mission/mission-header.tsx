@@ -76,7 +76,7 @@ function ProductMenu({ onNavigate }: { onNavigate?: () => void }) {
             >
               <Icon aria-hidden className="size-5 shrink-0" />
               <span>
-                <span className="block font-semibold">{t(key)}</span>
+                <span className="mc-product-label block font-semibold">{t(key)}</span>
                 <span className="block text-sm text-[var(--mc-text-muted)]">{t(`${key}Hint`)}</span>
               </span>
             </Link>
