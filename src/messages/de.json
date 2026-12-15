@@ -3057,11 +3057,17 @@
       },
       "partnerOffer": {
         "metaTitle": "KI für Systemhäuser — Jetzt Synaplan-Partner werden",
-        "metaDescription": "Werden Sie Synaplan-Partner. 30 % auf Supportverträge, 15 % auf Integration, keine Provision auf Tokens. KI für Cloud, E-Mail und Website Ihrer Kunden.",
-        "eyebrow": "KI FÜR SYSTEMHÄUSER",
+        "metaDescription": "Hardcore Open Source für Systemhäuser. Werden Sie Synaplan-Partner: 30 % auf Support, 15 % auf Integration, nichts auf Tokens.",
+        "eyebrow": "HARDCORE OPEN SOURCE",
         "title": "Jetzt Synaplan-Partner werden.",
-        "lead": "Sie sind ein Systemhaus und noch kein Partner. Sie verkaufen KI für Cloud, E-Mail und Website. Dafür gibt es 30 % auf Supportverträge und 15 % auf Integration. Auf Tokens gibt es nichts.",
-        "note": "Open Source unter Apache 2.0 · Zugang zum Partnerbereich und zum Partnerkanal · Keine Provision auf Tokens",
+        "manifesto": "Die coolste hardcore Open-Source-KI für Systemhäuser.",
+        "lead": "Der Code ist öffentlich. Die Lizenz ist Apache-2.0. Daneben gibt es keine abgespeckte Ausgabe. Sie verkaufen diese KI für Cloud, E-Mail und Website. 30 % auf Support, 15 % auf Integration. Tokens: nichts.",
+        "note": "Eine Ausgabe · Der ganze Code · Keine Lizenzgebühr",
+        "proofs": [
+          { "name": "Code", "text": "Öffentlich. Lesbar. Forkbar." },
+          { "name": "Lizenz", "text": "Apache-2.0. Keine Gebühr." },
+          { "name": "Ausgabe", "text": "Eine. Nichts abgespeckt." }
+        ],
         "ctaPartner": "Jetzt Synaplan-Partner werden",
         "ctaProject": "Erstes Kundenprojekt anfragen",
         "mailPartnerSubject": "Partnergespräch zu Synaplan",
@@ -3087,30 +3093,64 @@
             "text": "Auf den Verbrauch der Modelle gibt es keine Provision."
           }
         ],
+        "waysNum": "01",
+        "waysTitle": "Zwei Wege",
+        "ways": [
+          {
+            "id": "SaaS",
+            "name": "Bei uns gehostet",
+            "text": "Wir betreiben Synaplan. Ihr Kunde nutzt es als SaaS. Sie verkaufen, führen ein und betreuen."
+          },
+          {
+            "id": "Server",
+            "name": "Eigener Server",
+            "text": "Die Instanz läuft beim Kunden oder bei Ihnen. Co-branded, also mit Ihrer Marke daneben."
+          }
+        ],
         "priceNum": "02",
-        "priceTitle": "Preise für Installationen",
+        "priceTitle": "Preise auf dem eigenen Server",
         "prices": [
           {
-            "id": "Installation",
+            "id": "Einzelserver",
             "name": "990 €",
             "text": "Pro Jahr. Darin sind 50 Plätze enthalten."
           },
           {
             "id": "Cluster",
             "name": "1.990 €",
-            "text": "Pro Jahr, bis 1.000 Plätze."
+            "text": "Pro Jahr, bis 150 Plätze."
           },
           {
             "id": "Darüber",
             "name": "3,95 €",
-            "text": "Pro Platz und Jahr als Grundlage, wenn es mehr als 1.000 Plätze sind. Der Preis wird jährlich vereinbart."
+            "text": "Pro Platz und Jahr als Grundlage, wenn es mehr als 150 Plätze sind. Der Preis wird jährlich vereinbart."
           }
         ],
         "distributorTitle": "Sie sind Distributor mit eigenem Partnernetzwerk?",
         "distributorText": "Dafür gibt es 50 % Provision. Schreiben Sie uns.",
         "distributorCta": "Als Distributor anfragen",
         "mailDistributorSubject": "Distributor werden",
-        "examplesNum": "03",
+        "memberNum": "03",
+        "memberTitle": "Im Partnerbereich",
+        "members": [
+          {
+            "id": "Kunde",
+            "name": "Endkunde",
+            "text": "Zahlende Nutzer werden einem Partner zugeordnet."
+          },
+          {
+            "id": "Partner",
+            "name": "Partner",
+            "text": "Sie sehen Ihre Kundeninstallationen und erreichen uns per Telefon, E-Mail und Chat. Anmeldungen liegen bei Ihnen."
+          },
+          {
+            "id": "Netz",
+            "name": "Distributor",
+            "text": "Sie sehen Ihre Partner und die Einkaufspreise."
+          }
+        ],
+        "extras": "Wir sprechen Deutsch und Englisch und helfen bei Übersetzungen auf Spanisch, Italienisch, Französisch und Portugiesisch. Dazu kommen Messetermine, Einladungen und ein Partnernewsletter.",
+        "examplesNum": "04",
         "examplesTitle": "Was Sie einem Kunden anbieten können",
         "examplesNote": "Beispiele für ein Angebot, keine Kundenreferenzen.",
         "examples": [
@@ -3130,7 +3170,7 @@
             "text": "Dieselben Fragen zu Lieferung und Rückgabe erreichen den Service. Sie setzen das Chat-Widget auf eine Testseite. Online geht es erst nach der Freigabe."
           }
         ],
-        "modelsNum": "04",
+        "modelsNum": "05",
         "modelsTitle": "Wie die Zusammenarbeit aussehen kann",
         "models": [
           {
@@ -3149,13 +3189,13 @@
             "text": "Auf den Verbrauch der Modelle gibt es keine Provision. Die Installation hat die Jahrespreise oben."
           }
         ],
-        "sidesNum": "05",
+        "sidesNum": "06",
         "sidesTitle": "Was beide Seiten mitbringen",
         "youName": "Ihr Haus",
         "youText": "Sie kennen die Systeme und Abläufe Ihrer Kunden. Sie führen das Projekt und vereinbaren, welche Betreuung Sie übernehmen.",
         "weName": "Synaplan",
         "weText": "Wir liefern die offene Plattform und die Anbindungen. Im Gespräch klären wir die Demo, den Betriebsort und wer bei einer Produktfrage erreichbar ist.",
-        "stepsNum": "06",
+        "stepsNum": "07",
         "stepsTitle": "Vom Erstgespräch zum Kundenangebot",
         "steps": [
           {
@@ -3174,7 +3214,7 @@
             "text": "Sie erstellen ein Pilotangebot mit den Prüfkriterien, an denen beide die Abnahme erkennen."
           }
         ],
-        "offerNum": "07",
+        "offerNum": "08",
         "offerTitle": "Ein Angebot in vier Positionen",
         "offer": [
           {
@@ -3198,7 +3238,7 @@
             "text": "Updates, Tests und ein vereinbarter Supportumfang. Hosting und Modellkosten stehen separat im Angebot."
           }
         ],
-        "faqNum": "08",
+        "faqNum": "09",
         "faqTitle": "Häufige Fragen",
         "faq": [
           {
@@ -3218,7 +3258,7 @@
             "a": "Ja. Für das erste Gespräch genügt eine typische Aufgabe aus Ihrem Kundenalltag."
           }
         ],
-        "practiceNum": "09",
+        "practiceNum": "10",
         "practiceTitle": "Worüber wir mit Partnern sprechen",
         "practiceLead": "Daraus wird der Bereich „Synaplan in der Praxis“. Bis die Beiträge stehen, schicken Sie uns die Frage direkt.",
         "practice": [

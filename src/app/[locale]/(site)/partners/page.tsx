@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PartnerOrbit, PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
+import { PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
 import { Lamp, SectionHead } from "@/components/mission/primitives";
 import { LINKS } from "@/lib/constants";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
@@ -67,13 +67,16 @@ export default async function PartnerOfferPage({
   const steps = t.raw("steps") as Card[];
   const offer = t.raw("offer") as Card[];
   const earn = t.raw("earn") as Card[];
+  const ways = t.raw("ways") as Card[];
   const prices = t.raw("prices") as Card[];
+  const members = t.raw("members") as Card[];
   const practice = t.raw("practice") as string[];
+  const proofs = t.raw("proofs") as { name: string; text: string }[];
   const faq = t.raw("faq") as Qa[];
 
   return (
     <>
-      <section className="relative overflow-hidden pt-12 pb-8 sm:pt-16 lg:pt-20">
+      <section className="relative overflow-hidden pt-12 pb-10 sm:pt-16 lg:pt-20">
         <div className="mc-grid" aria-hidden />
         <div className="mc-wrap relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
@@ -82,7 +85,8 @@ export default async function PartnerOfferPage({
               {t("eyebrow")}
             </p>
             <h1 className="mc-display mt-5 max-w-3xl">{t("title")}</h1>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="mt-5 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">{t("manifesto")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a href={partnerMail} className="mc-btn mc-btn--primary">
                 [ {t("ctaPartner")} ]
               </a>
@@ -91,21 +95,45 @@ export default async function PartnerOfferPage({
               </a>
             </div>
             <p className="mc-lead mt-6 max-w-2xl">{t("lead")}</p>
-            <p className="mc-label mt-5">{t("note")}</p>
           </div>
-          <PartnerOrbit cards={examples} note={t("examplesNote")} />
+          <div className="grid gap-3">
+            {earn.map((item) => (
+              <article key={item.id} className="mc-card mc-frame flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <p className="mc-section-num">{item.id}</p>
+                  <p className="mt-2 max-w-xs text-[1.0625rem] leading-relaxed">{item.text}</p>
+                </div>
+                <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{item.name}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mc-section mc-inverse relative overflow-hidden">
+        <div className="mc-grid" aria-hidden />
+        <div className="mc-wrap relative">
+          <ul className="grid md:grid-cols-3">
+            {proofs.map((item) => (
+              <li key={item.name} className="border-[var(--mc-line)] py-2 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0">
+                <p className="mc-label">{item.name}</p>
+                <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mc-label mt-8">{t("note")}</p>
         </div>
       </section>
 
       <section className="mc-section">
         <div className="mc-wrap">
-          <SectionHead num={t("earnNum")} title={t("earnTitle")} />
-          <div className="grid gap-px overflow-hidden rounded-[var(--mc-radius)] border border-[var(--mc-line)] md:grid-cols-3">
-            {earn.map((item) => (
-              <article key={item.id} className="bg-white p-7 sm:p-10">
+          <SectionHead num={t("waysNum")} title={t("waysTitle")} />
+          <div className="grid gap-3 lg:grid-cols-2">
+            {ways.map((item) => (
+              <article key={item.id} className="mc-card mc-frame p-7 sm:p-10">
                 <p className="mc-section-num">{item.id}</p>
-                <h2 className="mt-4 text-4xl font-semibold tracking-tight">{item.name}</h2>
-                <p className="mt-4 text-[1.0625rem] leading-relaxed">{item.text}</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed">{item.text}</p>
               </article>
             ))}
           </div>
@@ -133,6 +161,22 @@ export default async function PartnerOfferPage({
               {t("distributorCta")}
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mc-section">
+        <div className="mc-wrap">
+          <SectionHead num={t("memberNum")} title={t("memberTitle")} />
+          <div className="grid gap-3 lg:grid-cols-3">
+            {members.map((item) => (
+              <article key={item.id} className="mc-card h-full p-7">
+                <p className="mc-section-num">{item.id}</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 max-w-3xl text-[1.0625rem] leading-relaxed">{t("extras")}</p>
         </div>
       </section>
 
