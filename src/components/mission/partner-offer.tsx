@@ -188,7 +188,7 @@ export function PartnerSwitch({
               <h3 className="mt-3 text-2xl font-semibold tracking-tight">{card.name}</h3>
               <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed">{card.text}</p>
             </div>
-            {sketch ? <ChannelFrame card={card} /> : <OrbitMark name={card.name} />}
+            {sketch ? <ChannelFrame card={card} /> : <OrbitMark />}
           </div>
         ))}
       </div>
@@ -196,16 +196,13 @@ export function PartnerSwitch({
   );
 }
 
-function OrbitMark({ name }: { name: string }) {
+function OrbitMark() {
   return (
     <div className="mc-card mc-frame flex min-h-40 items-center justify-center p-8" aria-hidden>
       <div className="relative grid h-36 w-36 place-items-center">
         <span className="absolute inset-0 rounded-full border border-[var(--mc-line-strong)]" />
         <span className="mc-core-ring absolute inset-3 rounded-full border border-dashed border-[var(--mc-cyan)]" />
-        <span className="mc-chip">
-          <Lamp tone="blue" pulse />
-          {name}
-        </span>
+        <Lamp tone="blue" pulse />
       </div>
     </div>
   );
