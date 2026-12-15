@@ -368,10 +368,11 @@
   background: #111111;
   color: #ffffff;
 }
-/* Switched off: every looping animation stops where it is. */
-.page:has(.motionInput:not(:checked))
-  :is(.blobA, .blobB, .wordTrack, .ctaArrow, .glow, .ripple, .ring, .chip, .bird),
-.page:has(.motionInput:not(:checked)) .cta::after {
+/* Switched off: every looping animation stops where it is, the bird's blink
+   included. Only the one-time entrance (.rise) is left to finish. */
+.page:has(.motionInput:not(:checked)) :not(.rise),
+.page:has(.motionInput:not(:checked)) ::before,
+.page:has(.motionInput:not(:checked)) ::after {
   animation-play-state: paused;
 }
 /* Nothing moves for these visitors anyway, so the switch would do nothing. */
