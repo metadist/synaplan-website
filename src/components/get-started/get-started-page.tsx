@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FeaturePanel, MissionCta, PageHero, type PanelItem } from "@/components/mission/sub-page";
 import { Lamp, Reveal, SectionHead, Terminal } from "@/components/mission/primitives";
-import { LINKS } from "@/lib/constants";
+import { LINKS, storeLinksFor, storeUrlWithCampaign } from "@/lib/constants";
 import { getStartedTranslator } from "@/lib/get-started-copy";
 import {
   RECOMMENDED_SEAT,
@@ -40,6 +40,7 @@ export async function GetStartedPage({ locale, faq }: { locale: string; faq: Faq
   const trust = t.raw("trust.items") as PanelItem[];
   const taxLabel = currency === "USD" ? t("plans.taxIncluded") : tp("seats.vatIncluded");
   const taxNote = currency === "USD" ? t("plans.taxNoteUsd") : tp("vatNote");
+  const stores = storeLinksFor(locale);
 
   return (
     <>
@@ -214,6 +215,28 @@ export async function GetStartedPage({ locale, faq }: { locale: string; faq: Faq
               <Link href="/pricing" className="mc-link">
                 {t("plans.allPrices")} →
               </Link>
+            </p>
+          </div>
+          <div className="mc-card mt-8">
+            <h3 className="text-lg font-semibold">{t("plans.appsTitle")}</h3>
+            <p className="mt-2 max-w-3xl text-[1.0625rem] leading-relaxed">{t("plans.appsText")}</p>
+            <p className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={storeUrlWithCampaign(stores.appStore, "get-started")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mc-btn"
+              >
+                {t("plans.appStore")} ↗
+              </a>
+              <a
+                href={storeUrlWithCampaign(stores.playStore, "get-started")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mc-btn"
+              >
+                {t("plans.playStore")} ↗
+              </a>
             </p>
           </div>
         </div>
