@@ -108,6 +108,7 @@ export async function SignalsSection({ locale }: { locale: string }) {
             <Ruler left="INBOUND" center="SIG-01 … SIG-06" right="CORE" />
           </Reveal>
         </div>
+        <Link href="/connect" className="mc-btn mc-btn--sm mt-6">{t("more")} →</Link>
       </div>
     </section>
   );
@@ -139,6 +140,7 @@ export async function CoreSection({ locale }: { locale: string }) {
             </div>
           ))}
         </Reveal>
+        <Link href="/agents" className="mc-btn mc-btn--sm mt-6">{t("more")} →</Link>
       </div>
     </section>
   );
@@ -426,8 +428,8 @@ export async function LaunchCta({
     <section className="mc-section mc-inverse relative overflow-hidden">
       <div className="mc-grid" aria-hidden />
       <div className="mc-wrap relative">
-        <Reveal className="mc-card mc-frame overflow-hidden p-8 sm:p-12">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal className="mc-card mc-frame overflow-hidden p-5 sm:p-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_1fr] [&_.mc-btn]:text-center [&_.mc-btn]:whitespace-normal">
             <div>
               <p className="mc-label flex items-center gap-2">
                 <Lamp tone="green" blink />
