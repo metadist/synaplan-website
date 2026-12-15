@@ -69,11 +69,11 @@ export default async function PartnerOfferPage({
   const earn = t.raw("earn") as Card[];
   const prices = t.raw("prices") as Card[];
   const practice = t.raw("practice") as string[];
-  const faq = t.raw("faq") as Qa[];
+  const proofs = t.raw("proofs") as { name: string; text: string }[];
 
   return (
     <>
-      <section className="relative overflow-hidden pt-12 pb-8 sm:pt-16 lg:pt-20">
+      <section className="relative overflow-hidden pt-12 pb-10 sm:pt-16 lg:pt-20">
         <div className="mc-grid" aria-hidden />
         <div className="mc-wrap relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
@@ -82,7 +82,8 @@ export default async function PartnerOfferPage({
               {t("eyebrow")}
             </p>
             <h1 className="mc-display mt-5 max-w-3xl">{t("title")}</h1>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="mt-5 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">{t("manifesto")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a href={partnerMail} className="mc-btn mc-btn--primary">
                 [ {t("ctaPartner")} ]
               </a>
@@ -91,9 +92,23 @@ export default async function PartnerOfferPage({
               </a>
             </div>
             <p className="mc-lead mt-6 max-w-2xl">{t("lead")}</p>
-            <p className="mc-label mt-5">{t("note")}</p>
           </div>
           <PartnerOrbit cards={examples} note={t("examplesNote")} />
+        </div>
+      </section>
+
+      <section className="mc-section mc-inverse relative overflow-hidden">
+        <div className="mc-grid" aria-hidden />
+        <div className="mc-wrap relative">
+          <ul className="grid md:grid-cols-3">
+            {proofs.map((item) => (
+              <li key={item.name} className="border-[var(--mc-line)] py-2 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0">
+                <p className="mc-label">{item.name}</p>
+                <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mc-label mt-8">{t("note")}</p>
         </div>
       </section>
 
@@ -104,7 +119,7 @@ export default async function PartnerOfferPage({
             {earn.map((item) => (
               <article key={item.id} className="bg-white p-7 sm:p-10">
                 <p className="mc-section-num">{item.id}</p>
-                <h2 className="mt-4 text-4xl font-semibold tracking-tight">{item.name}</h2>
+                <h2 className="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">{item.name}</h2>
                 <p className="mt-4 text-[1.0625rem] leading-relaxed">{item.text}</p>
               </article>
             ))}

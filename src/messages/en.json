@@ -3057,11 +3057,17 @@
       },
       "partnerOffer": {
         "metaTitle": "AI for systems integrators — Become a Synaplan partner",
-        "metaDescription": "Become a Synaplan partner. 30% on support contracts, 15% on integration, no commission on tokens. AI for your customers' cloud, email, and website.",
-        "eyebrow": "AI FOR SYSTEMS INTEGRATORS",
+        "metaDescription": "Hardcore open source for systems integrators. Become a Synaplan partner: 30% on support, 15% on integration, nothing on tokens.",
+        "eyebrow": "HARDCORE OPEN SOURCE",
         "title": "Become a Synaplan partner now.",
-        "lead": "You are a systems integrator and not a partner yet. You sell AI for cloud, email, and the website. You earn 30% on support contracts and 15% on integration. Nothing on tokens.",
-        "note": "Open source under Apache 2.0 · Access to the partner area and the partner channel · No commission on tokens",
+        "manifesto": "The coolest hardcore open-source AI for systems integrators.",
+        "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. Tokens: nothing.",
+        "note": "One edition · The whole code · No licence fee",
+        "proofs": [
+          { "name": "Code", "text": "Public. Readable. Forkable." },
+          { "name": "Licence", "text": "Apache-2.0. No fee." },
+          { "name": "Edition", "text": "One. Nothing held back." }
+        ],
         "ctaPartner": "Become a Synaplan partner",
         "ctaProject": "Bring a first customer project",
         "mailPartnerSubject": "Partner conversation about Synaplan",
