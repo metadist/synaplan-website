@@ -45,12 +45,12 @@ function Orbit({
     width: 560,
     height: 420,
     core: { x: 280, y: 214, r: 48 },
-    nodeW: 156,
+    nodeW: 188,
     nodeH: 36,
     nodes: [
       { key: cards[0]?.id ?? "a", label: cards[0]?.name ?? "", x: 280, y: 42 },
-      { key: cards[1]?.id ?? "b", label: cards[1]?.name ?? "", x: 108, y: 360 },
-      { key: cards[2]?.id ?? "c", label: cards[2]?.name ?? "", x: 452, y: 360 },
+      { key: cards[1]?.id ?? "b", label: cards[1]?.name ?? "", x: 118, y: 360 },
+      { key: cards[2]?.id ?? "c", label: cards[2]?.name ?? "", x: 442, y: 360 },
     ],
   };
   const { width, height, core, nodes, nodeW, nodeH } = layout;
