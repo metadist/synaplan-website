@@ -3056,14 +3056,14 @@
         }
       },
       "partnerOffer": {
-        "metaTitle": "Synaplan for systems integrators",
-        "metaDescription": "Add AI for your customers' cloud, email, and website to your IT offer. You sell the rollout, the integration, and operations.",
-        "eyebrow": "SYNAPLAN SERVICE PARTNER",
-        "title": "Add AI for the systems you already look after.",
-        "lead": "Your customers work in a cloud service, in email, or on their own website. Synaplan adds AI that works with the documents they already have. You sell the rollout, the integration, and operations if they want them.",
+        "metaTitle": "AI for systems integrators — Become a Synaplan partner",
+        "metaDescription": "Become a Synaplan partner. You sell AI for your customers' cloud, email, and website: rollout, integration, and operations. Ask now.",
+        "eyebrow": "AI FOR SYSTEMS INTEGRATORS",
+        "title": "Become a Synaplan partner now.",
+        "lead": "You are a systems integrator and not a partner yet. Synaplan is the AI you offer on your customers' cloud, in their email, and on their website. You bill the rollout, the integration, and operations yourself.",
         "note": "Open source under Apache 2.0 · Run it yourself or use the hosted platform · Choose the model",
-        "ctaPartner": "Request a partner conversation",
-        "ctaProject": "Discuss a customer project",
+        "ctaPartner": "Become a Synaplan partner",
+        "ctaProject": "Bring a first customer project",
         "mailPartnerSubject": "Partner conversation about Synaplan",
         "mailProjectSubject": "Customer project with Synaplan",
         "mailQuestionSubject": "Question for Synaplan",
@@ -3200,8 +3200,8 @@
           "Who answers which question after an update",
           "From an incoming email to a checked draft"
         ],
-        "closeTitle": "Tell us about a task from your customer work.",
-        "closeText": "We reply in person and look at which demo fits.",
+        "closeTitle": "Become a Synaplan partner now.",
+        "closeText": "Write to us. In the first conversation we tell you what you can offer your customer.",
         "closeQuestion": "Ask a question"
       }
     },

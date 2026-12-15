@@ -3056,14 +3056,14 @@
         }
       },
       "partnerOffer": {
-        "metaTitle": "Synaplan für Systemhäuser",
-        "metaDescription": "Erweitern Sie Ihr IT-Angebot um KI für Cloud, E-Mail und Website Ihrer Kunden. Sie verkaufen Einführung, Integration und Betrieb.",
-        "eyebrow": "SYNAPLAN SERVICE PARTNER",
-        "title": "Erweitern Sie Ihr IT-Angebot um KI für die Systeme, die Sie schon betreuen.",
-        "lead": "Ihre Kunden arbeiten mit einem Cloud-Dienst, mit E-Mail oder auf der eigenen Website. Mit Synaplan ergänzen Sie diese Umgebung um KI, die mit den Unterlagen Ihrer Kunden arbeitet. Sie verkaufen die Einführung, die Integration und auf Wunsch den laufenden Betrieb.",
+        "metaTitle": "KI für Systemhäuser — Jetzt Synaplan-Partner werden",
+        "metaDescription": "Werden Sie Synaplan-Partner. Sie verkaufen KI für die Cloud, die E-Mail und die Website Ihrer Kunden: Einführung, Integration und Betrieb. Jetzt anfragen.",
+        "eyebrow": "KI FÜR SYSTEMHÄUSER",
+        "title": "Jetzt Synaplan-Partner werden.",
+        "lead": "Sie sind ein Systemhaus und noch kein Partner. Synaplan ist die KI, die Sie Ihren Kunden auf deren Cloud, in der E-Mail und auf der Website anbieten. Sie rechnen Einführung, Integration und Betrieb selbst ab.",
         "note": "Open Source unter Apache 2.0 · Selbst betreiben oder gehostet nutzen · Modell frei wählen",
-        "ctaPartner": "Partnergespräch anfragen",
-        "ctaProject": "Kundenprojekt besprechen",
+        "ctaPartner": "Jetzt Synaplan-Partner werden",
+        "ctaProject": "Erstes Kundenprojekt anfragen",
         "mailPartnerSubject": "Partnergespräch zu Synaplan",
         "mailProjectSubject": "Kundenprojekt mit Synaplan",
         "mailQuestionSubject": "Frage an Synaplan",
@@ -3200,8 +3200,8 @@
           "Wer nach dem Update welche Frage beantwortet",
           "Vom Mail-Eingang zum geprüften Entwurf"
         ],
-        "closeTitle": "Beschreiben Sie uns eine Aufgabe aus Ihrem Kundenalltag.",
-        "closeText": "Wir melden uns persönlich und schauen, welche Demo dazu passt.",
+        "closeTitle": "Jetzt Synaplan-Partner werden.",
+        "closeText": "Schreiben Sie uns. Im ersten Gespräch sagen wir Ihnen, was Sie Ihrem Kunden anbieten.",
         "closeQuestion": "Frage stellen"
       }
     },
