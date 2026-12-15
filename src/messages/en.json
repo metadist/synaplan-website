@@ -3054,6 +3054,155 @@
           "primary": "Open on GitHub",
           "secondary": "Sovereign edition"
         }
+      },
+      "partnerOffer": {
+        "metaTitle": "Synaplan for systems integrators",
+        "metaDescription": "Add AI for your customers' Nextcloud, Outlook, and website to your IT offer. You sell the rollout, the integration, and operations.",
+        "eyebrow": "SYNAPLAN SERVICE PARTNER",
+        "title": "Add AI for the systems you already look after.",
+        "lead": "Your customers work in Nextcloud, Outlook, or on their own website. Synaplan adds AI that works with the documents they already have. You sell the rollout, the integration, and operations if they want them.",
+        "note": "Open source under Apache 2.0 · Run it yourself or use the hosted platform · Choose the model",
+        "ctaPartner": "Request a partner conversation",
+        "ctaProject": "Discuss a customer project",
+        "mailPartnerSubject": "Partner conversation about Synaplan",
+        "mailProjectSubject": "Customer project with Synaplan",
+        "mailQuestionSubject": "Question for Synaplan",
+        "mailBody": "Company:\nContact:\nWhat we already look after for customers:\nA typical task:\n",
+        "earnNum": "01",
+        "earnTitle": "How you earn",
+        "earn": [
+          {
+            "id": "PRJ",
+            "name": "Once, in the project",
+            "text": "You scope the need, set up the pilot, connect the source, and train the team."
+          },
+          {
+            "id": "OPS",
+            "name": "Regularly, in operations",
+            "text": "You offer updates, support, cost control, and quality checks as an ongoing service."
+          }
+        ],
+        "examplesNum": "02",
+        "examplesTitle": "What you can offer a customer",
+        "examplesNote": "Examples of an offer, not customer references.",
+        "examples": [
+          {
+            "id": "NC",
+            "name": "Nextcloud",
+            "text": "Accounting answers the same travel-expense questions again and again. You connect approved documents. Ten questions are checked against the original passages."
+          },
+          {
+            "id": "OL",
+            "name": "Outlook",
+            "text": "Every customer reply starts with a search through earlier requests. You set up the add-in. The team decides what actually gets sent."
+          },
+          {
+            "id": "WEB",
+            "name": "Website",
+            "text": "The same questions about delivery and returns reach the service team. You put the chat widget on a test page. It goes live after they sign it off."
+          }
+        ],
+        "modelsNum": "03",
+        "modelsTitle": "Ways to work together",
+        "models": [
+          {
+            "id": "INT",
+            "name": "Integration and operations",
+            "text": "You invoice consulting, setup, training, and care yourself. Who runs the platform is decided in the project."
+          },
+          {
+            "id": "REF",
+            "name": "Referral",
+            "text": "Your customer can take a Synaplan subscription directly. Whether a share comes back to you is a separate conversation."
+          },
+          {
+            "id": "RES",
+            "name": "Resale",
+            "text": "You bundle the platform with your own services and invoice your customer. Contract and data protection are agreed for that case."
+          }
+        ],
+        "sidesNum": "04",
+        "sidesTitle": "What each side brings",
+        "youName": "Your firm",
+        "youText": "You know your customers' systems and how they work. You lead the project and agree what care you will provide.",
+        "weName": "Synaplan",
+        "weText": "We provide the open platform and the connections. In the conversation we agree the demo, where it runs, and who answers a product question.",
+        "stepsNum": "05",
+        "stepsTitle": "From the first conversation to a customer offer",
+        "steps": [
+          {
+            "id": "01",
+            "name": "Describe",
+            "text": "A typical task from your customer work is enough. A customer name is not required."
+          },
+          {
+            "id": "02",
+            "name": "Agree",
+            "text": "We look at a fitting demo, where it will run, and who answers which questions."
+          },
+          {
+            "id": "03",
+            "name": "Offer",
+            "text": "You write a pilot offer with the checks both sides will use to accept it."
+          }
+        ],
+        "offerNum": "06",
+        "offerTitle": "An offer in four parts",
+        "offer": [
+          {
+            "id": "01",
+            "name": "Analysis",
+            "text": "One workflow, one set of documents, two test roles. Result: scope, data flow, and the questions you will check."
+          },
+          {
+            "id": "02",
+            "name": "Pilot",
+            "text": "One test environment, one connection, ten questions. Result: a demo and a shared acceptance note."
+          },
+          {
+            "id": "03",
+            "name": "Rollout",
+            "text": "Production configuration, training, and a short operations note."
+          },
+          {
+            "id": "04",
+            "name": "Care",
+            "text": "Updates, tests, and an agreed support scope. Hosting and model costs are separate lines in the offer."
+          }
+        ],
+        "faqNum": "07",
+        "faqTitle": "Common questions",
+        "faq": [
+          {
+            "q": "Do I need a partnership to run Synaplan myself?",
+            "a": "No. The software is Apache 2.0. Infrastructure, model use, and agreed services can still cost money."
+          },
+          {
+            "q": "Can I invoice my own services?",
+            "a": "Yes. You price consulting, rollout, and operations in your customer offer. Billing for a hosted platform is a separate conversation."
+          },
+          {
+            "q": "Is there a commission?",
+            "a": "A commission is not part of the open-source licence. If you want to refer subscriptions or resell services, talk to us about it."
+          },
+          {
+            "q": "Can I start without a named customer?",
+            "a": "Yes. A typical task from your customer work is enough for the first conversation."
+          }
+        ],
+        "practiceNum": "08",
+        "practiceTitle": "What we talk about with partners",
+        "practiceLead": "This becomes the section “Synaplan in practice”. Until those articles exist, send us the question directly.",
+        "practice": [
+          "How a systems house prices an AI project for existing customers",
+          "Nextcloud and Synaplan: ten questions for accepting a pilot",
+          "Self-hosting or the hosted platform",
+          "Who answers which question after an update",
+          "From an incoming email to a checked draft"
+        ],
+        "closeTitle": "Tell us about a task from your customer work.",
+        "closeText": "We reply in person and look at which demo fits.",
+        "closeQuestion": "Ask a question"
       }
     },
     "notFound": {

@@ -3054,6 +3054,155 @@
           "primary": "Auf GitHub öffnen",
           "secondary": "Souveräne Edition"
         }
+      },
+      "partnerOffer": {
+        "metaTitle": "Synaplan für Systemhäuser",
+        "metaDescription": "Erweitern Sie Ihr IT-Angebot um KI für Nextcloud, Outlook und die Website Ihrer Kunden. Sie verkaufen Einführung, Integration und Betrieb.",
+        "eyebrow": "SYNAPLAN SERVICE PARTNER",
+        "title": "Erweitern Sie Ihr IT-Angebot um KI für die Systeme, die Sie schon betreuen.",
+        "lead": "Ihre Kunden arbeiten mit Nextcloud, Outlook oder einer eigenen Website. Mit Synaplan ergänzen Sie diese Umgebung um KI, die mit den Unterlagen Ihrer Kunden arbeitet. Sie verkaufen die Einführung, die Integration und auf Wunsch den laufenden Betrieb.",
+        "note": "Open Source unter Apache 2.0 · Selbst betreiben oder gehostet nutzen · Modell frei wählen",
+        "ctaPartner": "Partnergespräch anfragen",
+        "ctaProject": "Kundenprojekt besprechen",
+        "mailPartnerSubject": "Partnergespräch zu Synaplan",
+        "mailProjectSubject": "Kundenprojekt mit Synaplan",
+        "mailQuestionSubject": "Frage an Synaplan",
+        "mailBody": "Firma:\nAnsprechpartner:\nWas wir Kunden heute betreuen:\nEine typische Aufgabe:\n",
+        "earnNum": "01",
+        "earnTitle": "Womit Sie Geld verdienen",
+        "earn": [
+          {
+            "id": "PRJ",
+            "name": "Einmalig im Projekt",
+            "text": "Sie ermitteln den Bedarf, richten den Pilot ein, binden die Datenquelle an und schulen das Team."
+          },
+          {
+            "id": "OPS",
+            "name": "Regelmäßig im Betrieb",
+            "text": "Sie bieten Updates, Support, Kostenkontrolle und Qualitätstests als laufende Leistung an."
+          }
+        ],
+        "examplesNum": "02",
+        "examplesTitle": "Was Sie einem Kunden anbieten können",
+        "examplesNote": "Beispiele für ein Angebot, keine Kundenreferenzen.",
+        "examples": [
+          {
+            "id": "NC",
+            "name": "Nextcloud",
+            "text": "Die Buchhaltung beantwortet immer wieder dieselben Fragen zu den Reisekosten. Sie binden freigegebene Dokumente an. Zehn Fragen werden gegen die Originalstellen geprüft."
+          },
+          {
+            "id": "OL",
+            "name": "Outlook",
+            "text": "Jede Kundenantwort beginnt mit der Suche nach früheren Anfragen. Sie richten das Add-in ein. Das Team entscheidet selbst, was verschickt wird."
+          },
+          {
+            "id": "WEB",
+            "name": "Website",
+            "text": "Dieselben Fragen zu Lieferung und Rückgabe erreichen den Service. Sie setzen das Chat-Widget auf eine Testseite. Online geht es erst nach der Freigabe."
+          }
+        ],
+        "modelsNum": "03",
+        "modelsTitle": "Wie die Zusammenarbeit aussehen kann",
+        "models": [
+          {
+            "id": "INT",
+            "name": "Integration und Betrieb",
+            "text": "Sie rechnen Beratung, Einrichtung, Schulung und Betreuung selbst ab. Wer die Plattform betreibt, legen Sie mit uns im Projekt fest."
+          },
+          {
+            "id": "REF",
+            "name": "Vermittlung",
+            "text": "Ihr Kunde kann ein Synaplan-Abo direkt abschließen. Ob eine Beteiligung für Sie dazukommt, besprechen wir einzeln."
+          },
+          {
+            "id": "RES",
+            "name": "Weiterverkauf",
+            "text": "Sie fassen Plattform und eigene Leistungen in einem Angebot zusammen und stellen Ihrem Kunden die Rechnung. Vertrag und Datenschutz klären wir dafür gesondert."
+          }
+        ],
+        "sidesNum": "04",
+        "sidesTitle": "Was beide Seiten mitbringen",
+        "youName": "Ihr Haus",
+        "youText": "Sie kennen die Systeme und Abläufe Ihrer Kunden. Sie führen das Projekt und vereinbaren, welche Betreuung Sie übernehmen.",
+        "weName": "Synaplan",
+        "weText": "Wir liefern die offene Plattform und die Anbindungen. Im Gespräch klären wir die Demo, den Betriebsort und wer bei einer Produktfrage erreichbar ist.",
+        "stepsNum": "05",
+        "stepsTitle": "Vom Erstgespräch zum Kundenangebot",
+        "steps": [
+          {
+            "id": "01",
+            "name": "Beschreiben",
+            "text": "Eine typische Aufgabe aus dem Kundenalltag genügt. Ein Kundenname ist nicht nötig."
+          },
+          {
+            "id": "02",
+            "name": "Abstimmen",
+            "text": "Wir besprechen eine passende Demo, den Betriebsort und wer welche Fragen beantwortet."
+          },
+          {
+            "id": "03",
+            "name": "Anbieten",
+            "text": "Sie erstellen ein Pilotangebot mit den Prüfkriterien, an denen beide die Abnahme erkennen."
+          }
+        ],
+        "offerNum": "06",
+        "offerTitle": "Ein Angebot in vier Positionen",
+        "offer": [
+          {
+            "id": "01",
+            "name": "Analyse",
+            "text": "Ein Ablauf, ein Dokumentenbestand, zwei Testrollen. Ergebnis: Umfang, Datenfluss und Prüffragen."
+          },
+          {
+            "id": "02",
+            "name": "Pilot",
+            "text": "Eine Testumgebung, eine Anbindung, zehn Fragen. Ergebnis: eine Demo und ein gemeinsames Prüfprotokoll."
+          },
+          {
+            "id": "03",
+            "name": "Einführung",
+            "text": "Produktionskonfiguration, Schulung und eine kurze Betriebsdokumentation."
+          },
+          {
+            "id": "04",
+            "name": "Betreuung",
+            "text": "Updates, Tests und ein vereinbarter Supportumfang. Hosting und Modellkosten stehen separat im Angebot."
+          }
+        ],
+        "faqNum": "07",
+        "faqTitle": "Häufige Fragen",
+        "faq": [
+          {
+            "q": "Brauche ich eine Partnerschaft, um Synaplan selbst zu betreiben?",
+            "a": "Nein. Die Software steht unter Apache 2.0. Infrastruktur, Modellnutzung und vereinbarte Dienstleistungen können Kosten verursachen."
+          },
+          {
+            "q": "Kann ich meine Leistungen selbst abrechnen?",
+            "a": "Ja. Beratung, Einführung und Betrieb kalkulieren Sie in Ihrem Kundenangebot. Die Abrechnung einer gehosteten Plattform klären wir getrennt."
+          },
+          {
+            "q": "Gibt es eine Provision?",
+            "a": "Eine Provision ist nicht Bestandteil der Open-Source-Lizenz. Wenn Sie Abos vermitteln oder Leistungen weiterverkaufen möchten, sprechen Sie uns darauf an."
+          },
+          {
+            "q": "Kann ich ohne konkreten Kunden starten?",
+            "a": "Ja. Für das erste Gespräch genügt eine typische Aufgabe aus Ihrem Kundenalltag."
+          }
+        ],
+        "practiceNum": "08",
+        "practiceTitle": "Worüber wir mit Partnern sprechen",
+        "practiceLead": "Daraus wird der Bereich „Synaplan in der Praxis“. Bis die Beiträge stehen, schicken Sie uns die Frage direkt.",
+        "practice": [
+          "Wie ein Systemhaus ein KI-Projekt für Bestandskunden kalkuliert",
+          "Nextcloud und Synaplan: zehn Fragen für die Pilotabnahme",
+          "Self-Hosting oder gehostete Plattform",
+          "Wer nach dem Update welche Frage beantwortet",
+          "Vom Mail-Eingang zum geprüften Entwurf"
+        ],
+        "closeTitle": "Beschreiben Sie uns eine Aufgabe aus Ihrem Kundenalltag.",
+        "closeText": "Wir melden uns persönlich und schauen, welche Demo dazu passt.",
+        "closeQuestion": "Frage stellen"
       }
     },
     "notFound": {
