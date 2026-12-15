@@ -2075,8 +2075,18 @@
     },
     "brand": "Mission Control",
     "skip": "Skip to content",
+    "preview": {
+      "expand": "Enlarge image",
+      "close": "Close image"
+    },
     "nav": {
       "product": "Product",
+      "primary": "Main navigation",
+      "products": "Products",
+      "overview": "Overview",
+      "overviewHint": "Chat, documents and model choice",
+      "connectHint": "Website, email and messaging",
+      "agentsHint": "Set up tasks and approvals",
       "deploy": "Install",
       "connect": "Channels",
       "agents": "Assistants",
@@ -2100,9 +2110,9 @@
     },
     "hero": {
       "eyebrow": "SYNAPLAN",
-      "title": "Your own AI, on your files.",
+      "title": "Open-source AI for your documents.",
       "tagline": "Own the flow.",
-      "subtitle": "Open-source AI for your own documents — offers, customer answers, contracts, with the model you choose and the cost in view.",
+      "subtitle": "Draft proposals, answer customer questions and review contracts. Choose your AI model and see what each answer costs.",
       "install": {
         "docker": "Start Docker Desktop first.",
         "docs": "Install guide",
@@ -2238,28 +2248,29 @@
     },
     "signals": {
       "num": "01",
-      "title": "The same answer",
+      "title": "Channels",
+      "more": "Explore channels",
       "engineerTitle": "Incoming signals",
-      "heading": "In the chat, on your website, by email, on WhatsApp and Telegram.",
+      "heading": "One assistant for all your customer enquiries.",
       "engineerHeading": "WhatsApp, Outlook, mail and website — one AI for every channel.",
-      "text": "One question, one knowledge base, one price. The assistant is the same wherever the question arrives.",
+      "text": "Your assistant uses the same approved documents to answer questions by email, in your website chat and in messaging apps.",
       "engineerText": "A GDPR-compliant AI chatbot and the same agents on WhatsApp Business, Outlook, your website widget, desktop and the API. Every message meets the same RAG knowledge base and the same rules — no matter where it came from.",
       "core": "Assistant",
       "channels": [
         {
           "key": "mail",
           "label": "Mail",
-          "desc": "The same answer by email."
+          "desc": "Sort incoming requests and draft replies."
         },
         {
           "key": "whatsapp",
           "label": "WhatsApp",
-          "desc": "The same answer on WhatsApp."
+          "desc": "Answer common questions right in the conversation."
         },
         {
           "key": "web",
           "label": "Web",
-          "desc": "The same answer on your website."
+          "desc": "Help visitors choose a product in chat."
         },
         {
           "key": "api",
@@ -2274,13 +2285,14 @@
         {
           "key": "desktop",
           "label": "Desktop",
-          "desc": "A program for the desk."
+          "desc": "Work with local files."
         }
       ]
     },
     "core": {
       "num": "02",
       "title": "The assistant",
+      "more": "Explore assistants",
       "engineerTitle": "Agent core",
       "heading": "It reads the documents and shows what the answer costs.",
       "engineerHeading": "AI agents with RAG, tools — and a human where it matters.",
@@ -2620,10 +2632,12 @@
     },
     "pages": {
       "product": {
-        "eyebrow": "THE PRODUCT",
-        "title": "The open AI for your own documents.",
-        "lead": "Synaplan answers from your documents, with the source, a choice of model, and a visible price. In the cloud or on your own servers. The code is Apache-2.0 and free of a licence fee.",
-        "inventoryTitle": "The inventory",
+        "eyebrow": "PRODUCT OVERVIEW",
+        "title": "Ask your documents a question.",
+        "lead": "Synaplan finds the right clause in a contract, cites the source and drafts a reply. Choose your model and run the open-source platform in the cloud or on your own server.",
+        "preview": "Synaplan chat shows which models contributed to an answer.",
+        "install": "Self-host",
+        "inventoryTitle": "Features at a glance",
         "inventory": [
           {
             "id": "SYS-01",
@@ -2677,16 +2691,16 @@
           {
             "id": "SYS-08",
             "name": "MCP",
-            "desc": "Server and client for the Model Context Protocol. Plug tools in, expose your knowledge out.",
+            "desc": "Connect tools and share knowledge through the Model Context Protocol.",
             "status": "operational",
-            "href": "/connect"
+            "href": "/connect#systems"
           },
           {
             "id": "SYS-09",
             "name": "Connections",
             "desc": "Microsoft 365, Nextcloud, Dropbox, WebDAV, CalDAV. Read, write, export.",
             "status": "operational",
-            "href": "/connect"
+            "href": "/connect#systems"
           },
           {
             "id": "SYS-10",
@@ -2699,9 +2713,9 @@
         "sections": [
           {
             "num": "01",
-            "title": "For the people who ask",
-            "heading": "Ask once. The answer comes from your own documents.",
-            "text": "One example. The question is in English, the quote is a German PDF. The assistant reads the passage that decides and puts the source beside the answer. The file stays in the folder.",
+            "title": "Document search",
+            "heading": "Where does it say when delivery is due?",
+            "text": "Ask in chat how long delivery takes. Synaplan searches the quote and shows you the relevant passage in the PDF so you can check the answer.",
             "items": [
               {
                 "label": "Source beside it",
@@ -2709,7 +2723,7 @@
               },
               {
                 "label": "The price is one click",
-                "text": "The model, the tokens, and what was sent. In the example that is less than a cent."
+                "text": "See which model answered, how many tokens it used and what the request cost."
               },
               {
                 "label": "Choice of model",
@@ -2723,9 +2737,9 @@
           },
           {
             "num": "02",
-            "title": "For the people who do more",
-            "heading": "Tools, several steps, and an approval before anything goes out.",
-            "text": "The assistant can use tools and work through a task in several steps. An email or a change goes out only after a person approves it.",
+            "title": "Assistants",
+            "heading": "From customer question to draft reply.",
+            "text": "Your assistant reads the request, checks the delivery date and drafts an email for you to review before sending.",
             "items": [
               {
                 "label": "Tools",
@@ -2733,7 +2747,7 @@
               },
               {
                 "label": "Several steps",
-                "text": "The assistant reads, searches, and reaches the passage that decides."
+                "text": "Ask the assistant to combine information from several documents."
               },
               {
                 "label": "Approval",
@@ -2747,9 +2761,9 @@
           },
           {
             "num": "03",
-            "title": "For the people who decide",
-            "heading": "The code is yours. So is the operation, if you want it.",
-            "text": "Apache-2.0, readable, with no licence fee. You use Synaplan in the cloud or on your own servers.",
+            "title": "Hosting and costs",
+            "heading": "Start in the cloud or host it yourself.",
+            "text": "Use our hosted service or install Synaplan with Docker. On your own server, you can also run local models.",
             "items": [
               {
                 "label": "No licence fee",
@@ -2856,21 +2870,21 @@
       },
       "connect": {
         "eyebrow": "CHANNELS",
-        "title": "The same answer on your website, by email, on WhatsApp and Telegram.",
-        "lead": "The assistant is the same wherever the question arrives. Outlook is an add-in in the mail program. The files can stay in OpenCloud, Nextcloud, Dropbox or ownCloud.online.",
-        "channelsTitle": "Inbound channels",
+        "title": "Answer customers where they ask.",
+        "lead": "When does the studio open? Which classes are available? Synaplan uses your approved content to answer on your website, by email and in messaging apps.",
+        "preview": "In the website chat, the assistant answers a question about opening hours and links to the class schedule.",
+        "widget": "Explore chat widget",
+        "channelsTitle": "Ways to reach your customers",
         "channels": [
           {
             "id": "CH-01",
             "name": "Outlook add-in",
-            "text": "Synamail lives inside Outlook: summarise threads, draft replies from your knowledge, file to the right place. Web, Windows, Mac.",
-            "href": "/connect"
+            "text": "Summarise long email conversations and draft replies directly in Outlook."
           },
           {
             "id": "CH-02",
             "name": "WhatsApp Business",
-            "text": "A business number answered by an agent that knows your FAQ, your opening hours and your booking system — with hand-off to a human.",
-            "href": "/solutions/chat-widget"
+            "text": "Answer common questions on your business number and hand the conversation over to your team when needed."
           },
           {
             "id": "CH-03",
@@ -2881,19 +2895,18 @@
           {
             "id": "CH-04",
             "name": "Mail",
-            "text": "Mailboxes as agent queues: classify, answer, escalate. Every reply logged.",
-            "href": "/connect"
+            "text": "Sort incoming messages by topic and prepare replies for your team."
           },
           {
             "id": "CH-05",
             "name": "REST API",
-            "text": "OpenAPI 3 contract plus an Anthropic-compatible Messages gateway — point existing SDKs at your own Synaplan.",
+            "text": "Bring Synaplan into your own application using the documented API.",
             "href": "/source"
           },
           {
             "id": "CH-06",
             "name": "Desktop",
-            "text": "Synaplan Desktop pairs a computer with your workspace and runs agent skills locally under a folder allowlist.",
+            "text": "Connect your computer to Synaplan and choose which local folders your assistant can use.",
             "href": "/agents"
           }
         ],
@@ -2929,35 +2942,38 @@
       },
       "agents": {
         "eyebrow": "ASSISTANTS",
-        "title": "Tools, several steps, and an approval before anything goes out.",
-        "lead": "The assistant reads the documents, can use tools, and works through a task in several steps. An email or a change goes out only after a person approves it.",
-        "pipelineTitle": "Mission profile",
+        "title": "Your assistant drafts the reply. You approve it.",
+        "lead": "A customer asks about a contract deadline. Your assistant finds the clause and drafts an email. You review the source and the draft before sending.",
+        "preview": "Set instructions for the assistant and choose which tools it can use.",
+        "start": "Open Synaplan",
+        "contact": "Talk to us",
+        "pipelineTitle": "How an answer takes shape",
         "sections": [
           {
             "num": "01",
-            "title": "Knowledge first",
-            "heading": "Agents read your documents before they open their beak.",
-            "text": "Retrieval-augmented generation over uploaded files, connected drives and mailboxes. Per-user memories add what the person prefers. Sources are cited.",
+            "title": "Sources",
+            "heading": "Which documents can the assistant use?",
+            "text": "Upload documents or connect your file storage. Follow the citation to check the passage behind an answer.",
             "items": [
               {
                 "label": "Documents",
-                "text": "PDF, Office, mail, images with OCR — chunked and embedded."
+                "text": "Search PDFs, Office files and emails. Text recognition makes scans searchable too."
               },
               {
                 "label": "Memories",
-                "text": "What the user told you last month, stored per user, visible and deletable."
+                "text": "View and delete saved preferences, such as how you like to be addressed."
               },
               {
-                "label": "Scopes",
-                "text": "Which agent may read which folder is a setting, not a hope."
+                "label": "Access",
+                "text": "Choose which folders the assistant may search."
               }
             ]
           },
           {
             "num": "02",
-            "title": "Tools and skills",
-            "heading": "Payloads: what the agent may actually do.",
-            "text": "Tools are explicit: built-in actions, plugins, MCP servers, and Agent Skills that run on the user's own computer through the desktop client.",
+            "title": "Tools",
+            "heading": "What should the assistant do?",
+            "text": "Choose tools for the task. To confirm an appointment, for example, the assistant needs access to your calendar and email.",
             "items": [
               {
                 "label": "Built-in",
@@ -2969,36 +2985,36 @@
               },
               {
                 "label": "Desktop skills",
-                "text": "Runs locally under a folder allowlist. No shell is ever constructed."
+                "text": "Run tasks on your computer in the folders you have approved."
               }
             ]
           },
           {
             "num": "03",
-            "title": "Mission control",
-            "heading": "A human approves before anything is written.",
-            "text": "Approval gates are part of the pipeline. Pending missions show up where people already work — in Synaplan, in Outlook, on the phone. Approve, reject, or edit and approve.",
+            "title": "Approvals",
+            "heading": "When should your team step in?",
+            "text": "Choose which actions need approval. Your team can review, edit or reject a draft email before it goes out.",
             "items": [
               {
                 "label": "Approvals",
-                "text": "Per tool, per agent, per amount — policy decides what needs a person."
+                "text": "For example, allow calendar lookups but require approval to send invitations."
               },
               {
-                "label": "Telemetry",
-                "text": "Every retrieval, model call and tool execution in the audit log."
+                "label": "Audit log",
+                "text": "Check which models and tools the assistant used."
               },
               {
-                "label": "Stop button",
-                "text": "Turn an agent off from the same row. The consequence is stated in one sentence."
+                "label": "Pause",
+                "text": "Turn the assistant off while you revise its workflow."
               }
             ]
           }
         ],
         "cta": {
-          "title": "Give your AI a job.",
-          "text": "Build a first agent on our platform in minutes, or read how the pipeline works in the docs.",
-          "primary": "Start on the platform",
-          "secondary": "Agent docs"
+          "title": "Ready for your first assistant?",
+          "text": "Compare plans or follow the documentation to set up your assistant.",
+          "primary": "Compare plans",
+          "secondary": "Read the docs"
         }
       },
       "source": {

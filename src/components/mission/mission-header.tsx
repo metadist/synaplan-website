@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Bot, ChevronDown, Layers, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LINKS } from "@/lib/constants";
@@ -10,16 +11,81 @@ import { ParrotGlyph } from "./parrot-glyph";
 import { Lamp } from "./primitives";
 import { applyParrotEnabled, useParrotEnabled } from "./mode";
 
-export const MISSION_NAV = [
-  { key: "product", href: "/product" },
-  { key: "deploy", href: "/deploy" },
-  { key: "connect", href: "/connect" },
-  { key: "agents", href: "/agents" },
-  { key: "source", href: "/source" },
+const PRODUCTS = [
+  { key: "overview", href: "/product", icon: Layers },
+  { key: "connect", href: "/connect", icon: MessagesSquare },
+  { key: "agents", href: "/agents", icon: Bot },
 ] as const;
 
-/** Desktop bar stays short. Source stays in the menu and the footer. */
-const DESKTOP_NAV = MISSION_NAV.filter((item) => item.key !== "source");
+function ProductMenu({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations("mission.nav");
+  const pathname = usePathname();
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const active = PRODUCTS.some(({ href }) => pathname === href);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setExpanded(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [expanded]);
+
+  return (
+    <div
+      ref={root}
+      className="relative"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+      }}
+      onKeyDown={(event) => {
+        if (expanded && event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          setExpanded(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        aria-controls={panelId}
+        aria-expanded={expanded}
+        data-active={active}
+        className="mc-nav-link mc-product-toggle"
+        onClick={() => setExpanded(!expanded)}
+      >
+        {t("products")}
+        <ChevronDown aria-hidden className={`size-4 motion-safe:transition-transform ${expanded ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={panelId} hidden={!expanded} className="mc-product-menu">
+        {PRODUCTS.map(({ key, href, icon: Icon }) => (
+          <li key={key}>
+            <Link
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => {
+                setExpanded(false);
+                onNavigate?.();
+              }}
+            >
+              <Icon aria-hidden className="size-5 shrink-0" />
+              <span>
+                <span className="block font-semibold">{t(key)}</span>
+                <span className="block text-sm text-[var(--mc-text-muted)]">{t(`${key}Hint`)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function LocaleSwitch({ className }: { className?: string }) {
   const locale = useLocale();
@@ -57,18 +123,14 @@ function ParrotSwitch() {
 }
 
 export function MissionHeader() {
-  const t = useTranslations("mission");
   const pathname = usePathname();
+  return <HeaderNavigation key={pathname} pathname={pathname} />;
+}
+
+function HeaderNavigation({ pathname }: { pathname: string }) {
+  const t = useTranslations("mission");
   const [open, setOpen] = useState(false);
-  const [portalReady, setPortalReady] = useState(false);
-
-  useEffect(() => {
-    setPortalReady(true);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const drawer = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -79,20 +141,20 @@ export function MissionHeader() {
     return () => mq.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  // Lock scroll while the drawer is open; Escape closes it.
+  // A modal dialog keeps keyboard focus in the drawer and restores it on close.
   // html + body: iOS Safari ignores overflow:hidden on body alone.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const prevBody = document.body.style.overflow;
     const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
+    const dialog = drawer.current;
+    dialog?.showModal();
     return () => {
+      dialog?.close();
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
-      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -111,12 +173,11 @@ export function MissionHeader() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-          {DESKTOP_NAV.map((item) => (
-            <Link key={item.key} href={item.href} className="mc-nav-link" aria-current={isActive(item.href) ? "page" : undefined}>
-              {t(`nav.${item.key}`)}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label={t("nav.primary")}>
+          <ProductMenu />
+          <Link href="/deploy" className="mc-nav-link" aria-current={isActive("/deploy") ? "page" : undefined}>
+            {t("nav.deploy")}
+          </Link>
           <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="mc-nav-link">
             {t("nav.docs")} ↗
           </a>
@@ -150,13 +211,13 @@ export function MissionHeader() {
         </div>
       </div>
 
-      {portalReady && open
+      {open
         ? createPortal(
-            <div
+            <dialog
+              ref={drawer}
               id="mc-drawer"
               className="mc-drawer lg:hidden"
-              role="dialog"
-              aria-modal="true"
+              onCancel={() => setOpen(false)}
               aria-label={t("nav.menu")}
             >
               <div className="flex h-16 items-center justify-between">
@@ -168,16 +229,17 @@ export function MissionHeader() {
                   {t("nav.close")}
                 </button>
               </div>
-              <nav className="mt-4 flex flex-col" aria-label="Primary mobile">
-                {MISSION_NAV.map((item) => (
+              <nav className="mt-4 flex flex-col" aria-label={t("nav.primary")}>
+                <ProductMenu onNavigate={() => setOpen(false)} />
+                {(["deploy", "source"] as const).map((key) => (
                   <Link
-                    key={item.key}
-                    href={item.href}
+                    key={key}
+                    href={`/${key}`}
                     className="mc-nav-link"
-                    aria-current={isActive(item.href) ? "page" : undefined}
+                    aria-current={isActive(`/${key}`) ? "page" : undefined}
                     onClick={() => setOpen(false)}
                   >
-                    {t(`nav.${item.key}`)}
+                    {t(`nav.${key}`)}
                     <span aria-hidden>→</span>
                   </Link>
                 ))}
@@ -203,7 +265,7 @@ export function MissionHeader() {
                   <span className="text-[var(--mc-text)]">{t("nav.nominal")}</span>
                 </div>
               </div>
-            </div>,
+            </dialog>,
             document.querySelector(".mc") ?? document.body,
           )
         : null}

@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LINKS } from "@/lib/constants";
 import { missionMetadata, missionPageJsonLd } from "@/lib/mission-seo";
 import { FeaturePanel, PageHero, type PanelSection } from "@/components/mission/sub-page";
-import { MissionConsole } from "@/components/mission/mission-console";
+import { ProductPreview } from "@/components/mission/product-preview";
+import { Link } from "@/i18n/navigation";
 import { Pipeline } from "@/components/mission/pipeline";
 import { Reveal, SectionHead } from "@/components/mission/primitives";
 import { LaunchCta } from "@/components/mission/home-sections";
@@ -35,8 +36,13 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
         eyebrow={t("eyebrow")}
         title={t("title")}
         lead={t("lead")}
-        terms={tm.raw("searchTerms")}
-        aside={<MissionConsole />}
+        aside={<ProductPreview page="agents" />}
+        actions={
+          <>
+            <a href={LINKS.web} className="mc-btn mc-btn--primary">{t("start")}</a>
+            <Link href="/contact" className="mc-btn">{t("contact")}</Link>
+          </>
+        }
       />
       <section className="mc-section mc-panel-light">
         <div className="mc-wrap">

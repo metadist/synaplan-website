@@ -2075,8 +2075,18 @@
     },
     "brand": "Mission Control",
     "skip": "Zum Inhalt springen",
+    "preview": {
+      "expand": "Bild vergrößern",
+      "close": "Bild schließen"
+    },
     "nav": {
       "product": "Produkt",
+      "primary": "Hauptnavigation",
+      "products": "Produkte",
+      "overview": "Übersicht",
+      "overviewHint": "Chat, Dokumente und Modellwahl",
+      "connectHint": "Website, E-Mail und Messenger",
+      "agentsHint": "Aufgaben und Freigaben",
       "deploy": "Installieren",
       "connect": "Kanäle",
       "agents": "Assistenten",
@@ -2100,9 +2110,9 @@
     },
     "hero": {
       "eyebrow": "SYNAPLAN",
-      "title": "Ihre eigene KI, auf Ihren Dateien.",
+      "title": "Open-Source-KI für Ihre Dokumente.",
       "tagline": "Own the flow.",
-      "subtitle": "Open-Source-KI für die eigenen Unterlagen — Angebote, Kundenantworten, Verträge, mit dem Modell Ihrer Wahl und den Kosten im Blick.",
+      "subtitle": "Entwerfen Sie Angebote, beantworten Sie Kundenfragen und prüfen Sie Verträge. Sie wählen das KI-Modell und sehen, was jede Antwort kostet.",
       "install": {
         "docker": "Zuerst Docker Desktop starten.",
         "docs": "Installationsanleitung",
@@ -2238,28 +2248,29 @@
     },
     "signals": {
       "num": "01",
-      "title": "Dieselbe Antwort",
+      "title": "Kanäle",
+      "more": "Alle Kanäle ansehen",
       "engineerTitle": "Eingehende Signale",
-      "heading": "Im Chat, auf der Website, in der Mail, auf WhatsApp und Telegram.",
+      "heading": "Ein Assistent für alle Kundenanfragen.",
       "engineerHeading": "WhatsApp, Outlook, Mail und Website — eine KI für jeden Kanal.",
-      "text": "Eine Frage, eine Wissensbasis, ein Preis. Der Assistent ist derselbe, egal wo sie ankommt.",
+      "text": "Ob per E-Mail, im Website-Chat oder im Messenger: Ihr Assistent nutzt dieselben freigegebenen Unterlagen.",
       "engineerText": "Ein DSGVO-konformer KI-Chatbot und dieselben Agenten auf WhatsApp Business, Outlook, Ihrem Website-Widget, Desktop und der API. Jede Nachricht trifft auf dieselbe RAG-Wissensdatenbank und dieselben Regeln — egal, woher sie kommt.",
       "core": "Assistent",
       "channels": [
         {
           "key": "mail",
           "label": "Mail",
-          "desc": "Dieselbe Antwort in der Mail."
+          "desc": "Anfragen sortieren und Antworten vorbereiten."
         },
         {
           "key": "whatsapp",
           "label": "WhatsApp",
-          "desc": "Dieselbe Antwort auf WhatsApp."
+          "desc": "Häufige Fragen direkt im Messenger klären."
         },
         {
           "key": "web",
           "label": "Web",
-          "desc": "Dieselbe Antwort auf Ihrer Website."
+          "desc": "Besucher im Chat zu Ihren Angeboten beraten."
         },
         {
           "key": "api",
@@ -2274,13 +2285,14 @@
         {
           "key": "desktop",
           "label": "Desktop",
-          "desc": "Programm für den Schreibtisch."
+          "desc": "Mit lokalen Dateien arbeiten."
         }
       ]
     },
     "core": {
       "num": "02",
       "title": "Der Assistent",
+      "more": "Assistenten entdecken",
       "engineerTitle": "Agent-Kern",
       "heading": "Er liest die Unterlagen und zeigt, was die Antwort kostet.",
       "engineerHeading": "KI-Agenten mit RAG, Tools — und einem Menschen, wo es zählt.",
@@ -2620,10 +2632,12 @@
     },
     "pages": {
       "product": {
-        "eyebrow": "DAS PRODUKT",
-        "title": "Die offene KI für die eigenen Unterlagen.",
-        "lead": "Synaplan antwortet aus Ihren Unterlagen, mit Quelle, Modellwahl und sichtbarem Preis. In der Cloud oder auf eigenen Servern. Der Code steht unter Apache-2.0 und bleibt ohne Lizenzgebühr nutzbar.",
-        "inventoryTitle": "Das Inventar",
+        "eyebrow": "PRODUKTÜBERSICHT",
+        "title": "Fragen Sie Ihre Dokumente.",
+        "lead": "Synaplan findet die passende Stelle im Vertrag, nennt die Quelle und entwirft eine Antwort. Sie wählen das Modell und nutzen die Open-Source-Plattform in der Cloud oder auf Ihrem Server.",
+        "preview": "Im Synaplan-Chat sehen Sie, welche Modelle an einer Antwort beteiligt waren.",
+        "install": "Selbst hosten",
+        "inventoryTitle": "Funktionen im Überblick",
         "inventory": [
           {
             "id": "SYS-01",
@@ -2677,16 +2691,16 @@
           {
             "id": "SYS-08",
             "name": "MCP",
-            "desc": "Server und Client für das Model Context Protocol. Tools einstecken, Wissen bereitstellen.",
+            "desc": "Über das Model Context Protocol Werkzeuge verbinden und Wissen bereitstellen.",
             "status": "in betrieb",
-            "href": "/connect"
+            "href": "/connect#systems"
           },
           {
             "id": "SYS-09",
             "name": "Verbindungen",
             "desc": "Microsoft 365, Nextcloud, Dropbox, WebDAV, CalDAV. Lesen, schreiben, exportieren.",
             "status": "in betrieb",
-            "href": "/connect"
+            "href": "/connect#systems"
           },
           {
             "id": "SYS-10",
@@ -2699,9 +2713,9 @@
         "sections": [
           {
             "num": "01",
-            "title": "Für die, die fragen",
-            "heading": "Einmal fragen. Die Antwort kommt aus den eigenen Unterlagen.",
-            "text": "Ein Beispiel. Die Frage ist auf Englisch, das Angebot ein deutsches PDF. Der Assistent liest die Stelle, die entscheidet, und legt die Quelle daneben. Die Datei bleibt in der Ablage.",
+            "title": "Dokumentensuche",
+            "heading": "Wo steht die Lieferfrist?",
+            "text": "Fragen Sie im Chat, wie lange die Lieferung dauert. Synaplan sucht im Angebot und zeigt die passende Passage im PDF. So können Sie die Antwort direkt prüfen.",
             "items": [
               {
                 "label": "Quelle daneben",
@@ -2709,7 +2723,7 @@
               },
               {
                 "label": "Preis auf einen Klick",
-                "text": "Modell, Tokens und was geschickt wurde. Im Beispiel liegt das unter einem Cent."
+                "text": "Sehen Sie nach, welches Modell geantwortet hat, wie viele Tokens es verbraucht hat und was die Anfrage kostet."
               },
               {
                 "label": "Modellwahl",
@@ -2723,9 +2737,9 @@
           },
           {
             "num": "02",
-            "title": "Für die, die mehr tun",
-            "heading": "Werkzeuge, mehrere Schritte, und eine Freigabe, bevor etwas hinausgeht.",
-            "text": "Der Assistent kann Werkzeuge nutzen und eine Aufgabe in mehreren Schritten erledigen. Eine Mail oder eine Änderung geht erst hinaus, wenn ein Mensch sie freigibt.",
+            "title": "Assistenten",
+            "heading": "Von der Kundenfrage zum Antwortentwurf.",
+            "text": "Der Assistent liest die Anfrage, prüft die Lieferfrist und formuliert eine E-Mail. Sie prüfen den Entwurf vor dem Versand.",
             "items": [
               {
                 "label": "Werkzeuge",
@@ -2733,7 +2747,7 @@
               },
               {
                 "label": "Mehrere Schritte",
-                "text": "Der Assistent liest, sucht und kommt zur Stelle, die entscheidet."
+                "text": "Lassen Sie den Assistenten Informationen aus mehreren Dokumenten zusammenführen."
               },
               {
                 "label": "Freigabe",
@@ -2747,9 +2761,9 @@
           },
           {
             "num": "03",
-            "title": "Für die, die entscheiden",
-            "heading": "Der Code gehört Ihnen. Der Betrieb auch, wenn Sie wollen.",
-            "text": "Apache-2.0, lesbar, ohne Lizenzgebühr. Sie nutzen Synaplan in der Cloud oder auf eigenen Servern.",
+            "title": "Betrieb und Kosten",
+            "heading": "In der Cloud starten oder selbst hosten.",
+            "text": "Nutzen Sie Synaplan als gehosteten Dienst oder installieren Sie die Plattform mit Docker. Im eigenen Betrieb können Sie auch lokale Modelle einsetzen.",
             "items": [
               {
                 "label": "Keine Lizenzgebühr",
@@ -2856,21 +2870,21 @@
       },
       "connect": {
         "eyebrow": "KANÄLE",
-        "title": "Dieselbe Antwort auf Website, in der Mail, auf WhatsApp und Telegram.",
-        "lead": "Der Assistent ist derselbe, egal wo die Frage ankommt. Outlook ist ein Zusatz im Mailprogramm. Die Dateien können in OpenCloud, Nextcloud, Dropbox oder ownCloud.online bleiben.",
-        "channelsTitle": "Eingehende Kanäle",
+        "title": "Antworten, wo Ihre Kunden fragen.",
+        "lead": "Wann öffnet das Studio? Welche Kurse gibt es? Synaplan nutzt Ihre freigegebenen Inhalte für Antworten auf der Website, per E-Mail und im Messenger.",
+        "preview": "Im Website-Chat beantwortet der Assistent eine Frage zu den Öffnungszeiten und verlinkt den Kursplan.",
+        "widget": "Chat-Widget ansehen",
+        "channelsTitle": "So erreichen Sie Ihre Kunden",
         "channels": [
           {
             "id": "CH-01",
             "name": "Outlook-Add-in",
-            "text": "Synamail lebt in Outlook: Threads zusammenfassen, Antworten aus Ihrem Wissen entwerfen, richtig ablegen. Web, Windows, Mac.",
-            "href": "/connect"
+            "text": "Lange E-Mail-Verläufe zusammenfassen und direkt in Outlook eine Antwort entwerfen."
           },
           {
             "id": "CH-02",
             "name": "WhatsApp Business",
-            "text": "Eine Geschäftsnummer, beantwortet von einem Agenten, der Ihre FAQ, Öffnungszeiten und Ihr Buchungssystem kennt — mit Übergabe an einen Menschen.",
-            "href": "/solutions/chat-widget"
+            "text": "Häufige Fragen über Ihre Geschäftsnummer beantworten und bei Bedarf an Ihr Team übergeben."
           },
           {
             "id": "CH-03",
@@ -2881,19 +2895,18 @@
           {
             "id": "CH-04",
             "name": "Mail",
-            "text": "Postfächer als Agenten-Queues: klassifizieren, antworten, eskalieren. Jede Antwort protokolliert.",
-            "href": "/connect"
+            "text": "Eingehende Nachrichten nach Anliegen sortieren und Antworten für Ihr Team vorbereiten."
           },
           {
             "id": "CH-05",
             "name": "REST-API",
-            "text": "OpenAPI-3-Vertrag plus Anthropic-kompatibles Messages-Gateway — bestehende SDKs auf Ihr eigenes Synaplan richten.",
+            "text": "Binden Sie Synaplan über die dokumentierte API in Ihre eigene Anwendung ein.",
             "href": "/source"
           },
           {
             "id": "CH-06",
             "name": "Desktop",
-            "text": "Synaplan Desktop koppelt einen Rechner mit Ihrem Workspace und führt Agent Skills lokal unter einer Ordner-Allowlist aus.",
+            "text": "Verbinden Sie Ihren Rechner mit Synaplan und wählen Sie aus, mit welchen lokalen Ordnern der Assistent arbeiten darf.",
             "href": "/agents"
           }
         ],
@@ -2929,35 +2942,38 @@
       },
       "agents": {
         "eyebrow": "ASSISTENTEN",
-        "title": "Werkzeuge, mehrere Schritte, und eine Freigabe, bevor etwas hinausgeht.",
-        "lead": "Der Assistent liest die Unterlagen, kann Werkzeuge nutzen und eine Aufgabe in mehreren Schritten erledigen. Eine Mail oder eine Änderung geht erst hinaus, wenn ein Mensch sie freigibt.",
-        "pipelineTitle": "Missionsprofil",
+        "title": "Ihr Assistent entwirft die Antwort. Sie geben sie frei.",
+        "lead": "Ein Kunde fragt nach einer Vertragsfrist. Ihr Assistent sucht die Klausel und formuliert eine E-Mail. Sie prüfen Quelle und Entwurf vor dem Versand.",
+        "preview": "Hier legen Sie die Anweisungen für den Assistenten fest und wählen seine Werkzeuge aus.",
+        "start": "Synaplan öffnen",
+        "contact": "Beratung anfragen",
+        "pipelineTitle": "So entsteht eine Antwort",
         "sections": [
           {
             "num": "01",
-            "title": "Wissen zuerst",
-            "heading": "Agenten lesen Ihre Dokumente, bevor sie den Schnabel öffnen.",
-            "text": "Retrieval-Augmented Generation über hochgeladene Dateien, verbundene Laufwerke und Postfächer. Memories pro Nutzer ergänzen, was die Person bevorzugt. Quellen werden belegt.",
+            "title": "Wissensquellen",
+            "heading": "Welche Unterlagen darf der Assistent nutzen?",
+            "text": "Laden Sie Dokumente hoch oder verbinden Sie Ihre Dateiablage. Über die Quellenangabe prüfen Sie, auf welche Textstelle sich die Antwort bezieht.",
             "items": [
               {
                 "label": "Dokumente",
-                "text": "PDF, Office, Mail, Bilder mit OCR — in Abschnitte zerlegt und eingebettet."
+                "text": "PDFs, Office-Dateien und E-Mails durchsuchen. Texterkennung macht auch Scans lesbar."
               },
               {
                 "label": "Memories",
-                "text": "Was der Nutzer Ihnen letzten Monat gesagt hat, pro Nutzer gespeichert, sichtbar und löschbar."
+                "text": "Gespeicherte Vorlieben wie die gewünschte Anrede können Sie einsehen und löschen."
               },
               {
                 "label": "Bereiche",
-                "text": "Welcher Agent welchen Ordner lesen darf, ist eine Einstellung, keine Hoffnung."
+                "text": "Legen Sie fest, welche Ordner der Assistent durchsuchen darf."
               }
             ]
           },
           {
             "num": "02",
-            "title": "Tools und Skills",
-            "heading": "Payloads: Was der Agent tatsächlich tun darf.",
-            "text": "Tools sind explizit: eingebaute Aktionen, Plugins, MCP-Server und Agent Skills, die über den Desktop-Client auf dem Rechner der Nutzer laufen.",
+            "title": "Werkzeuge",
+            "heading": "Was soll der Assistent erledigen?",
+            "text": "Wählen Sie passende Werkzeuge für die Aufgabe. Für eine Terminbestätigung braucht Ihr Assistent zum Beispiel Zugriff auf Kalender und E-Mail.",
             "items": [
               {
                 "label": "Eingebaut",
@@ -2969,36 +2985,36 @@
               },
               {
                 "label": "Desktop-Skills",
-                "text": "Laufen lokal unter einer Ordner-Allowlist. Es wird niemals eine Shell konstruiert."
+                "text": "Lokale Aufgaben laufen auf Ihrem Rechner in den freigegebenen Ordnern."
               }
             ]
           },
           {
             "num": "03",
-            "title": "Mission Control",
-            "heading": "Ein Mensch gibt frei, bevor etwas geschrieben wird.",
-            "text": "Freigabe-Gates sind Teil der Pipeline. Offene Missionen erscheinen dort, wo Menschen ohnehin arbeiten — in Synaplan, in Outlook, auf dem Handy. Freigeben, ablehnen oder bearbeiten und freigeben.",
+            "title": "Freigaben",
+            "heading": "Wann soll Ihr Team entscheiden?",
+            "text": "Legen Sie fest, welche Aktionen eine Freigabe brauchen. So kann Ihr Team einen E-Mail-Entwurf prüfen, ändern oder ablehnen.",
             "items": [
               {
                 "label": "Freigaben",
-                "text": "Pro Tool, pro Agent, pro Betrag — die Regel entscheidet, was einen Menschen braucht."
+                "text": "Zum Beispiel: Termine nachschlagen erlauben, Einladungen erst nach Bestätigung versenden."
               },
               {
-                "label": "Telemetrie",
-                "text": "Jeder Abruf, jeder Modellaufruf und jede Tool-Ausführung im Audit-Log."
+                "label": "Protokoll",
+                "text": "Prüfen Sie im Audit-Log, welche Modelle und Werkzeuge zum Einsatz kamen."
               },
               {
-                "label": "Stopp-Knopf",
-                "text": "Einen Agenten aus derselben Zeile abschalten. Die Konsequenz steht in einem Satz."
+                "label": "Pausieren",
+                "text": "Deaktivieren Sie den Assistenten, wenn Sie seinen Ablauf überarbeiten möchten."
               }
             ]
           }
         ],
         "cta": {
-          "title": "Geben Sie Ihrer KI einen Job.",
-          "text": "In Minuten einen ersten Agenten auf unserer Plattform bauen — oder in der Doku lesen, wie die Pipeline funktioniert.",
-          "primary": "Auf der Plattform starten",
-          "secondary": "Agenten-Doku"
+          "title": "Bereit für Ihren ersten Assistenten?",
+          "text": "Vergleichen Sie die Tarife oder lesen Sie in der Dokumentation, wie Sie Ihren Assistenten einrichten.",
+          "primary": "Tarife ansehen",
+          "secondary": "Zur Doku"
         }
       },
       "source": {

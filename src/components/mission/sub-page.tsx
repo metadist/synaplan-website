@@ -106,12 +106,14 @@ export function PageHero({
   lead,
   terms,
   aside,
+  actions,
 }: {
   eyebrow: string;
   title: string;
   lead: string;
   terms?: string[];
   aside?: ReactNode;
+  actions?: ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden pt-14 pb-12 sm:pt-20 lg:pt-24 lg:pb-16">
@@ -125,6 +127,7 @@ export function PageHero({
           <h1 className="mc-display mt-6 max-w-4xl">{title}</h1>
           {terms ? <SearchTerms terms={terms} /> : null}
           <p className="mc-lead mt-6 max-w-2xl">{lead}</p>
+          {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
         </div>
         {aside ? <div>{aside}</div> : null}
       </div>
@@ -165,12 +168,14 @@ export function FeaturePanel({ section, light = false, tag, children }: { sectio
 
 /** Generic card grid with an ID chip per card (inventory / channels / systems). */
 export function IdCardGrid({
+  id,
   num,
   title,
   cards,
   light = false,
   columns = 3,
 }: {
+  id?: string;
   num: string;
   title: string;
   light?: boolean;
@@ -179,7 +184,7 @@ export function IdCardGrid({
 }) {
   const cols = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <section className={`mc-section ${light ? "mc-panel-light" : ""}`}>
+    <section id={id} className={`mc-section scroll-mt-16 ${light ? "mc-panel-light" : ""}`}>
       <div className="mc-wrap">
         <SectionHead num={num} title={title} />
         <ul className={`grid gap-3 ${cols}`}>
@@ -201,7 +206,7 @@ export function IdCardGrid({
               </>
             );
             return (
-              <Reveal key={c.id} as="li" delay={(i % 3) * 60} className="mc-card h-full transition-transform hover:-translate-y-0.5">
+              <Reveal key={c.id} as="li" delay={(i % 3) * 60} className={`mc-card h-full ${c.href ? "transition-transform hover:-translate-y-0.5" : ""}`}>
                 {c.href && c.external ? (
                   <a href={c.href} target="_blank" rel="noopener noreferrer" className="block no-underline">
                     {inner}

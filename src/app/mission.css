@@ -977,6 +977,46 @@
     font-size: 0.7rem;
     vertical-align: 0.1em;
   }
+  .mc-product-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .mc-product-toggle:is([aria-expanded="true"], [data-active="true"]) {
+    color: var(--mc-blue);
+  }
+  .mc-product-menu {
+    padding: 0.5rem;
+    background: var(--mc-paper);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius);
+  }
+  .mc-product-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.8rem;
+    border-radius: var(--mc-radius-sm);
+    text-decoration: none;
+  }
+  .mc-product-menu a:is(:hover, :focus-visible, [aria-current="page"]) {
+    background: var(--color-page-tint);
+    color: var(--mc-blue);
+  }
+  .mc-product-menu svg {
+    color: var(--mc-blue);
+  }
+  @media (min-width: 1024px) {
+    .mc-product-menu {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      left: 0;
+      width: 21rem;
+      box-shadow: 0 16px 36px -10px rgb(17 17 17 / 18%);
+    }
+  }
 
   /* Mobile drawer — portaled out of the sticky header. Do not nest
      position:fixed here: iOS Safari + backdrop-filter on .mc-header
@@ -985,6 +1025,7 @@
     position: fixed;
     inset: 0;
     width: 100%;
+    max-width: none;
     height: 100dvh;
     max-height: 100dvh;
     z-index: 80;

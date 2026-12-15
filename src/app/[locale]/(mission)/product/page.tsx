@@ -3,6 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { missionMetadata, missionPageJsonLd } from "@/lib/mission-seo";
 import { FeaturePanel, IdCardGrid, PageHero, type PanelSection } from "@/components/mission/sub-page";
 import { LaunchCta } from "@/components/mission/home-sections";
+import { ProductPreview } from "@/components/mission/product-preview";
+import { TryChatButton } from "@/components/try-chat/try-chat-button";
+import { Link } from "@/i18n/navigation";
 import { fillPrices } from "@/lib/seats";
 
 const PATH = "/product";
@@ -33,12 +36,23 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(missionPageJsonLd(locale, PATH, tm("title"), tm("description"))) }}
       />
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
+      <PageHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        lead={t("lead")}
+        aside={<ProductPreview page="product" />}
+        actions={
+          <>
+            <TryChatButton className="mc-btn mc-btn--primary">{t("cta.primary")}</TryChatButton>
+            <Link href="/deploy" className="mc-btn">{t("install")}</Link>
+          </>
+        }
+      />
       {sections.map((s, i) => (
         <FeaturePanel key={s.num} section={s} light={i % 2 === 0} />
       ))}
       <IdCardGrid
-        num="00"
+        num="04"
         title={t("inventoryTitle")}
         cards={inventory.map((i) => ({ id: i.id, name: i.name, text: i.desc, status: i.status, href: i.href }))}
       />
