@@ -3057,11 +3057,11 @@
       },
       "partnerOffer": {
         "metaTitle": "AI for systems integrators — Become a Synaplan partner",
-        "metaDescription": "Hardcore open source for systems integrators. Become a Synaplan partner: 30% on support, 15% on integration, nothing on tokens.",
+        "metaDescription": "Hardcore open source for systems integrators. Become a Synaplan partner: 30% on support, 15% on integration. Sell tokens from your own GPU.",
         "eyebrow": "HARDCORE OPEN SOURCE",
         "title": "Become a Synaplan partner now.",
         "manifesto": "The coolest hardcore open-source AI for systems integrators.",
-        "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. Tokens: nothing.",
+        "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. With your own GPU, you set your own token prices.",
         "note": "One edition · The whole code · No licence fee",
         "proofs": [
           { "name": "Code", "text": "Public. Readable. Forkable." },
@@ -3088,9 +3088,9 @@
             "text": "Commission on integration work, meaning advice and consulting."
           },
           {
-            "id": "Tokens",
-            "name": "0%",
-            "text": "There is no commission on model usage."
+            "id": "Your own tokens",
+            "name": "100%",
+            "text": "Using your own GPU? You keep all the token revenue. We pass on third-party costs without a markup. Your customers see the price of each AI request."
           }
         ],
         "waysNum": "01",
@@ -3186,7 +3186,7 @@
           {
             "id": "TOK",
             "name": "Tokens",
-            "text": "There is no commission on model usage. Installations use the yearly prices above."
+            "text": "Run a model on your own GPU, set your token price and keep 100% of the revenue. We pass on third-party token costs without a markup."
           }
         ],
         "sidesNum": "06",
@@ -3251,7 +3251,7 @@
           },
           {
             "q": "Is there a commission?",
-            "a": "Yes. 30% on support contracts for as long as the contract runs. 15% on advice and integration. No commission on tokens. Distributors with their own partner network earn 50%."
+            "a": "Yes. 30% on support contracts for as long as the contract runs. 15% on advice and integration. There is no commission on third-party tokens. When you sell tokens from your own GPU, you keep 100% of the revenue. Distributors with their own partner network earn 50%."
           },
           {
             "q": "Can I start without a named customer?",
