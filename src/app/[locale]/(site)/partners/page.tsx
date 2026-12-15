@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { IdCardGrid, PageHero } from "@/components/mission/sub-page";
-import { Reveal, SectionHead } from "@/components/mission/primitives";
+import { PartnerOrbit, PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
+import { Lamp, SectionHead } from "@/components/mission/primitives";
 import { LINKS } from "@/lib/constants";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
 
@@ -61,70 +61,123 @@ export default async function PartnerOfferPage({
   const partnerMail = mailLink(t("mailPartnerSubject"), body);
   const projectMail = mailLink(t("mailProjectSubject"), body);
   const questionMail = mailLink(t("mailQuestionSubject"), body);
+  const examples = t.raw("examples") as Card[];
+  const models = t.raw("models") as Card[];
+  const steps = t.raw("steps") as Card[];
+  const offer = t.raw("offer") as Card[];
+  const earn = t.raw("earn") as Card[];
+  const practice = t.raw("practice") as string[];
+  const faq = t.raw("faq") as Qa[];
 
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
-      <div className="mc-wrap -mt-4 pb-16">
-        <div className="flex flex-wrap gap-3">
-          <a href={partnerMail} className="mc-btn mc-btn--primary">
-            [ {t("ctaPartner")} ]
-          </a>
-          <a href={projectMail} className="mc-btn">
-            {t("ctaProject")}
-          </a>
+      <section className="relative overflow-hidden pt-12 pb-8 sm:pt-16 lg:pt-20">
+        <div className="mc-grid" aria-hidden />
+        <div className="mc-wrap relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="mc-label flex items-center gap-2">
+              <Lamp tone="green" pulse />
+              {t("eyebrow")}
+            </p>
+            <h1 className="mc-display mt-5 max-w-3xl">{t("title")}</h1>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={partnerMail} className="mc-btn mc-btn--primary">
+                [ {t("ctaPartner")} ]
+              </a>
+              <a href={projectMail} className="mc-btn">
+                {t("ctaProject")}
+              </a>
+            </div>
+            <p className="mc-lead mt-6 max-w-2xl">{t("lead")}</p>
+            <p className="mc-label mt-5">{t("note")}</p>
+          </div>
+          <PartnerOrbit cards={examples} note={t("examplesNote")} />
         </div>
-        <p className="mc-label mt-6">{t("note")}</p>
-      </div>
+      </section>
 
-      <IdCardGrid num={t("earnNum")} title={t("earnTitle")} cards={t.raw("earn") as Card[]} columns={2} />
-      <IdCardGrid
-        num={t("examplesNum")}
-        title={t("examplesTitle")}
-        cards={t.raw("examples") as Card[]}
-        light
-      />
-      <div className="mc-panel-light">
-        <p className="mc-wrap pb-14 text-[1.0625rem] leading-relaxed">{t("examplesNote")}</p>
-      </div>
-
-      <IdCardGrid num={t("modelsNum")} title={t("modelsTitle")} cards={t.raw("models") as Card[]} />
-
-      <section className="mc-section mc-panel-light">
+      <section className="mc-section">
         <div className="mc-wrap">
-          <SectionHead num={t("sidesNum")} title={t("sidesTitle")} />
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Reveal className="mc-card">
-              <p className="mc-section-num">01</p>
-              <p className="mt-3 text-base font-semibold">{t("youName")}</p>
-              <p className="mt-2 text-[1.0625rem] leading-relaxed">{t("youText")}</p>
-            </Reveal>
-            <Reveal delay={80} className="mc-card">
-              <p className="mc-section-num">02</p>
-              <p className="mt-3 text-base font-semibold">{t("weName")}</p>
-              <p className="mt-2 text-[1.0625rem] leading-relaxed">{t("weText")}</p>
-            </Reveal>
+          <SectionHead num={t("earnNum")} title={t("earnTitle")} />
+          <div className="grid gap-px overflow-hidden rounded-[var(--mc-radius)] border border-[var(--mc-line)] md:grid-cols-2">
+            {earn.map((item, index) => (
+              <article key={item.id} className={index === 0 ? "bg-white p-7 sm:p-10" : "bg-[var(--mc-cream-3)] p-7 sm:p-10"}>
+                <p className="mc-section-num">{item.id}</p>
+                <h2 className="mt-4 max-w-md text-3xl font-semibold tracking-tight">{item.name}</h2>
+                <p className="mt-4 max-w-md text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <IdCardGrid num={t("stepsNum")} title={t("stepsTitle")} cards={t.raw("steps") as Card[]} />
-      <IdCardGrid
-        num={t("offerNum")}
-        title={t("offerTitle")}
-        cards={t.raw("offer") as Card[]}
-        columns={2}
-        light
-      />
+      <section className="mc-section mc-panel-light">
+        <div className="mc-wrap">
+          <SectionHead num={t("examplesNum")} title={t("examplesTitle")} />
+          <p className="mb-6 max-w-2xl text-[1.0625rem] leading-relaxed">{t("examplesNote")}</p>
+          <PartnerSwitch cards={examples} label={t("examplesTitle")} sketch />
+        </div>
+      </section>
 
       <section className="mc-section">
-        <div className="mc-wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="mc-wrap">
+          <SectionHead num={t("modelsNum")} title={t("modelsTitle")} />
+          <PartnerSwitch cards={models} label={t("modelsTitle")} />
+        </div>
+      </section>
+
+      <section className="mc-section mc-panel-light">
+        <div className="mc-wrap">
+          <SectionHead num={t("sidesNum")} title={t("sidesTitle")} />
+          <div className="grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr]">
+            <article className="mc-card p-7">
+              <p className="mc-section-num">01</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{t("youName")}</h2>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed">{t("youText")}</p>
+            </article>
+            <div className="flex items-center justify-center gap-3 lg:flex-col" aria-hidden>
+              <Lamp tone="green" pulse />
+              <span className="h-px w-16 bg-[var(--mc-line-strong)] lg:h-16 lg:w-px" />
+              <Lamp tone="blue" pulse />
+            </div>
+            <article className="mc-card p-7">
+              <p className="mc-section-num">02</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight">{t("weName")}</h2>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed">{t("weText")}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="mc-section">
+        <div className="mc-wrap">
+          <SectionHead num={t("stepsNum")} title={t("stepsTitle")} />
+          <StepRail steps={steps} />
+        </div>
+      </section>
+
+      <section className="mc-section mc-panel-light">
+        <div className="mc-wrap">
+          <SectionHead num={t("offerNum")} title={t("offerTitle")} />
+          <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            {offer.map((item) => (
+              <li key={item.id} className="mc-card h-full">
+                <p className="mc-display text-4xl text-[var(--mc-blue)]">{item.id}</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">{item.name}</h3>
+                <p className="mt-2 text-[1.0625rem] leading-relaxed">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mc-section">
+        <div className="mc-wrap grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
           <SectionHead num={t("faqNum")} title={t("faqTitle")} />
           <div className="divide-y divide-[var(--mc-line)] border-y border-[var(--mc-line)]">
-            {(t.raw("faq") as Qa[]).map((item, i) => (
-              <details key={item.q} className="group py-4">
+            {faq.map((item, index) => (
+              <details key={item.q} className="group py-4" open={index === 0}>
                 <summary className="flex cursor-pointer list-none items-start gap-4 text-left [&::-webkit-details-marker]:hidden">
-                  <span className="mc-section-num mt-1.5 shrink-0">Q-{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mc-section-num mt-1.5 shrink-0">Q-{String(index + 1).padStart(2, "0")}</span>
                   <span className="flex-1 text-[1.125rem] font-semibold leading-snug">{item.q}</span>
                   <span aria-hidden className="mc-mono mt-1 transition-transform group-open:rotate-45">
                     +
@@ -141,13 +194,16 @@ export default async function PartnerOfferPage({
         <div className="mc-wrap">
           <SectionHead num={t("practiceNum")} title={t("practiceTitle")} />
           <p className="mc-lead max-w-2xl">{t("practiceLead")}</p>
-          <ul className="mt-8 grid gap-3">
-            {(t.raw("practice") as string[]).map((topic) => (
-              <li key={topic} className="mc-card mc-card-tight text-[1.0625rem] leading-relaxed">
-                {topic}
-              </li>
+          <div className="mt-8 grid gap-3 lg:grid-cols-2">
+            {practice.map((topic, index) => (
+              <article key={topic} className={index === 0 ? "mc-card p-7 lg:col-span-2" : "mc-card"}>
+                <p className="mc-section-num">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className={index === 0 ? "mt-3 max-w-3xl text-3xl font-semibold tracking-tight" : "mt-3 text-lg font-semibold tracking-tight"}>
+                  {topic}
+                </h3>
+              </article>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -155,7 +211,11 @@ export default async function PartnerOfferPage({
         <div className="mc-grid" aria-hidden />
         <div className="mc-wrap relative">
           <div className="mc-card mc-frame p-8 sm:p-12">
-            <h2 className="mc-display max-w-3xl">{t("closeTitle")}</h2>
+            <p className="mc-label flex items-center gap-2">
+              <Lamp tone="green" blink />
+              {t("eyebrow")}
+            </p>
+            <h2 className="mc-display mt-4 max-w-3xl">{t("closeTitle")}</h2>
             <p className="mc-lead mt-4 max-w-2xl">{t("closeText")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={partnerMail} className="mc-btn mc-btn--primary">

@@ -1396,6 +1396,37 @@
   line-height: 1.12;
 }
 
+/* Partner page: a radio chooses which panel is visible, with or without script. */
+.mc-pick-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mc-pick .mc-tab:has(.mc-pick-input:checked) {
+  background: #111111;
+  color: #f4f4f4;
+}
+.mc-pick .mc-pick-input:focus-visible + .mc-tab,
+.mc-pick .mc-tab:has(.mc-pick-input:focus-visible) {
+  outline: 2px solid var(--mc-cyan);
+  outline-offset: 1px;
+}
+.mc-pick-panel {
+  display: none;
+}
+.mc-pick:has(.mc-tabs label:nth-child(1) .mc-pick-input:checked) .mc-pick-panels > :nth-child(1),
+.mc-pick:has(.mc-tabs label:nth-child(2) .mc-pick-input:checked) .mc-pick-panels > :nth-child(2),
+.mc-pick:has(.mc-tabs label:nth-child(3) .mc-pick-input:checked) .mc-pick-panels > :nth-child(3),
+.mc-pick:has(.mc-tabs label:nth-child(4) .mc-pick-input:checked) .mc-pick-panels > :nth-child(4) {
+  display: grid;
+}
+
 /* Reading floor for older visitors. Utilities below 16px are lifted.
    The logo motto and the header menu keep their own sizes. */
 .mc .text-xs {
