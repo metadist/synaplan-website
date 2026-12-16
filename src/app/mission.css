@@ -1487,3 +1487,78 @@
   width: 1.25rem;
   height: 1.25rem;
 }
+
+/* Blog articles share the page: near-black type, the same deep-blue
+   links as the rest of the site, bold in that same ink. Unlayered so it
+   wins over the typography plugin, including its old dark-on-light invert. */
+.mc .prose {
+  --tw-prose-body: var(--mc-text);
+  --tw-prose-headings: var(--mc-text);
+  --tw-prose-lead: var(--mc-text);
+  --tw-prose-links: var(--mc-blue-deep);
+  --tw-prose-bold: var(--mc-text);
+  --tw-prose-counters: var(--mc-text-muted);
+  --tw-prose-bullets: var(--mc-text-muted);
+  --tw-prose-hr: var(--mc-line);
+  --tw-prose-quotes: var(--mc-text);
+  --tw-prose-quote-borders: var(--mc-blue-deep);
+  --tw-prose-captions: var(--mc-text-muted);
+  --tw-prose-code: var(--mc-text);
+  --tw-prose-th-borders: var(--mc-line-strong);
+  --tw-prose-td-borders: var(--mc-line);
+  color: var(--mc-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.mc .prose :is(p, li, td, dd, figcaption, em) {
+  color: var(--mc-text);
+}
+
+.mc .prose :is(h2, h3, h4, strong, b) {
+  color: var(--mc-text);
+  font-weight: 700;
+}
+
+.mc .prose :is(a) {
+  color: var(--mc-blue-deep);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--mc-blue-deep) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.mc .prose :is(a):hover {
+  color: #001f6b;
+  text-decoration-color: #001f6b;
+}
+
+.mc .prose :is(blockquote) {
+  color: var(--mc-text);
+  border-left-color: var(--mc-blue-deep);
+}
+
+.mc .prose :is(hr) {
+  border-color: var(--mc-line);
+}
+
+.mc .prose :is(code):not(pre code) {
+  color: var(--mc-text);
+  background: var(--mc-paper);
+  border: 1px solid var(--mc-line);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.mc .prose :is(pre) {
+  background: #000000;
+  color: #f4f4f4;
+  border: 1px solid #222222;
+}
+
+.mc .prose :is(pre code) {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-weight: 400;
+}
