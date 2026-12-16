@@ -37,6 +37,47 @@
       "motionOn": "An",
       "motionOff": "Aus"
     },
+    "features": {
+      "kicker": "Mehr als Chat",
+      "title": "Was Synaplan noch für Sie tut",
+      "items": {
+        "rag": {
+          "tag": "RAG",
+          "title": "Antworten aus Ihren eigenen Dateien",
+          "text": "Laden Sie PDFs, Office-Dateien und Scans hoch. Synaplan durchsucht sie und nennt zu jeder Antwort die Quelle."
+        },
+        "agents": {
+          "tag": "Agenten",
+          "title": "Agenten, die in Schritten arbeiten",
+          "text": "Ein Agent liest, nutzt Werkzeuge und schreibt Entwürfe. Eine E-Mail oder eine Änderung geht erst raus, wenn Sie zustimmen."
+        },
+        "code": {
+          "tag": "Sidecars",
+          "title": "Code in einer abgeschlossenen Box",
+          "text": "Python- und Node-Programme laufen in einem eigenen Container, auf Kopien Ihrer Dateien. Nach dem Lauf wird der Container gelöscht."
+        },
+        "connectors": {
+          "tag": "Konnektoren",
+          "title": "Microsoft 365, Dropbox, Nextcloud",
+          "text": "Verbinden Sie Ihre Clouds und Kalender. Die KI durchsucht Ihre Mails, speichert Dateien und trägt Termine ein, mit Ihrer Erlaubnis."
+        },
+        "mail": {
+          "tag": "Mail",
+          "title": "Hilfe im Postfach",
+          "text": "Das Outlook-Add-in fasst E-Mails zusammen und entwirft Antworten. Eine E-Mail an Ihre Synaplan-Adresse bekommt eine Antwort."
+        },
+        "mcp": {
+          "tag": "MCP",
+          "title": "MCP in beide Richtungen",
+          "text": "Nutzen Sie Synaplan aus Claude, Cursor oder VS Code, und holen Sie Jira, GitHub, Notion oder n8n in Ihre Chats."
+        },
+        "api": {
+          "tag": "API",
+          "title": "Die ganze Plattform als API",
+          "text": "Alle Modelle, Ihre Dokumente, Agenten und Werkzeuge, über die REST-API und OpenAI-kompatible Endpunkte. Was die App kann, kann auch Ihr Code."
+        }
+      }
+    },
     "more": {
       "title": "Mehr erfahren?",
       "links": {
