@@ -1,11 +1,11 @@
 "use client";
 
 import type { RefObject } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
-import { LINKS } from "@/lib/constants";
+import { appUrl } from "@/lib/app-link";
 import { cn } from "@/lib/utils";
 import { AssistantMarkdown } from "@/components/try-chat/assistant-markdown";
 import {
@@ -64,6 +64,7 @@ export function TryChatDemoChatCard({
   variant,
 }: TryChatDemoChatCardProps) {
   const t = useTranslations("tryChat");
+  const appLink = appUrl(useLocale());
 
   return (
     <div
@@ -243,7 +244,7 @@ export function TryChatDemoChatCard({
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={LINKS.web}
+              href={appLink}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "btn-figma-primary gap-2 rounded-xl border-0 px-8 text-base text-white shadow-none",

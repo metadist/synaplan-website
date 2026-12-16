@@ -105,7 +105,7 @@ function SeatCard({ seat }: { seat: Seat }) {
       </ul>
 
       <a
-        href={seatUrl(seat.code)}
+        href={seatUrl(seat.code, locale)}
         target="_blank"
         rel="noopener noreferrer"
         className={cn(

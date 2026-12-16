@@ -118,14 +118,14 @@ describe("the seats", () => {
 });
 
 describe("seat links", () => {
-  it("open the start page of the app with that seat", () => {
-    expect(seatUrl("EDU")).toBe("https://web.synaplan.com/start?plan=EDU");
-    expect(seatUrl("CORE")).toBe("https://web.synaplan.com/start?plan=CORE");
-    expect(seatUrl("PRO")).toBe("https://web.synaplan.com/start?plan=PRO");
+  it("open the start page of the app with that seat, in the language of the page", () => {
+    expect(seatUrl("EDU", "en")).toBe("https://web.synaplan.com/start?plan=EDU&lang=en");
+    expect(seatUrl("CORE", "en")).toBe("https://web.synaplan.com/start?plan=CORE&lang=en");
+    expect(seatUrl("PRO", "de")).toBe("https://web.synaplan.com/start?plan=PRO&lang=de");
   });
 
   it("never point at the register page or the old app", () => {
-    const links = [...Object.values(LINKS), ...SEATS.map((seat) => seatUrl(seat.code))];
+    const links = [...Object.values(LINKS), ...SEATS.map((seat) => seatUrl(seat.code, "en"))];
     for (const part of OLD_LINK_PARTS) {
       expect(links.join(" ")).not.toContain(part);
       for (const { file, text } of SOURCES) expect(text.includes(part), `${file} holds ${part}`).toBe(false);

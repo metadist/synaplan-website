@@ -1,7 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { LINKS } from "@/lib/constants";
+import { useLocale, useTranslations } from "next-intl";
+import { appUrl } from "@/lib/app-link";
 import { cn } from "@/lib/utils";
 import {
   Bot,
@@ -231,6 +231,7 @@ export function TryChatFullscreenDemoToast({
   onDismiss: () => void;
 }) {
   const t = useTranslations("tryChat");
+  const appLink = appUrl(useLocale());
   if (!visible) return null;
   return (
     <div
@@ -245,7 +246,7 @@ export function TryChatFullscreenDemoToast({
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           <a
-            href={LINKS.web}
+            href={appLink}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#002c92] shadow-md transition-transform hover:scale-[1.02]"

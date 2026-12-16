@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { Pipeline } from "@/components/mission/pipeline";
 import { Reveal, SectionHead } from "@/components/mission/primitives";
 import { LaunchCta } from "@/components/mission/home-sections";
+import { appUrl } from "@/lib/app-link";
 
 const PATH = "/agents";
 
@@ -39,7 +40,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
         aside={<ProductPreview page="agents" />}
         actions={
           <>
-            <a href={LINKS.web} className="mc-btn mc-btn--primary">{t("start")}</a>
+            <a href={appUrl(locale)} className="mc-btn mc-btn--primary">{t("start")}</a>
             <Link href="/contact" className="mc-btn">{t("contact")}</Link>
           </>
         }

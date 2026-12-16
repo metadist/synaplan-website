@@ -10,6 +10,7 @@ import { GithubIcon } from "@/components/icons";
 import { ParrotGlyph } from "./parrot-glyph";
 import { Lamp } from "./primitives";
 import { applyParrotEnabled, useParrotEnabled } from "./mode";
+import { appUrl } from "@/lib/app-link";
 
 const PRODUCTS = [
   { key: "overview", href: "/product", icon: Layers },
@@ -129,6 +130,7 @@ export function MissionHeader() {
 
 function HeaderNavigation({ pathname }: { pathname: string }) {
   const t = useTranslations("mission");
+  const launchUrl = appUrl(useLocale());
   const [open, setOpen] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
 
@@ -196,7 +198,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
           >
             <GithubIcon className="size-[1.1rem]" />
           </a>
-          <a href={LINKS.web} className="mc-btn mc-btn--primary mc-btn--sm hidden sm:inline-flex">
+          <a href={launchUrl} className="mc-btn mc-btn--primary mc-btn--sm hidden sm:inline-flex">
             {t("nav.launch")}
           </a>
           <button
@@ -256,7 +258,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
                   <LocaleSwitch />
                   <ParrotSwitch />
                 </div>
-                <a href={LINKS.web} className="mc-btn mc-btn--primary mt-4">
+                <a href={launchUrl} className="mc-btn mc-btn--primary mt-4">
                   {t("nav.launch")}
                 </a>
                 <div className="mt-4 flex items-center gap-2 text-sm">

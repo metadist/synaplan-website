@@ -12,6 +12,7 @@ import { DeployTabs } from "./deploy-tabs";
 import { QuickInstall } from "./quick-install";
 import { ComposeSample, HelmSample, InspectSample } from "./code-samples";
 import { TryChatButton } from "@/components/try-chat/try-chat-button";
+import { appUrl } from "@/lib/app-link";
 
 type Channel = { key: string; label: string; desc: string };
 type Step = { key: string; label: string; desc: string };
@@ -218,7 +219,7 @@ export async function RunSection({ locale }: { locale: string }) {
                 panel: (
                   <div className="mc-card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="max-w-xl text-[1.0625rem] leading-relaxed">{t("cloudText")}</p>
-                    <a href={LINKS.web} className="mc-btn mc-btn--primary shrink-0">
+                    <a href={appUrl(locale)} className="mc-btn mc-btn--primary shrink-0">
                       {t("cloudCta")}
                     </a>
                   </div>
@@ -395,7 +396,7 @@ export async function LaunchCta({
   secondary?: CtaLink;
 }) {
   const t = await getTranslations({ locale, namespace: "mission.cta" });
-  const p = primary ?? { label: t("primary"), href: LINKS.web, external: true };
+  const p = primary ?? { label: t("primary"), href: appUrl(locale), external: true };
   const s = secondary ?? { label: t("secondary"), href: "/contact" };
   const split = title === undefined && text === undefined && primary === undefined && secondary === undefined;
   const button = (link: CtaLink, primaryButton: boolean) => {
