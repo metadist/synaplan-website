@@ -385,6 +385,45 @@
   display: none;
 }
 
+/* ── Beyond chat ──────────────────────────────────────────────────────── */
+
+/* Below the fold: six tiles in three columns on wide screens, two on
+   tablets, one on phones. The API tile spans the row under them. */
+.features {
+  position: relative;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+.featuresTitle {
+  margin-top: 0.75rem;
+  font-family: var(--mc-display);
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--mc-text);
+}
+.featureGrid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .featureGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.featureWide {
+  grid-column: 1 / -1;
+}
+.tileTag {
+  text-transform: uppercase;
+}
+
 /* ── Want to know more? ───────────────────────────────────────────────── */
 
 .more {
@@ -445,7 +484,8 @@
   outline: 3px solid var(--mc-cyan);
   outline-offset: 3px;
 }
-.tileNum {
+.tileNum,
+.tileTag {
   position: relative;
   font-family: var(--mc-mono);
   font-size: 0.8rem;
@@ -487,6 +527,37 @@
   background: var(--mc-blue);
   color: #ffffff;
   transform: rotate(-45deg);
+}
+
+/* The API tile of "Beyond chat": brand blue with white ink (8.6:1). These
+   rules follow the tile rules, which they override at the same weight. */
+.tileWide {
+  border-color: var(--mc-blue);
+  background: var(--mc-blue);
+  color: #ffffff;
+}
+.tileWide::before {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 65%);
+}
+.tileWide:hover {
+  border-color: var(--mc-blue-deep);
+  box-shadow: 0 18px 40px -18px rgba(26, 26, 232, 0.75);
+}
+.tileWide .tileTag {
+  color: #ffffff;
+}
+.tileWide .tileTitle {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+}
+.tileWide .tileText {
+  max-width: 48rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+.tileWide .tileArrow,
+.tileWide:hover .tileArrow {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--mc-blue);
 }
 
 /* ── Entrance ─────────────────────────────────────────────────────────── */

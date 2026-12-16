@@ -37,6 +37,47 @@
       "motionOn": "On",
       "motionOff": "Off"
     },
+    "features": {
+      "kicker": "Beyond chat",
+      "title": "What else Synaplan does for you",
+      "items": {
+        "rag": {
+          "tag": "RAG",
+          "title": "Answers from your own files",
+          "text": "Upload PDFs, Office files and scans. Synaplan searches them and names the source of each answer."
+        },
+        "agents": {
+          "tag": "Agents",
+          "title": "Agents that work in steps",
+          "text": "An agent reads, uses tools and writes drafts. An email or a change goes out only after you approve it."
+        },
+        "code": {
+          "tag": "Sidecars",
+          "title": "Code that runs in a sealed box",
+          "text": "Python and Node programs run in their own container, on copies of your files. The container is removed when the run ends."
+        },
+        "connectors": {
+          "tag": "Connectors",
+          "title": "Microsoft 365, Dropbox, Nextcloud",
+          "text": "Link your clouds and calendars. The AI searches your mail, saves files and books appointments, with your permission."
+        },
+        "mail": {
+          "tag": "Mail",
+          "title": "Help in your inbox",
+          "text": "The Outlook add-in summarises emails and drafts replies. An email to your Synaplan address gets an answer."
+        },
+        "mcp": {
+          "tag": "MCP",
+          "title": "MCP, in both directions",
+          "text": "Use Synaplan from Claude, Cursor or VS Code, and bring Jira, GitHub, Notion or n8n into your chats."
+        },
+        "api": {
+          "tag": "API",
+          "title": "The whole platform as an API",
+          "text": "Every model, your documents, agents and tools, through the REST API and OpenAI-compatible endpoints. Whatever the app does, your code can do too."
+        }
+      }
+    },
     "more": {
       "title": "Want to know more?",
       "links": {

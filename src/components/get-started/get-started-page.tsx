@@ -3,7 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { ParrotGlyph } from "@/components/mission/parrot-glyph";
 import { appUrl } from "@/lib/app-link";
 import { getStartedTranslator } from "@/lib/get-started-copy";
+import { GET_STARTED_FEATURES } from "@/lib/get-started-features";
 import { priceValues, seatCurrency } from "@/lib/seats";
+import { GetStartedFeatures } from "./get-started-features";
 import styles from "./get-started.module.css";
 
 /** The pages behind "Want to know more?", in the order they are listed. */
@@ -13,6 +15,9 @@ const MORE = [
   { key: "apps", href: "/app" },
   { key: "compare", href: "/features/chatgpt-alternative" },
 ] as const;
+
+/** The "Want to know more?" links rise after the feature tiles. */
+const MORE_DELAY = 420 + 120 + GET_STARTED_FEATURES.length * 70;
 
 /** A delay for the entrance animation of one element. */
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -48,7 +53,8 @@ function Ring({
 
 /**
  * The partner landing page: one screen with a rotating headline, three
- * sentences, a sign-up button and four links. Rendered on the server; every
+ * sentences and a sign-up button; below the fold what Synaplan does beyond
+ * chat, then four links. Rendered on the server; every
  * animation is CSS and stops for visitors who ask for reduced motion.
  */
 export function GetStartedPage({ locale }: { locale: string }) {
@@ -142,6 +148,8 @@ export function GetStartedPage({ locale }: { locale: string }) {
         </div>
       </div>
 
+      <GetStartedFeatures t={t} startDelay={420} />
+
       <nav
         className={`mc-wrap ${styles.more}`}
         aria-labelledby="get-started-more"
@@ -149,7 +157,7 @@ export function GetStartedPage({ locale }: { locale: string }) {
         <h2
           id="get-started-more"
           className={`mc-label ${styles.rise}`}
-          style={delay(420)}
+          style={delay(MORE_DELAY)}
         >
           {t("more.title")}
         </h2>
@@ -158,7 +166,7 @@ export function GetStartedPage({ locale }: { locale: string }) {
             <li
               key={item.key}
               className={styles.rise}
-              style={delay(480 + i * 90)}
+              style={delay(MORE_DELAY + 60 + i * 90)}
             >
               <Link href={item.href} className={styles.tile}>
                 <span className={styles.tileNum} aria-hidden>
