@@ -1,0 +1,143 @@
+{
+  "affiliates": {
+    "metaTitle": "Synaplan Affiliate-Programm: {percent} für ein Jahr",
+    "metaDescription": "Empfehlen Sie Synaplan und erhalten Sie {percent} jeder Tarifzahlung Ihrer geworbenen Kunden, {months} Monate lang. Tracking und Auszahlung über Dub.",
+    "breadcrumbHome": "Start",
+    "breadcrumb": "Affiliate-Programm",
+    "hero": {
+      "eyebrow": "Affiliate-Programm",
+      "title": "Synaplan empfehlen. {percent} jeder Zahlung, ein Jahr lang.",
+      "lead": "Für jeden Kunden, den Sie bringen, erhalten Sie {percent} von dem, was er für seinen Tarif zahlt, jeden Monat, {months} Monate lang. Dub erfasst Ihren Link und zahlt Sie aus. Die Teilnahme ist kostenlos, und wir prüfen jede Bewerbung.",
+      "apply": "Bei Dub bewerben",
+      "terms": "Erst die Bedingungen lesen"
+    },
+    "example": {
+      "title": "Rechenbeispiel",
+      "command": "commission {seat} DE",
+      "grossLabel": "Kunde zahlt",
+      "grossValue": "{gross} mtl.",
+      "netLabel": "ohne {vat} MwSt.",
+      "netValue": "{net}",
+      "monthlyLabel": "Ihre {percent}",
+      "monthlyValue": "≈ {monthly} mtl.",
+      "totalLabel": "{months} Monate",
+      "totalValue": "≈ {total}",
+      "note": "Dub verbucht jeden Verkauf in US-Dollar zum Tageskurs. Im Dashboard können die Beträge deshalb um ein paar Cent abweichen.",
+      "poweredBy": "Tracking und Auszahlung über"
+    },
+    "steps": {
+      "title": "So funktioniert es",
+      "heading": "Vom Link zur Auszahlung",
+      "items": [
+        {
+          "title": "Bewerben",
+          "text": "Erzählen Sie uns bei Dub von Ihrem Publikum und Ihren Kanälen. Wir sehen uns jede Bewerbung an."
+        },
+        {
+          "title": "Link erhalten",
+          "text": "Ihr Link auf go.synaplan.com öffnet unsere Einstiegsseite. Links auf andere Seiten von synaplan.com können Sie selbst anlegen."
+        },
+        {
+          "title": "Teilen",
+          "text": "In Artikeln, Videos, Newslettern, Kursen oder bei Ihren Kunden. Sagen Sie dazu, dass Sie eine Provision erhalten."
+        },
+        {
+          "title": "Geld erhalten",
+          "text": "Jede Provision wird {holdDays} Tage zurückgehalten, damit Erstattungen abgeschlossen sind. Dann zahlt Dub sie aus. Klicks, Anmeldungen und Einnahmen sehen Sie in Ihrem Dub-Dashboard."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Die Bedingungen",
+      "heading": "Was zählt und was nicht",
+      "lead": "Die Grenzen sollen Sie vor der Bewerbung kennen, nicht erst im Dashboard entdecken.",
+      "counts": "Zählt",
+      "countsItems": [
+        "Jede Zahlung für einen EDU-, CORE- oder PRO-Tarif, die ein von Ihnen geworbener Kunde im Web leistet, in seinen ersten {months} Monaten.",
+        "Eine Anmeldung im selben Besuch wie der Klick. Erlaubt der Besucher das Cookie auf synaplan.com, zählt auch eine Anmeldung bis zu {cookieDays} Tage später."
+      ],
+      "notCounted": "Zählt nicht",
+      "notCountedItems": [
+        "Abos, die in der iPhone- oder Android-App gekauft werden. Die rechnen die App-Stores ab, und Ihr Link ist dort nicht sichtbar.",
+        "Zusätzliche Modellnutzung, die zu einem Tarif dazugekauft wird.",
+        "Ihr eigenes Konto und Konten, die nur für Provisionen angelegt werden.",
+        "Eine Zahlung, die innerhalb von {holdDays} Tagen erstattet oder zurückgebucht wird."
+      ],
+      "rules": "Die vollständigen Programmregeln stehen bei Dub"
+    },
+    "product": {
+      "title": "Was Sie empfehlen",
+      "heading": "Alle Top-KI-Modelle in einem Chat und einer API",
+      "lead": "GPT, Claude, Gemini, Mistral und offene Modelle nebeneinander. Ein Zähler zeigt, was jede Antwort kostet, und Tarife gibt es ab {fromPrice} im Monat.",
+      "items": [
+        {
+          "title": "Open Source",
+          "text": "Die ganze Plattform liegt öffentlich auf GitHub, unter Apache 2.0. Ihr Publikum kann den Code lesen, bevor es ihm vertraut."
+        },
+        {
+          "title": "Apps für iPhone und Android",
+          "text": "Registrierte Nutzer melden sich in den Apps mit ihrem Web-Konto an. Schicken Sie Interessenten zur Anmeldung im Web: Dort zählt sie für Sie, und es kostet weniger als ein Kauf in der App."
+        },
+        {
+          "title": "Chat und API auf einer Rechnung",
+          "text": "Synaplan spricht die OpenAI- und die Anthropic-API. Das OpenAI-SDK, Claude Code und Cursor funktionieren damit."
+        }
+      ],
+      "source": "Quellcode auf GitHub",
+      "appStore": "App Store",
+      "playStore": "Google Play"
+    },
+    "kit": {
+      "title": "Partner-Kit",
+      "heading": "Logos, Banner und Buttons zum Einsetzen",
+      "lead": "Nehmen Sie, was Sie brauchen. Sobald Sie im Programm sind, finden Sie das ganze Kit als ZIP in Ihren Partner-Ressourcen bei Dub.",
+      "logos": "Logos",
+      "banners": "Banner",
+      "buttons": "Buttons",
+      "blue": "blau",
+      "white": "weiß",
+      "retina": "doppelte Größe",
+      "items": {
+        "logoWhite": "Logo für helle Hintergründe",
+        "logoBlue": "Logo für blaue und dunkle Hintergründe",
+        "birdBlue": "Vogel-Icon, blau",
+        "birdWhite": "Vogel-Icon, weiß",
+        "social": "Social-Banner",
+        "square": "Quadratisches Banner",
+        "rectangle": "Medium Rectangle",
+        "leaderboard": "Leaderboard",
+        "skyscraper": "Skyscraper",
+        "mobile": "Mobile-Banner",
+        "button": "Button"
+      }
+    },
+    "desktop": {
+      "title": "Für Entwickler",
+      "heading": "Unsere Desktop-App mit Ihrem Namen",
+      "lead": "Synaplan Desktop ist ein kostenloser Open-Source-Client für Windows, dazu für macOS und Linux. Er verbindet sich mit einem Synaplan-Konto, chattet und führt Agent Skills auf dem eigenen Rechner aus.",
+      "items": [
+        {
+          "title": "Forken",
+          "text": "Der Quellcode liegt unter Apache 2.0 auf GitHub. Forken Sie das Repository und bauen Sie Ihre eigene Version."
+        },
+        {
+          "title": "Co-Branding",
+          "text": "Setzen Sie Ihren Namen und Ihr Logo neben das von Synaplan, für Ihre Kunden oder Ihre Community."
+        },
+        {
+          "title": "Ihren Link einbauen",
+          "text": "Lassen Sie den Tarif-Link der App auf Ihren Partner-Link zeigen. Wer sich aus Ihrer Version heraus anmeldet, kommt über Ihren Link, und seine Tarifzahlungen zählen für Sie."
+        }
+      ],
+      "honest": "Gut zu wissen: Die App ist eine Vorschau. Einen signierten Installer gibt es noch nicht, Sie bauen und signieren Ihre Version also selbst. Mit synaplan.com funktioniert sie ab einem bezahlten Tarif.",
+      "repo": "Synaplan Desktop auf GitHub",
+      "build": "So bauen Sie die App"
+    },
+    "cta": {
+      "title": "Bereit, Synaplan zu empfehlen?",
+      "text": "Bewerben Sie sich bei Dub. Vorher Fragen? Schreiben Sie an info@metadist.de.",
+      "apply": "Bei Dub bewerben",
+      "program": "Das Programm bei Dub ansehen"
+    }
+  }
+}

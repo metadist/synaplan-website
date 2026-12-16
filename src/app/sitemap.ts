@@ -26,6 +26,7 @@ const PATHS: PathConfig[] = [
   { path: "",                                   priority: 1.0,  changeFrequency: "weekly" },
   { path: "/pricing",                           priority: 0.90, changeFrequency: "monthly" },
   { path: "/get-started",                       priority: 0.90, changeFrequency: "monthly" },
+  { path: "/affiliates",                        priority: 0.70, changeFrequency: "monthly" },
 
   // ── Mission Control primary navigation ────────────────────────────────────
   { path: "/product",                           priority: 0.90, changeFrequency: "monthly" },

@@ -46,6 +46,7 @@ export function MissionFooter() {
         { label: t("about"), href: "/about" },
         { label: t("contact"), href: "/contact" },
         { label: t("support"), href: "/support" },
+        { label: t("affiliates"), href: "/affiliates" },
         { label: t("docs"), href: LINKS.docs, external: true },
         { label: t("github"), href: LINKS.github, external: true },
         { label: t("discord"), href: LINKS.discord, external: true },
