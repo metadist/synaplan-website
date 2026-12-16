@@ -1,217 +1,62 @@
 {
   "getStarted": {
     "metaTitle": "Die Alternative zu ChatGPT und Claude mit allen Top-Modellen, ab {fromPrice}",
-    "metaDescription": "GPT, Claude, Gemini, Mistral und offene Modelle in einem Chat und einer API. Nutzung zum Listenpreis plus {markup}, Live-Kostenanzeige, Hosting in der EU, Open Source. Sitze ab {fromPrice} im Monat.",
+    "metaDescription": "GPT, Claude, Gemini, Mistral und offene Modelle in einem Chat und einer API. Nutzung zum Listenpreis plus {markup}, Live-Kostenanzeige, Hosting in der EU, Open Source. Tarife ab {fromPrice} im Monat.",
     "breadcrumbHome": "Startseite",
     "breadcrumb": "Loslegen",
     "hero": {
-      "eyebrow": "Loslegen mit Synaplan",
-      "title": "Alle Top-Modelle. Ein Chat. Eine API.",
-      "lead": "Synaplan bietet Ihnen die Leistung von ChatGPT und Claude, ohne Sie an einen Anbieter zu binden. Nutzen Sie GPT, Claude, Gemini, Mistral und offene Modelle in einem Chat, rufen Sie dieselben Modelle aus Ihrem Code auf und sehen Sie, was jede Antwort kostet. Sitze ab {fromPrice} im Monat.",
-      "primary": "Mit {seat} starten",
-      "secondary": "Sitze vergleichen",
-      "chips": [
-        "Modelle aus USA, Asien und EU",
-        "Open Source",
-        "OpenAI- und Anthropic-kompatible API",
-        "Apps für iPhone und Android",
-        "Monatliche Abrechnung"
+      "kicker": "Alle Top-KIs · ein Konto",
+      "titleLead": "Ein Chat für",
+      "words": [
+        "GPT.",
+        "Claude.",
+        "Gemini.",
+        "Mistral.",
+        "alle."
       ],
-      "meterTitle": "Live-Kostenanzeige",
-      "meterRows": [
-        {
-          "model": "claude · lange Antwort",
-          "cost": "Listenpreis + {markup}"
-        },
-        {
-          "model": "gpt · Frage zu einem Bild",
-          "cost": "Listenpreis + {markup}"
-        },
-        {
-          "model": "mistral · schneller Entwurf",
-          "cost": "Listenpreis + {markup}"
-        }
+      "titleFull": "Ein Chat für GPT, Claude, Gemini, Mistral und alle anderen.",
+      "sentences": [
+        "Synaplan bringt GPT, Claude, Gemini, Mistral und offene Modelle in einen Chat und eine API, damit jede Aufgabe das beste Modell bekommt.",
+        "Ein Zähler zeigt, was jede Antwort kostet, und Ihre Chats sind auch auf iPhone und Android dabei.",
+        "Tarife gibt es ab {fromPrice} im Monat, jeden Monat kündbar."
       ],
-      "meterNote": "Jede Antwort zeigt ihre Kosten. Zuerst wird die Nutzung verbraucht, die Ihr Sitz enthält."
-    },
-    "why": {
-      "title": "Warum Menschen wechseln",
-      "heading": "Die Leistung, die Sie kennen, ohne die Mauern drumherum",
-      "cards": [
-        {
-          "title": "Alle Top-Modelle an einem Ort",
-          "text": "Wählen Sie für jeden Chat GPT, Claude, Gemini, Mistral oder ein offenes Modell. Nutzen Sie das beste Modell für die Aufgabe, nicht das, was Ihr Abo erlaubt."
-        },
-        {
-          "title": "Zahlen Sie, was Sie nutzen",
-          "text": "Ihr Sitz enthält jeden Monat Modellnutzung. Darüber hinaus kostet ein Modell seinen Listenpreis plus {markup}, und eine Anzeige zeigt die Kosten jeder Antwort."
-        },
-        {
-          "title": "Chat und API auf einer Rechnung",
-          "text": "Dasselbe Konto gibt Ihnen API-Schlüssel und einen MCP-Server. Ihr Chat, Ihre Skripte und Ihre Coding-Tools teilen ein Budget und eine Rechnung."
-        },
-        {
-          "title": "Ihre Daten, Ihre Regeln",
-          "text": "Hosting in der EU, mit Datenschutz-Einstellungen in Ihrer Hand. Der Code ist Open Source: Lesen Sie ihn, prüfen Sie ihn oder betreiben Sie dieselbe Software auf Ihrem eigenen Server."
-        }
-      ]
-    },
-    "compare": {
-      "title": "Im Vergleich",
-      "heading": "Synaplan neben einem Chat-Abo eines einzelnen Anbieters",
-      "lead": "Ein Abo bei einem einzelnen Anbieter ist ein gutes Produkt. Synaplan ist für alle, die mehr Auswahl, nachvollziehbare Kosten und einen Ausweg wollen.",
-      "colTopic": "Was Sie bekommen",
-      "colOther": "Chat-Abo eines Anbieters",
-      "colUs": "Synaplan",
-      "rows": [
-        {
-          "topic": "Modelle",
-          "other": "Die Modelle eines Unternehmens",
-          "us": "Modelle aus den USA, Europa und Asien, nebeneinander"
-        },
-        {
-          "topic": "Kosten",
-          "other": "Ein fester Preis, mit Nutzungsgrenzen, die der Anbieter setzt",
-          "us": "Nutzung im Sitz enthalten, danach Listenpreis plus {markup}, live angezeigt"
-        },
-        {
-          "topic": "API",
-          "other": "Ein eigenes Entwicklerkonto mit eigener Rechnung",
-          "us": "API-Schlüssel im selben Konto, auf demselben Budget"
-        },
-        {
-          "topic": "MCP",
-          "other": "Hängt vom Anbieter ab",
-          "us": "Synaplan ist ein MCP-Server und nutzt Ihre MCP-Server"
-        },
-        {
-          "topic": "Daten",
-          "other": "Die Cloud und die Bedingungen des Anbieters",
-          "us": "Hosting in der EU, DSGVO-Einstellungen, Open-Source-Code"
-        },
-        {
-          "topic": "Ausweg",
-          "other": "Keiner: Der Dienst läuft nur dort",
-          "us": "Dieselbe Software auf Ihrem eigenen Server betreiben"
-        }
-      ]
-    },
-    "chat": {
-      "title": "Im Chat",
-      "heading": "Ein Chat, der die Arbeit erledigt, nicht nur redet",
-      "lead": "Alles, was Sie von einem Top-KI-Chat erwarten, und die Wahl des Modells liegt bei Ihnen.",
-      "items": [
-        {
-          "label": "Modelle für jede Aufgabe",
-          "text": "Wählen Sie direkt im Chat aus einer langen Liste von Modellen für Text, Bilder, Bildverständnis und Sprache."
-        },
-        {
-          "label": "Werkzeuge, die handeln",
-          "text": "Websuche, Dateien lesen, Bilder erzeugen, Transkription und mehr, vom Chat aufgerufen, wenn die Frage sie braucht."
-        },
-        {
-          "label": "Agenten nach Zeitplan",
-          "text": "Geben Sie einem Agenten sein eigenes Modell, seinen System-Prompt und seine Werkzeuge, und lassen Sie ihn nach Zeitplan laufen."
-        },
-        {
-          "label": "Ihre Dateien als Wissen",
-          "text": "Laden Sie Dokumente hoch und fragen Sie über alle hinweg. Die Antworten stützen sich auf Ihr eigenes Material."
-        },
-        {
-          "label": "Verbunden mit Ihren Werkzeugen",
-          "text": "Nextcloud, OpenCloud, Outlook und Notion, dazu Transkripte aus Jitsi- und OpenTalk-Meetings."
-        },
-        {
-          "label": "Auf dem Smartphone",
-          "text": "Apps für iPhone und Android, mit denselben Chats und demselben Budget."
-        }
-      ]
-    },
-    "api": {
-      "title": "Für Entwickler",
-      "heading": "Dieselben Modelle aus Ihrem Code aufrufen",
-      "lead": "Synaplan spricht die API von OpenAI und die von Anthropic. Richten Sie Ihr SDK, Claude Code oder Cursor darauf aus, und jedes Modell Ihres Sitzes ist einen Parameter entfernt.",
-      "points": [
-        "OpenAI-kompatibel: /v1/chat/completions und /v1/models",
-        "Anthropic-kompatibel: /v1/messages, das Protokoll von Claude Code und den Anthropic-SDKs",
-        "MCP in beide Richtungen: Ihre Agenten nutzen Synaplan, und Synaplan nutzt Ihre MCP-Server",
-        "API-Schlüssel, die Sie in Ihrem Konto anlegen und widerrufen"
+      "signup": "Jetzt registrieren",
+      "signupNote": "EDU, CORE oder PRO wählen Sie im nächsten Schritt.",
+      "orbitInner": [
+        "GPT",
+        "Claude",
+        "Gemini",
+        "Mistral"
       ],
-      "sdkTitle": "python · openai sdk",
-      "sdkComment": "# eine beliebige Modell-ID aus /v1/models",
-      "claudeTitle": "terminal · claude code",
-      "claudeComment": "# ein Synaplan-API-Schlüssel aus Ihrem Konto"
-    },
-    "plans": {
-      "title": "Sitze",
-      "heading": "Drei Sitze. Nutzung inklusive. Keine Überraschungen.",
-      "lead": "Jeder Sitz öffnet web.synaplan.com mit Chat, API und MCP. Die Sitze unterscheiden sich in den Modellen, die Sie nutzen können, und in der enthaltenen Nutzung.",
-      "taxIncluded": "inkl. Steuern",
-      "taxNoteUsd": "Die Preise der Sitze gelten pro Monat und enthalten Steuern, soweit sie anfallen.",
-      "allPrices": "Alle Preise und Tarife",
-      "appsTitle": "Ihr Sitz auf dem Smartphone",
-      "appsText": "Synaplan gibt es als App für iPhone und Android. Melden Sie sich mit dem Konto an, das Sie hier registrieren: Chats, Dateien und Budget sind dieselben. Die Registrierung im Web ist der günstigere Weg: Abos, die Sie in den Apps abschließen, kosten mehr, weil die App-Stores einen Anteil einbehalten.",
-      "appStore": "App Store (iPhone)",
-      "playStore": "Google Play (Android)"
-    },
-    "trust": {
-      "title": "Vertrauen",
-      "heading": "Offen entwickelt, in der EU betrieben",
-      "lead": "Offener Code, Betrieb in der EU und ein Ausweg: Sicherheiten, die ein Dienst eines einzelnen Anbieters nicht bieten kann.",
-      "items": [
-        {
-          "label": "Open Source",
-          "text": "Die ganze Plattform liegt auf GitHub. Jeder kann den Code lesen, und jede Änderung wird öffentlich geprüft und getestet."
-        },
-        {
-          "label": "Hosting in der EU",
-          "text": "Die gehostete Plattform läuft in der EU und wird von der metadist data management GmbH in Düsseldorf betrieben."
-        },
-        {
-          "label": "Kein Nach-Hause-Telefonieren",
-          "text": "Die selbst gehostete Ausgabe sendet nichts an uns. Das Logging, vom Prompt bis zur Token-Zahl, stellen Sie selbst ein."
-        },
-        {
-          "label": "Ein Ausweg",
-          "text": "Die gehosteten Sitze reichen nicht mehr? Betreiben Sie Synaplan mit Docker oder Kubernetes auf eigener Hardware, mit eigenen Modellen."
-        }
+      "orbitOuter": [
+        "Llama",
+        "Qwen",
+        "Whisper"
       ],
-      "github": "Den Code auf GitHub ansehen"
+      "motion": "Animation",
+      "motionOn": "An",
+      "motionOff": "Aus"
     },
-    "faq": {
-      "title": "Fragen",
-      "items": [
-        {
-          "q": "Ist Synaplan so gut wie ChatGPT oder Claude?",
-          "a": "Synaplan nutzt dieselben Spitzenmodelle. Mit dem Sitz PRO verwenden Sie die Top-Modelle von OpenAI, Anthropic und Google, CORE hat die starken Allrounder, EDU die schnellen und günstigen. Der Chat drumherum, mit Werkzeugen, Dateien und Agenten, ist Synaplans eigener."
+    "more": {
+      "title": "Mehr erfahren?",
+      "links": {
+        "pricing": {
+          "title": "Preise und Tarife",
+          "text": "EDU, CORE und PRO im Vergleich, und was die Nutzung der Modelle kostet."
         },
-        {
-          "q": "Was kostet die Modellnutzung?",
-          "a": "Jeder Sitz enthält in jedem Abrechnungsmonat Nutzung. Darüber hinaus kostet ein Modell seinen Listenpreis in US-Dollar plus {markup}, ein Dollar zählt als ein Euro. Eine Anzeige zeigt die Kosten jeder Antwort."
+        "models": {
+          "title": "Alle Modelle, eine API",
+          "text": "Wie eine OpenAI-kompatible API jedes Modell erreicht."
         },
-        {
-          "q": "Kann ich die API mit jedem Sitz nutzen?",
-          "a": "Ja. Jeder Sitz enthält API-Schlüssel. Aufrufe über die API nutzen dieselben Modelle und dasselbe Budget wie Ihr Chat."
+        "apps": {
+          "title": "Apps für iPhone und Android",
+          "text": "Ihre Chats und Dateien auf dem Smartphone."
         },
-        {
-          "q": "Gibt es eine kostenlose Testphase?",
-          "a": "Auf web.synaplan.com registrieren Sie sich mit einem Sitz. Die Open-Source-Ausgabe betreiben Sie kostenlos auf Ihrem eigenen Server."
-        },
-        {
-          "q": "Kann ich meinen Sitz wechseln oder kündigen?",
-          "a": "Ja. Sie wechseln oder kündigen Ihren Sitz auf der Tarifseite in Ihrem Konto. Ein gekündigter Sitz läuft bis zum Ende des bezahlten Monats."
-        },
-        {
-          "q": "Gibt es eine App für mein Smartphone?",
-          "a": "Ja, für iPhone und Android. Melden Sie sich mit dem Konto an, das Sie im Web registrieren: Sitz, Chats, Dateien und Budget sind dieselben. Die Registrierung im Web ist günstiger als ein Abo in den Apps, dessen Preis die Gebühren der App-Stores enthält."
+        "compare": {
+          "title": "Synaplan oder ChatGPT?",
+          "text": "Was sich beim Wechsel ändert, Punkt für Punkt."
         }
-      ]
-    },
-    "closing": {
-      "title": "Probieren Sie heute alle Top-Modelle aus",
-      "text": "Mit Ihrer E-Mail registrieren, einen Sitz wählen und in einer Minute die erste Frage stellen.",
-      "primary": "Mit {seat} starten",
-      "secondary": "Kostenlos selbst hosten"
+      }
     }
   }
 }

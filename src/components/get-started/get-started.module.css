@@ -1,0 +1,587 @@
+/* /get-started: one screen, CSS motion only.
+   The site's `.mc` reduced-motion rule (mission.css) cuts every animation
+   here to its last frame; the rules at the end do the same for the site's
+   own reduced motion profile. Every last frame is a calm, complete page. */
+
+.page {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.blobA,
+.blobB {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.blobA {
+  width: 42rem;
+  aspect-ratio: 1;
+  right: -12rem;
+  top: -10rem;
+  background: radial-gradient(circle, rgba(26, 26, 232, 0.16), rgba(26, 26, 232, 0) 65%);
+}
+.blobB {
+  width: 36rem;
+  aspect-ratio: 1;
+  left: -14rem;
+  bottom: -16rem;
+  background: radial-gradient(circle, rgba(188, 198, 255, 0.6), rgba(188, 198, 255, 0) 65%);
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+  }
+}
+
+.copy {
+  min-width: 0;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-family: var(--mc-display);
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: var(--mc-text);
+}
+
+/* The rotating model name: a column of words that moves up one line at a
+   time. Five words and the first one again, so the loop has no seam; the
+   copy test keeps the word count at five. */
+.words {
+  display: block;
+  height: 1.14em;
+  overflow: hidden;
+  color: var(--mc-blue);
+}
+.wordTrack {
+  display: block;
+  animation: words 12.5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.word {
+  display: block;
+  height: 1.14em;
+  line-height: 1.14em;
+  white-space: nowrap;
+}
+@keyframes words {
+  0%,
+  17% {
+    transform: translateY(0);
+  }
+  20%,
+  37% {
+    transform: translateY(-1.14em);
+  }
+  40%,
+  57% {
+    transform: translateY(-2.28em);
+  }
+  60%,
+  77% {
+    transform: translateY(-3.42em);
+  }
+  80%,
+  97% {
+    transform: translateY(-4.56em);
+  }
+  100% {
+    transform: translateY(-5.7em);
+  }
+}
+
+.sentence {
+  max-width: 36rem;
+  margin-top: 0.85rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  color: #222222;
+}
+.sentence:first-child {
+  margin-top: 1.5rem;
+}
+
+/* ── Sign-up button ───────────────────────────────────────────────────── */
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 1rem 1.9rem;
+  border-radius: 999px;
+  background: var(--mc-blue);
+  color: #ffffff;
+  font-family: var(--mc-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 14px 34px -12px rgba(26, 26, 232, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 4.5s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+.cta:hover {
+  background: #2b2bff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 42px -12px rgba(26, 26, 232, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.cta:active {
+  transform: translateY(0);
+}
+.cta:focus-visible {
+  outline: 3px solid var(--mc-cyan);
+  outline-offset: 3px;
+}
+.ctaArrow {
+  display: inline-block;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+.cta:hover .ctaArrow {
+  animation-duration: 0.8s;
+}
+.ctaNote {
+  font-size: 0.95rem;
+  color: var(--mc-text-muted);
+}
+
+/* ── The bird and its models ──────────────────────────────────────────── */
+
+.scene {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+@media (min-width: 640px) {
+  .scene {
+    width: min(100%, 26rem);
+  }
+}
+@media (min-width: 1024px) {
+  .scene {
+    width: min(100%, 31rem);
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26, 26, 232, 0.3), rgba(26, 26, 232, 0) 70%);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  aspect-ratio: 1;
+  border: 1.5px solid rgba(26, 26, 232, 0.45);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  animation: ripple 4.8s ease-out infinite;
+}
+
+.ring {
+  position: absolute;
+  border: 1.5px dashed rgba(17, 17, 17, 0.2);
+  border-radius: 50%;
+  animation: spin 40s linear infinite;
+}
+.ringInner {
+  inset: 22%;
+  --radius: 28cqw;
+}
+.ringOuter {
+  inset: 7%;
+  --radius: 43cqw;
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+
+/* A point on the ring at --angle; the chip keeps itself upright by turning
+   against the ring at the same speed. */
+.slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+}
+.chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--mc-mono);
+  font-size: clamp(0.72rem, 3.6cqw, 0.9rem);
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(17, 17, 17, 0.35);
+  transform: translate(-50%, -50%);
+  animation: upright 40s linear infinite;
+}
+.chip::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--mc-blue);
+}
+.ringOuter .chip {
+  color: #3a3a3a;
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+.ringOuter .chip::before {
+  background: #8c97ff;
+}
+
+.bird {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 22px 50px -18px rgba(26, 26, 232, 0.6),
+    0 0 0 1px rgba(17, 17, 17, 0.08);
+  transform: translate(-50%, -50%);
+  animation: bob 4s ease-in-out infinite;
+}
+.birdGlyph {
+  width: 56%;
+  height: auto;
+}
+
+/* ── Animation switch ─────────────────────────────────────────────────── */
+
+.sceneCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.motion {
+  position: relative;
+}
+/* The box itself is invisible but stays in the tab order; its label is the switch people see. */
+.motionInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.motionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.8rem;
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--mc-text-muted);
+  font-family: var(--mc-mono);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.motionInput:focus-visible + .motionLabel {
+  outline: 3px solid var(--mc-cyan);
+  outline-offset: 3px;
+}
+.motionTrack {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.motionOn,
+.motionOff {
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+}
+.motionInput:checked + .motionLabel .motionOn,
+.motionInput:not(:checked) + .motionLabel .motionOff {
+  background: #111111;
+  color: #ffffff;
+}
+/* Switched off: every looping animation stops where it is, the bird's blink
+   included. Only the one-time entrance (.rise) is left to finish. */
+.page:has(.motionInput:not(:checked)) :not(.rise),
+.page:has(.motionInput:not(:checked)) ::before,
+.page:has(.motionInput:not(:checked)) ::after {
+  animation-play-state: paused;
+}
+/* Nothing moves for these visitors anyway, so the switch would do nothing. */
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
+}
+:global(html[data-motion-profile="reduced"]) .motion {
+  display: none;
+}
+
+/* ── Want to know more? ───────────────────────────────────────────────── */
+
+.more {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+.tiles {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.25rem 1.25rem 3.5rem;
+  border: 1px solid var(--mc-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--mc-text);
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(26, 26, 232, 0.09), rgba(26, 26, 232, 0) 65%);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(26, 26, 232, 0.5);
+  box-shadow: 0 18px 40px -22px rgba(26, 26, 232, 0.6);
+}
+.tile:hover::before {
+  transform: none;
+}
+.tile:focus-visible {
+  outline: 3px solid var(--mc-cyan);
+  outline-offset: 3px;
+}
+.tileNum {
+  position: relative;
+  font-family: var(--mc-mono);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--mc-blue);
+}
+.tileTitle {
+  position: relative;
+  font-family: var(--mc-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tileText {
+  position: relative;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #333333;
+}
+.tileArrow {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 50%;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.tile:hover .tileArrow {
+  border-color: var(--mc-blue);
+  background: var(--mc-blue);
+  color: #ffffff;
+  transform: rotate(-45deg);
+}
+
+/* ── Entrance ─────────────────────────────────────────────────────────── */
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-3rem, 2rem) scale(1.12);
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  30%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes upright {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-3deg);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 8px)) rotate(3deg);
+  }
+}
+
+/* The site's own reduced motion profile: everything stands still. */
+:global(html[data-motion-profile="reduced"]) .page *,
+:global(html[data-motion-profile="reduced"]) .page *::before,
+:global(html[data-motion-profile="reduced"]) .page *::after {
+  animation: none !important;
+}

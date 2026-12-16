@@ -307,6 +307,12 @@ describe("the get-started copy", () => {
     }
   });
 
+  it("rotates five model names in the headline, as its animation expects", () => {
+    for (const locale of LOCALES) {
+      expect(GET_STARTED_COPY[locale].getStarted.hero.words, locale).toHaveLength(5);
+    }
+  });
+
   it("names no amount: every price comes from the seat data", () => {
     for (const locale of LOCALES) {
       expect(JSON.stringify(copy[locale])).not.toMatch(/€|\$|EUR|USD|\d+[.,]\d/);
