@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SolutionArticleShell } from "@/components/solutions/solution-article-shell";
 import { StoreDownloadCards } from "@/components/app/store-download-cards";
-import { LINKS } from "@/lib/constants";
+import { appUrl } from "@/lib/app-link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -92,7 +92,7 @@ export async function AppLandingPage({ locale }: { locale: string }) {
         <p className="mt-3 text-base leading-relaxed text-white/80">{t("ctaBody")}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
-            href={LINKS.web}
+            href={appUrl(locale)}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-8 text-base font-bold text-[#002c92] transition-opacity hover:opacity-90 sm:w-auto"
           >
             {t("ctaWeb")}

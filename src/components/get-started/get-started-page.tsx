@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
 import { ParrotGlyph } from "@/components/mission/parrot-glyph";
-import { LINKS } from "@/lib/constants";
+import { appUrl } from "@/lib/app-link";
 import { getStartedTranslator } from "@/lib/get-started-copy";
 import { priceValues, seatCurrency } from "@/lib/seats";
 import styles from "./get-started.module.css";
@@ -13,9 +13,6 @@ const MORE = [
   { key: "apps", href: "/app" },
   { key: "compare", href: "/features/chatgpt-alternative" },
 ] as const;
-
-/** The app's start page without a seat: the visitor picks EDU, CORE or PRO there. */
-const SIGN_UP_URL = `${LINKS.web}start`;
 
 /** A delay for the entrance animation of one element. */
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -94,7 +91,8 @@ export function GetStartedPage({ locale }: { locale: string }) {
             ))}
           </div>
           <div className={`${styles.ctaRow} ${styles.rise}`} style={delay(320)}>
-            <a href={SIGN_UP_URL} className={styles.cta}>
+            {/* The app's start page without a seat, in the language of this page: the visitor picks EDU, CORE or PRO there. */}
+            <a href={appUrl(locale, "start")} className={styles.cta}>
               <span>{t("hero.signup")}</span>
               <span className={styles.ctaArrow} aria-hidden>
                 →

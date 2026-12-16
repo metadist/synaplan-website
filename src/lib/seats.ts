@@ -8,7 +8,7 @@
  * `seatValues()`.
  */
 
-import { LINKS } from "@/lib/constants";
+import { appUrl } from "@/lib/app-link";
 
 export const SEAT_CODES = ["EDU", "CORE", "PRO"] as const;
 
@@ -71,9 +71,9 @@ export function seatCurrency(locale: string, usdLive: boolean = USD_CHECKOUT_LIV
   return usdLive && !locale.startsWith("de") ? "USD" : "EUR";
 }
 
-/** The start page of the hosted app with that seat chosen. */
-export function seatUrl(code: SeatCode): string {
-  return `${LINKS.web}start?plan=${code}`;
+/** The start page of the hosted app with that seat chosen, in the language of the page. */
+export function seatUrl(code: SeatCode, locale: string): string {
+  return appUrl(locale, "start", { plan: code });
 }
 
 /** The price of the cheapest seat, for every "from" text. */
