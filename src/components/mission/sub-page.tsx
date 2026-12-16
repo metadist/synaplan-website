@@ -85,7 +85,7 @@ export function MissionCta({
               <h2 className="mc-display mt-4">{title}</h2>
               {text ? <p className="mc-lead mt-4">{text}</p> : null}
             </div>
-            <div className="flex flex-col gap-3 lg:items-end">
+            <div className="flex min-w-0 flex-col gap-3 lg:items-end [&_.mc-btn]:text-center [&_.mc-btn]:whitespace-normal">
               {primaryBtn}
               {secondaryBtn}
             </div>
@@ -127,7 +127,7 @@ export function PageHero({
           <h1 className="mc-display mt-6 max-w-4xl">{title}</h1>
           {terms ? <SearchTerms terms={terms} /> : null}
           <p className="mc-lead mt-6 max-w-2xl">{lead}</p>
-          {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
+          {actions ? <div className="mt-7 flex flex-wrap gap-3 [&_.mc-btn]:text-center [&_.mc-btn]:whitespace-normal">{actions}</div> : null}
         </div>
         {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>
