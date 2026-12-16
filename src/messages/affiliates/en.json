@@ -1,13 +1,13 @@
 {
   "affiliates": {
-    "metaTitle": "Synaplan affiliate program: {percent} for a year",
-    "metaDescription": "Recommend Synaplan and earn {percent} of every seat payment from the customers you bring, for their first {months} months. Tracking and payouts through Dub.",
+    "metaTitle": "Synaplan affiliate program: {percent} for as long as your customers pay",
+    "metaDescription": "Recommend Synaplan and earn {percent} of every seat payment from the customers you bring, for as long as they stay customers. Tracking and payouts through Dub.",
     "breadcrumbHome": "Home",
     "breadcrumb": "Affiliate program",
     "hero": {
       "eyebrow": "Affiliate program",
-      "title": "Recommend Synaplan. Earn {percent} of every payment for a year.",
-      "lead": "For each customer you bring, you get {percent} of what they pay for their seat, every month, for their first {months} months. Dub tracks your link and pays you out. Joining is free, and we review every application.",
+      "title": "Recommend Synaplan. Earn {percent} of every payment, for as long as the customer pays.",
+      "lead": "For each customer you bring, you get {percent} of what they pay for their seat, every month, for as long as they stay a customer. Dub tracks your link and pays you out. Joining is free, and we review every application.",
       "apply": "Apply on Dub",
       "terms": "Read the terms first"
     },
@@ -20,8 +20,8 @@
       "netValue": "{net}",
       "monthlyLabel": "your {percent}",
       "monthlyValue": "≈ {monthly} / month",
-      "totalLabel": "{months} months",
-      "totalValue": "≈ {total}",
+      "yearLabel": "per year",
+      "yearValue": "≈ {yearly}",
       "note": "Dub records each sale in US dollars at the day's rate, so your dashboard can differ by a few cents.",
       "poweredBy": "Tracking and payouts by"
     },
@@ -53,7 +53,7 @@
       "lead": "Better you know the limits before you apply than find them in your dashboard.",
       "counts": "Counts",
       "countsItems": [
-        "Every payment for an EDU, CORE or PRO seat that a customer you brought makes on the web, for their first {months} months.",
+        "Every payment for an EDU, CORE or PRO seat that a customer you brought makes on the web, for as long as they stay a customer.",
         "A sign-up in the same visit as the click. If the visitor allows the cookie on synaplan.com, a sign-up up to {cookieDays} days later counts too."
       ],
       "notCounted": "Does not count",

@@ -14,7 +14,7 @@ export function CommissionExample({ t, values }: Props) {
     [t("example.grossLabel"), t("example.grossValue", values)],
     [t("example.netLabel", values), t("example.netValue", values)],
     [t("example.monthlyLabel", values), t("example.monthlyValue", values)],
-    [t("example.totalLabel", values), t("example.totalValue", values)],
+    [t("example.yearLabel", values), t("example.yearValue", values)],
   ];
   const width = Math.max(...rows.map(([label]) => label.length)) + 2;
 

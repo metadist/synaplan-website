@@ -1,13 +1,13 @@
 {
   "affiliates": {
-    "metaTitle": "Synaplan Affiliate-Programm: {percent} für ein Jahr",
-    "metaDescription": "Empfehlen Sie Synaplan und erhalten Sie {percent} jeder Tarifzahlung Ihrer geworbenen Kunden, {months} Monate lang. Tracking und Auszahlung über Dub.",
+    "metaTitle": "Synaplan Affiliate-Programm: {percent}, solange Ihre Kunden zahlen",
+    "metaDescription": "Empfehlen Sie Synaplan und erhalten Sie {percent} jeder Tarifzahlung Ihrer geworbenen Kunden, solange sie Kunden bleiben. Tracking und Auszahlung über Dub.",
     "breadcrumbHome": "Start",
     "breadcrumb": "Affiliate-Programm",
     "hero": {
       "eyebrow": "Affiliate-Programm",
-      "title": "Synaplan empfehlen. {percent} jeder Zahlung, ein Jahr lang.",
-      "lead": "Für jeden Kunden, den Sie bringen, erhalten Sie {percent} von dem, was er für seinen Tarif zahlt, jeden Monat, {months} Monate lang. Dub erfasst Ihren Link und zahlt Sie aus. Die Teilnahme ist kostenlos, und wir prüfen jede Bewerbung.",
+      "title": "Synaplan empfehlen. {percent} jeder Zahlung, solange der Kunde zahlt.",
+      "lead": "Für jeden Kunden, den Sie bringen, erhalten Sie {percent} von dem, was er für seinen Tarif zahlt, jeden Monat, solange er Kunde bleibt. Dub erfasst Ihren Link und zahlt Sie aus. Die Teilnahme ist kostenlos, und wir prüfen jede Bewerbung.",
       "apply": "Bei Dub bewerben",
       "terms": "Erst die Bedingungen lesen"
     },
@@ -20,8 +20,8 @@
       "netValue": "{net}",
       "monthlyLabel": "Ihre {percent}",
       "monthlyValue": "≈ {monthly} mtl.",
-      "totalLabel": "{months} Monate",
-      "totalValue": "≈ {total}",
+      "yearLabel": "pro Jahr",
+      "yearValue": "≈ {yearly}",
       "note": "Dub verbucht jeden Verkauf in US-Dollar zum Tageskurs. Im Dashboard können die Beträge deshalb um ein paar Cent abweichen.",
       "poweredBy": "Tracking und Auszahlung über"
     },
@@ -53,7 +53,7 @@
       "lead": "Die Grenzen sollen Sie vor der Bewerbung kennen, nicht erst im Dashboard entdecken.",
       "counts": "Zählt",
       "countsItems": [
-        "Jede Zahlung für einen EDU-, CORE- oder PRO-Tarif, die ein von Ihnen geworbener Kunde im Web leistet, in seinen ersten {months} Monaten.",
+        "Jede Zahlung für einen EDU-, CORE- oder PRO-Tarif, die ein von Ihnen geworbener Kunde im Web leistet, solange er Kunde bleibt.",
         "Eine Anmeldung im selben Besuch wie der Klick. Erlaubt der Besucher das Cookie auf synaplan.com, zählt auch eine Anmeldung bis zu {cookieDays} Tage später."
       ],
       "notCounted": "Zählt nicht",

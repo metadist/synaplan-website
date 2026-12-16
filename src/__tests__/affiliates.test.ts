@@ -11,7 +11,6 @@ import {
   buttonFile,
 } from "@/components/affiliates/partner-kit-section";
 import {
-  COMMISSION_MONTHS,
   COMMISSION_PERCENT,
   DUB_WORDMARK,
   affiliateValues,
@@ -73,21 +72,30 @@ describe("affiliate page copy", () => {
 });
 
 describe("affiliate numbers", () => {
-  it("are the reward Dub shows: 30% of each sale for one year", () => {
+  it("are the reward Dub shows: 30% of each sale for the customer's lifetime", () => {
     expect(COMMISSION_PERCENT).toBe(30);
-    expect(COMMISSION_MONTHS).toBe(12);
+  });
+
+  it("promise no end date: the commission runs as long as the customer pays", () => {
+    const phrase = { en: "as long as", de: "solange" } as const;
+    for (const [locale, words] of Object.entries(phrase) as [keyof typeof phrase, string][]) {
+      const copy = AFFILIATES_COPY[locale].affiliates;
+      for (const text of [copy.metaTitle, copy.metaDescription, copy.hero.title, copy.hero.lead, copy.terms.countsItems[0]]) {
+        expect(text, `${locale}: ${text}`).toContain(words);
+      }
+    }
   });
 
   it("work out one CORE customer in Germany from the net price", () => {
-    expect(commissionExample("CORE", 19)).toEqual({ gross: 30, net: 25.21, monthly: 7.56, total: 90.72 });
+    expect(commissionExample("CORE", 19)).toEqual({ gross: 30, net: 25.21, monthly: 7.56, yearly: 90.72 });
   });
 
   it("are written the way each language writes them", () => {
-    expect(affiliateValues("en")).toMatchObject({ percent: "30%", monthly: "€7.56", total: "€90.72" });
+    expect(affiliateValues("en")).toMatchObject({ percent: "30%", monthly: "€7.56", yearly: "€90.72" });
     expect(affiliateValues("de")).toMatchObject({
       percent: "30 %",
       monthly: "7,56 €",
-      total: "90,72 €",
+      yearly: "90,72 €",
     });
   });
 });
