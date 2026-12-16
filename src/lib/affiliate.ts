@@ -8,11 +8,15 @@
 
 import { formatEuro, formatPercent, priceValues, seatCurrency, SEATS, type SeatCode } from "@/lib/seats";
 
-/** Share of each net seat payment, in percent. Dub: "Earn 30% per sale for 1 year". */
+/**
+ * Share of each net seat payment, in percent. Dub: "Earn 30% per sale for
+ * the customer's lifetime": every payment counts, for as long as the customer
+ * pays, with no end date.
+ */
 export const COMMISSION_PERCENT = 30;
 
-/** How long the payments of one customer earn a commission, in months. */
-export const COMMISSION_MONTHS = 12;
+/** Payments in one year of a monthly seat, for the yearly figure of the example. */
+const MONTHS_PER_YEAR = 12;
 
 /** Days a commission is held before payout, so refunds and chargebacks can settle. */
 export const HOLD_DAYS = 30;
@@ -42,8 +46,8 @@ export type CommissionExample = {
   net: number;
   /** The commission on one month, in euros. */
   monthly: number;
-  /** The commission over all months that earn one, in euros. */
-  total: number;
+  /** The commission on one year of payments, in euros. */
+  yearly: number;
 };
 
 /** What one customer on a seat earns a partner, each amount rounded to the cent. */
@@ -59,7 +63,7 @@ export function commissionExample(
     gross: seat.monthlyPrice,
     net: netCents / 100,
     monthly: monthlyCents / 100,
-    total: (monthlyCents * COMMISSION_MONTHS) / 100,
+    yearly: (monthlyCents * MONTHS_PER_YEAR) / 100,
   };
 }
 
@@ -68,7 +72,6 @@ export function affiliateValues(locale: string) {
   const example = commissionExample();
   return {
     percent: formatPercent(COMMISSION_PERCENT, locale),
-    months: String(COMMISSION_MONTHS),
     holdDays: String(HOLD_DAYS),
     cookieDays: String(COOKIE_DAYS),
     seat: EXAMPLE_SEAT,
@@ -76,7 +79,7 @@ export function affiliateValues(locale: string) {
     gross: formatEuro(example.gross, locale),
     net: formatEuro(example.net, locale),
     monthly: formatEuro(example.monthly, locale),
-    total: formatEuro(example.total, locale),
+    yearly: formatEuro(example.yearly, locale),
     fromPrice: priceValues(locale, seatCurrency(locale)).fromPrice,
   };
 }
