@@ -131,7 +131,7 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Back link */}
         <Link
           href={blogHref}
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--mc-blue-deep)] underline decoration-[color-mix(in_srgb,var(--mc-blue-deep)_40%,transparent)] underline-offset-4 hover:text-[#001f6b]"
         >
           <ArrowLeft className="size-4" />
           {isDE ? "Alle Artikel" : "All posts"}
@@ -183,7 +183,7 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         {/* Content */}
-        <div className="prose prose-invert max-w-none prose-headings:font-semibold prose-a:text-[var(--mc-blue-soft)]">
+        <div className="prose max-w-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
             {post.content}
           </ReactMarkdown>
@@ -193,7 +193,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-16 border-t pt-8">
           <Link
             href={blogHref}
-            className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--mc-blue-deep)] underline decoration-[color-mix(in_srgb,var(--mc-blue-deep)_40%,transparent)] underline-offset-4 hover:text-[#001f6b]"
           >
             <ArrowLeft className="size-4" />
             {isDE ? "Zurück zum Blog" : "Back to blog"}
