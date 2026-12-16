@@ -1,0 +1,143 @@
+{
+  "affiliates": {
+    "metaTitle": "Synaplan affiliate program: {percent} for a year",
+    "metaDescription": "Recommend Synaplan and earn {percent} of every seat payment from the customers you bring, for their first {months} months. Tracking and payouts through Dub.",
+    "breadcrumbHome": "Home",
+    "breadcrumb": "Affiliate program",
+    "hero": {
+      "eyebrow": "Affiliate program",
+      "title": "Recommend Synaplan. Earn {percent} of every payment for a year.",
+      "lead": "For each customer you bring, you get {percent} of what they pay for their seat, every month, for their first {months} months. Dub tracks your link and pays you out. Joining is free, and we review every application.",
+      "apply": "Apply on Dub",
+      "terms": "Read the terms first"
+    },
+    "example": {
+      "title": "worked example",
+      "command": "commission {seat} DE",
+      "grossLabel": "customer pays",
+      "grossValue": "{gross} / month",
+      "netLabel": "without {vat} VAT",
+      "netValue": "{net}",
+      "monthlyLabel": "your {percent}",
+      "monthlyValue": "≈ {monthly} / month",
+      "totalLabel": "{months} months",
+      "totalValue": "≈ {total}",
+      "note": "Dub records each sale in US dollars at the day's rate, so your dashboard can differ by a few cents.",
+      "poweredBy": "Tracking and payouts by"
+    },
+    "steps": {
+      "title": "How it works",
+      "heading": "From your link to your payout",
+      "items": [
+        {
+          "title": "Apply",
+          "text": "Tell us about your audience and your channels on Dub. We look at every application."
+        },
+        {
+          "title": "Get your link",
+          "text": "Your link on go.synaplan.com opens our get-started page. You can make links to other synaplan.com pages too."
+        },
+        {
+          "title": "Share it",
+          "text": "In articles, videos, newsletters, courses or with your clients. Say that you earn a commission."
+        },
+        {
+          "title": "Get paid",
+          "text": "Each commission is held for {holdDays} days, so refunds can settle. Then Dub pays it out. Clicks, sign-ups and earnings are in your Dub dashboard."
+        }
+      ]
+    },
+    "terms": {
+      "title": "The terms",
+      "heading": "What counts, and what does not",
+      "lead": "Better you know the limits before you apply than find them in your dashboard.",
+      "counts": "Counts",
+      "countsItems": [
+        "Every payment for an EDU, CORE or PRO seat that a customer you brought makes on the web, for their first {months} months.",
+        "A sign-up in the same visit as the click. If the visitor allows the cookie on synaplan.com, a sign-up up to {cookieDays} days later counts too."
+      ],
+      "notCounted": "Does not count",
+      "notCountedItems": [
+        "Subscriptions bought inside the iPhone or Android app. The app stores bill those, and your link cannot be seen there.",
+        "Extra model usage bought on top of a seat.",
+        "Your own account, and accounts made to earn commissions.",
+        "A payment that is refunded within {holdDays} days, or charged back."
+      ],
+      "rules": "The full program rules are on Dub"
+    },
+    "product": {
+      "title": "What you recommend",
+      "heading": "Every top AI model, in one chat and one API",
+      "lead": "GPT, Claude, Gemini, Mistral and open models side by side. A meter shows what each answer costs, and seats start at {fromPrice} a month.",
+      "items": [
+        {
+          "title": "Open source",
+          "text": "The whole platform is public on GitHub under Apache 2.0. Your audience can read the code before they trust it."
+        },
+        {
+          "title": "Apps for iPhone and Android",
+          "text": "Registered users sign in to the apps with their web account. Send people to the web sign-up: it counts for you, and it costs them less than buying in the app."
+        },
+        {
+          "title": "Chat and API on one bill",
+          "text": "Synaplan speaks the OpenAI and the Anthropic API, so the OpenAI SDK, Claude Code and Cursor work with it."
+        }
+      ],
+      "source": "Read the source on GitHub",
+      "appStore": "App Store",
+      "playStore": "Google Play"
+    },
+    "kit": {
+      "title": "Partner kit",
+      "heading": "Logos, banners and buttons, ready to use",
+      "lead": "Take what you need. Once you are in the program, Dub has the whole kit as one ZIP in your partner resources.",
+      "logos": "Logos",
+      "banners": "Banners",
+      "buttons": "Buttons",
+      "blue": "blue",
+      "white": "white",
+      "retina": "double size",
+      "items": {
+        "logoWhite": "Logo for light backgrounds",
+        "logoBlue": "Logo for blue and dark backgrounds",
+        "birdBlue": "Bird icon, blue",
+        "birdWhite": "Bird icon, white",
+        "social": "Social banner",
+        "square": "Square banner",
+        "rectangle": "Medium rectangle",
+        "leaderboard": "Leaderboard",
+        "skyscraper": "Skyscraper",
+        "mobile": "Mobile banner",
+        "button": "Button"
+      }
+    },
+    "desktop": {
+      "title": "For builders",
+      "heading": "Put your name on our desktop app",
+      "lead": "Synaplan Desktop is a free, open-source client for Windows, and for macOS and Linux too. It connects to a Synaplan account, chats, and runs Agent Skills on the user's own computer.",
+      "items": [
+        {
+          "title": "Fork it",
+          "text": "The source is on GitHub under Apache 2.0. Fork the repository and build your own copy."
+        },
+        {
+          "title": "Co-brand it",
+          "text": "Add your name and logo next to Synaplan's, for your clients or your community."
+        },
+        {
+          "title": "Add your link",
+          "text": "Point the app's plan link at your partner link. People who sign up from your build come through your link, and their seat payments count for you."
+        }
+      ],
+      "honest": "Good to know: the app is a preview. There is no signed installer yet, so you build and sign your copy yourself. On synaplan.com it works with a paid seat.",
+      "repo": "Synaplan Desktop on GitHub",
+      "build": "How to build it"
+    },
+    "cta": {
+      "title": "Ready to recommend Synaplan?",
+      "text": "Apply on Dub. Questions first? Write to info@metadist.de.",
+      "apply": "Apply on Dub",
+      "program": "See the program on Dub"
+    }
+  }
+}
