@@ -2,14 +2,41 @@
  * Counters with a fixed time window, kept in the memory of this server
  * process. They are the brake on the blog admin login and on the try-chat.
  *
- * The site runs as one container, so one map is enough. A restart empties
+ * The site runs as one container, so one store is enough. A restart empties
  * it, which a caller cannot trigger. The windows are short for that reason:
  * a counter that is lost with a deploy is lost for minutes, not for a day.
+ *
+ * A place is taken before the slow part of a request (a database read, a
+ * password comparison, a call to another server) and given back when the
+ * request turns out not to count. Check and count are one step with no
+ * pause in between, so requests that arrive together cannot all pass.
+ *
+ * Each kind of counter is a pool of its own. A running window is never
+ * dropped to make room: when a pool holds as many running windows as it may,
+ * every further key counts in one window the pool shares, until old windows
+ * have run out. A caller who makes up keys therefore cannot push out
+ * somebody's lock or a ceiling for the whole site, and cannot gain a fresh
+ * window either.
  */
 
 interface Window {
   count: number;
   resetAt: number;
+}
+
+interface Pool {
+  windows: Map<string, Window>;
+  /** Where keys count that found no room of their own. */
+  shared: Window | null;
+  sweptAt: number;
+}
+
+/** One place in one window: which pool, which key in it, and how many fit. */
+export interface Place {
+  pool: string;
+  id: string;
+  /** 0 or less switches the limit off. */
+  limit: number;
 }
 
 export interface WindowState {
@@ -19,87 +46,121 @@ export interface WindowState {
   retryAfterSeconds: number;
 }
 
-/** More keys than this never stay in memory: the oldest go first. */
-const MAX_KEYS = 20_000;
+export interface Taken {
+  /** False when a window was full: then no place was taken anywhere. */
+  taken: boolean;
+  /** Seconds until the full window starts again; 0 when the places were taken. */
+  retryAfterSeconds: number;
+}
+
+/** More windows than this never run in one pool at the same time. */
+export const MAX_WINDOWS_PER_POOL = 20_000;
+
+/** A full pool looks for windows that have run out at most this often. */
+const SWEEP_EVERY_MS = 1_000;
+
+const OPEN: WindowState = { full: false, retryAfterSeconds: 0 };
 
 declare global {
-  var __rateLimitWindows: Map<string, Window> | undefined;
+  var __rateLimitPools: Map<string, Pool> | undefined;
 }
 
-function windows(): Map<string, Window> {
-  globalThis.__rateLimitWindows ??= new Map<string, Window>();
-  return globalThis.__rateLimitWindows;
-}
-
-function running(key: string, now: number): Window | null {
-  const entry = windows().get(key);
-  if (!entry) return null;
-  if (entry.resetAt <= now) {
-    windows().delete(key);
-    return null;
+function poolOf(name: string): Pool {
+  globalThis.__rateLimitPools ??= new Map<string, Pool>();
+  let pool = globalThis.__rateLimitPools.get(name);
+  if (!pool) {
+    pool = { windows: new Map<string, Window>(), shared: null, sweptAt: 0 };
+    globalThis.__rateLimitPools.set(name, pool);
   }
+  return pool;
+}
+
+function hasRoom(pool: Pool, now: number): boolean {
+  if (pool.windows.size < MAX_WINDOWS_PER_POOL) return true;
+  if (now >= pool.sweptAt && now - pool.sweptAt < SWEEP_EVERY_MS) return false;
+  pool.sweptAt = now;
+  for (const [id, entry] of pool.windows) {
+    if (entry.resetAt <= now) pool.windows.delete(id);
+  }
+  return pool.windows.size < MAX_WINDOWS_PER_POOL;
+}
+
+/**
+ * The running window `id` counts in: its own, or the pool's shared one when
+ * the pool is full of running windows. Null when that window has not started.
+ */
+function running(pool: Pool, id: string, now: number): Window | null {
+  const own = pool.windows.get(id);
+  if (own) {
+    if (own.resetAt > now) return own;
+    pool.windows.delete(id);
+  }
+  if (hasRoom(pool, now)) return null;
+  return pool.shared && pool.shared.resetAt > now ? pool.shared : null;
+}
+
+function start(pool: Pool, id: string, windowMs: number, now: number): Window {
+  const entry: Window = { count: 0, resetAt: now + windowMs };
+  if (hasRoom(pool, now)) pool.windows.set(id, entry);
+  else pool.shared = entry;
   return entry;
 }
 
 function state(entry: Window | null, limit: number, now: number): WindowState {
-  if (!entry || entry.count < limit) return { full: false, retryAfterSeconds: 0 };
+  if (!entry || entry.count < limit) return OPEN;
   return {
     full: true,
     retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
   };
 }
 
-function makeRoom(now: number): void {
-  const all = windows();
-  if (all.size < MAX_KEYS) return;
-  for (const [key, entry] of all) {
-    if (entry.resetAt <= now) all.delete(key);
-  }
-  // Still full of running windows: a Map keeps insertion order, so the
-  // first keys are the oldest.
-  for (const key of all.keys()) {
-    if (all.size < MAX_KEYS) break;
-    all.delete(key);
-  }
+/** Is the window of this place full? Counts nothing. */
+export function windowState(place: Place, now: number = Date.now()): WindowState {
+  if (place.limit <= 0) return OPEN;
+  return state(running(poolOf(place.pool), place.id, now), place.limit, now);
 }
 
 /**
- * Is the window for `key` full? Counts nothing. A limit of 0 or less
- * switches the limit off.
+ * Takes one place in every window, or in none: when one of them is full,
+ * the places taken before it are given back and the answer says how long
+ * that window still runs.
  */
-export function windowState(
-  key: string,
-  limit: number,
-  now: number = Date.now(),
-): WindowState {
-  if (limit <= 0) return { full: false, retryAfterSeconds: 0 };
-  return state(running(key, now), limit, now);
-}
-
-/**
- * Counts one try for `key` and says whether the window is full after it.
- * A limit of 0 or less counts nothing.
- */
-export function countTry(
-  key: string,
-  limit: number,
+export function takePlaces(
+  places: readonly Place[],
   windowMs: number,
   now: number = Date.now(),
-): WindowState {
-  if (limit <= 0) return { full: false, retryAfterSeconds: 0 };
-  let entry = running(key, now);
-  if (!entry) {
-    makeRoom(now);
-    entry = { count: 0, resetAt: now + windowMs };
-    windows().set(key, entry);
+): Taken {
+  const held: Place[] = [];
+  for (const place of places) {
+    if (place.limit <= 0) continue;
+    const pool = poolOf(place.pool);
+    const entry =
+      running(pool, place.id, now) ?? start(pool, place.id, windowMs, now);
+    if (entry.count >= place.limit) {
+      giveBack(held, now);
+      return { taken: false, ...state(entry, place.limit, now) };
+    }
+    entry.count += 1;
+    held.push(place);
   }
-  entry.count += 1;
-  return state(entry, limit, now);
+  return { taken: true, retryAfterSeconds: 0 };
+}
+
+/**
+ * Gives back the places a request took, for a request that turned out not
+ * to count. A window that has run out in the meantime is left alone.
+ */
+export function giveBack(places: readonly Place[], now: number = Date.now()): void {
+  for (const place of places) {
+    if (place.limit <= 0) continue;
+    const entry = running(poolOf(place.pool), place.id, now);
+    if (entry && entry.count > 0) entry.count -= 1;
+  }
 }
 
 /** Forgets everything. For tests. */
 export function resetRateLimits(): void {
-  windows().clear();
+  globalThis.__rateLimitPools?.clear();
 }
 
 /**

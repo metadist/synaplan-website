@@ -12,7 +12,12 @@ import {
   adminSessionCookieOptions,
   encodeAdminSession,
 } from "@/lib/admin-session";
-import { countTry, limitFromEnv, windowState } from "@/lib/rate-limit";
+import {
+  giveBack,
+  limitFromEnv,
+  takePlaces,
+  type Place,
+} from "@/lib/rate-limit";
 import { visitorAddress } from "@/lib/visitor-address";
 
 export const runtime = "nodejs";
@@ -21,9 +26,15 @@ export const runtime = "nodejs";
  * Wrong passwords per 15 minutes: from one connection, and for one account
  * from any connection. A full window answers 429 before the password is
  * looked at. 0 switches a limit off.
+ *
+ * Every try takes its place before the account is read and the password is
+ * compared, and a correct password gives it back. Tries that arrive
+ * together therefore cannot all get past a window that has one place left.
  */
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_EMAIL_KEY_CHARS = 254;
+const CONNECTION_POOL = "admin-login:connection";
+const ACCOUNT_POOL = "admin-login:account";
 
 function connectionLimit(): number {
   return limitFromEnv("ADMIN_LOGIN_IP_LIMIT", 20);
@@ -55,16 +66,20 @@ export async function POST(req: Request) {
     );
   }
 
-  const connectionKey = `admin-login:connection:${visitorAddress(req.headers)}`;
-  const accountKey = `admin-login:account:${email
-    .trim()
-    .toLowerCase()
-    .slice(0, MAX_EMAIL_KEY_CHARS)}`;
-  const closed = [
-    windowState(connectionKey, connectionLimit()),
-    windowState(accountKey, accountLimit()),
-  ].find((window) => window.full);
-  if (closed) {
+  const places: Place[] = [
+    {
+      pool: CONNECTION_POOL,
+      id: visitorAddress(req.headers),
+      limit: connectionLimit(),
+    },
+    {
+      pool: ACCOUNT_POOL,
+      id: email.trim().toLowerCase().slice(0, MAX_EMAIL_KEY_CHARS),
+      limit: accountLimit(),
+    },
+  ];
+  const attempt = takePlaces(places, LOGIN_WINDOW_MS);
+  if (!attempt.taken) {
     return NextResponse.json(
       {
         error:
@@ -73,7 +88,7 @@ export async function POST(req: Request) {
       },
       {
         status: 429,
-        headers: { "Retry-After": String(closed.retryAfterSeconds) },
+        headers: { "Retry-After": String(attempt.retryAfterSeconds) },
       },
     );
   }
@@ -87,13 +102,13 @@ export async function POST(req: Request) {
   const valid = await bcrypt.compare(password, hash);
 
   if (!user || !valid) {
-    countTry(connectionKey, connectionLimit(), LOGIN_WINDOW_MS);
-    countTry(accountKey, accountLimit(), LOGIN_WINDOW_MS);
+    // The places stay taken: this is what the windows count.
     return NextResponse.json(
       { error: "Invalid email or password" },
       { status: 401 },
     );
   }
+  giveBack(places);
 
   const token = await encodeAdminSession({
     userId: user.id,

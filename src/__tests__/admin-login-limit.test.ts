@@ -72,6 +72,43 @@ describe("POST /api/admin/auth", () => {
     expect((await login(EDITOR.email, "right", "203.0.113.51")).status).toBe(200);
   });
 
+  it("lets no more wrong passwords through when they arrive together", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 40 }, (_, i) =>
+        login(EDITOR.email, "wrong", `203.0.113.${i}`),
+      ),
+    );
+
+    const statuses = answers.map((res) => res.status);
+    expect(statuses.filter((status) => status === 401)).toHaveLength(10);
+    expect(statuses.filter((status) => status === 429)).toHaveLength(30);
+    expect(compare).toHaveBeenCalledTimes(10);
+  });
+
+  it("holds the limit per connection against tries that arrive together", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 50 }, (_, i) =>
+        login(`nobody${i}@example.com`, "wrong", "203.0.113.50"),
+      ),
+    );
+
+    expect(answers.filter((res) => res.status === 401)).toHaveLength(20);
+    expect(compare).toHaveBeenCalledTimes(20);
+  });
+
+  it("gives the place back when the password is correct, also for sign-ins that arrive together", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 8 }, () => login(EDITOR.email, "right", "203.0.113.61")),
+    );
+    expect(answers.every((res) => res.status === 200)).toBe(true);
+
+    // Nothing was counted: the whole allowance of wrong passwords is still there.
+    for (let i = 0; i < 10; i++) {
+      expect((await login(EDITOR.email, "wrong", `198.51.100.${i}`)).status).toBe(401);
+    }
+    expect((await login(EDITOR.email, "right", "198.51.100.99")).status).toBe(429);
+  });
+
   it("does not count a correct password", async () => {
     for (let i = 0; i < 30; i++) {
       expect((await login(EDITOR.email, "right", "203.0.113.60")).status).toBe(200);

@@ -72,6 +72,51 @@ describe("POST /api/demo-chat/send", () => {
     expect(createDemoChat).toHaveBeenCalledTimes(5);
   });
 
+  it("holds the limit per connection against requests that arrive together", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 12 }, () => send("203.0.113.9")),
+    );
+
+    expect(answers.filter((res) => res.status === 200)).toHaveLength(3);
+    expect(answers.filter((res) => res.status === 429)).toHaveLength(9);
+    expect(createDemoChat).toHaveBeenCalledTimes(3);
+    expect(fetchMessagesStream).toHaveBeenCalledTimes(3);
+  });
+
+  it("holds the ceiling for the site against requests that arrive together", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 20 }, (_, i) => send(`198.51.100.${i}`)),
+    );
+
+    expect(answers.filter((res) => res.status === 200)).toHaveLength(5);
+    expect(createDemoChat).toHaveBeenCalledTimes(5);
+    expect(fetchMessagesStream).toHaveBeenCalledTimes(5);
+  });
+
+  it("gives the place back when no chat could be created", async () => {
+    createDemoChat.mockRejectedValue(new Error("upstream is down"));
+    for (let i = 0; i < 6; i++) {
+      expect((await send("203.0.113.9")).status).toBe(502);
+    }
+
+    createDemoChat.mockResolvedValue(42);
+
+    for (let i = 0; i < 3; i++) {
+      expect((await send("203.0.113.9")).status).toBe(200);
+    }
+    expect((await send("203.0.113.9")).status).toBe(429);
+  });
+
+  it("keeps the place of a message that went upstream and failed there", async () => {
+    fetchMessagesStream.mockRejectedValue(new Error("stream is down"));
+    for (let i = 0; i < 3; i++) {
+      expect((await send("203.0.113.9")).status).toBe(502);
+    }
+
+    expect((await send("203.0.113.9")).status).toBe(429);
+    expect(fetchMessagesStream).toHaveBeenCalledTimes(3);
+  });
+
   it("counts nothing with both limits switched off", async () => {
     process.env.DEMO_CHAT_IP_LIMIT = "0";
     process.env.DEMO_CHAT_SITE_LIMIT = "0";
