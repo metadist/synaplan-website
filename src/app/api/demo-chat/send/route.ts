@@ -12,10 +12,17 @@ import {
   type DemoChatSession,
 } from "@/lib/demo-chat-session";
 import {
+  DEMO_CHAT_WINDOW_MS,
+  demoChatConnectionLimit,
+  demoChatSiteLimit,
+} from "@/lib/demo-chat-limits";
+import { countTry, windowState } from "@/lib/rate-limit";
+import {
   createDemoChat,
   fetchMessagesStream,
   isDemoChatConfigured,
 } from "@/lib/synaplan-demo-api";
+import { visitorAddress } from "@/lib/visitor-address";
 
 const LOG_PREFIX = "[demo-chat/send]";
 
@@ -49,6 +56,24 @@ export async function POST(req: Request) {
   }
   if (message.length > DEMO_CHAT_MAX_MESSAGE_CHARS) {
     return NextResponse.json({ error: "message_too_long" }, { status: 400 });
+  }
+
+  // Before a chat is created upstream: a caller without a cookie would
+  // otherwise get a new chat, and ten more messages, with every request.
+  const connectionKey = `demo-chat:connection:${visitorAddress(req.headers)}`;
+  const siteKey = "demo-chat:site";
+  const closed = [
+    windowState(connectionKey, demoChatConnectionLimit()),
+    windowState(siteKey, demoChatSiteLimit()),
+  ].find((window) => window.full);
+  if (closed) {
+    return NextResponse.json(
+      { error: "limit", max: DEMO_CHAT_MESSAGE_LIMIT },
+      {
+        status: 429,
+        headers: { "Retry-After": String(closed.retryAfterSeconds) },
+      },
+    );
   }
 
   const jar = await cookies();
@@ -92,6 +117,9 @@ export async function POST(req: Request) {
       { status: 503 },
     );
   }
+
+  countTry(connectionKey, demoChatConnectionLimit(), DEMO_CHAT_WINDOW_MS);
+  countTry(siteKey, demoChatSiteLimit(), DEMO_CHAT_WINDOW_MS);
 
   let upstream: Response;
   try {

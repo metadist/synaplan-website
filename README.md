@@ -158,6 +158,17 @@ See [`.env.example`](./.env.example) for all variables with explanations.
 | `SYNAPLAN_DEMO_BEARER_TOKEN` | API bearer token |
 | `DEMO_CHAT_SESSION_SECRET` | Demo chat cookie signing key (min. 16 chars) |
 
+**Limits against guessing and flooding (optional, defaults in brackets; `0` switches one off):**
+
+| Variable | Purpose |
+|---|---|
+| `ADMIN_LOGIN_IP_LIMIT` | Wrong passwords on the blog admin login per connection per 15 minutes (20) |
+| `ADMIN_LOGIN_EMAIL_LIMIT` | Wrong passwords for one admin account per 15 minutes, from any connection (10) |
+| `DEMO_CHAT_IP_LIMIT` | Try-chat messages per connection per hour, over all its browser sessions (100) |
+| `DEMO_CHAT_SITE_LIMIT` | Try-chat messages per hour for the whole site (600) |
+
+A full window answers `429` with `Retry-After`. The try-chat then shows the same panel as after a finished demo. The counters live in the memory of the one web container and start again with a restart. The visitor's address is the one Cloudflare names (`CF-Connecting-IP`); an IPv6 address counts as its /64.
+
 **Optional integrations:**
 
 | Variable | Purpose |

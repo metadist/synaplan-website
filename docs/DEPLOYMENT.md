@@ -127,6 +127,12 @@ SYNAPLAN_API_BASE_URL=https://web.synaplan.com/api/v1
 SYNAPLAN_DEMO_BEARER_TOKEN=
 DEMO_CHAT_SESSION_SECRET=    # openssl rand -hex 16
 
+# Optional limits (empty = default, 0 = off), see README "Limits against guessing and flooding"
+ADMIN_LOGIN_IP_LIMIT=
+ADMIN_LOGIN_EMAIL_LIMIT=
+DEMO_CHAT_IP_LIMIT=
+DEMO_CHAT_SITE_LIMIT=
+
 GITHUB_TOKEN=
 GITHUB_WEBHOOK_SECRET=
 

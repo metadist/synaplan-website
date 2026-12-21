@@ -12,8 +12,26 @@ import {
   adminSessionCookieOptions,
   encodeAdminSession,
 } from "@/lib/admin-session";
+import { countTry, limitFromEnv, windowState } from "@/lib/rate-limit";
+import { visitorAddress } from "@/lib/visitor-address";
 
 export const runtime = "nodejs";
+
+/**
+ * Wrong passwords per 15 minutes: from one connection, and for one account
+ * from any connection. A full window answers 429 before the password is
+ * looked at. 0 switches a limit off.
+ */
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_EMAIL_KEY_CHARS = 254;
+
+function connectionLimit(): number {
+  return limitFromEnv("ADMIN_LOGIN_IP_LIMIT", 20);
+}
+
+function accountLimit(): number {
+  return limitFromEnv("ADMIN_LOGIN_EMAIL_LIMIT", 10);
+}
 
 // ─── POST /api/admin/auth (login) ─────────────────────────────────────────────
 
@@ -37,6 +55,29 @@ export async function POST(req: Request) {
     );
   }
 
+  const connectionKey = `admin-login:connection:${visitorAddress(req.headers)}`;
+  const accountKey = `admin-login:account:${email
+    .trim()
+    .toLowerCase()
+    .slice(0, MAX_EMAIL_KEY_CHARS)}`;
+  const closed = [
+    windowState(connectionKey, connectionLimit()),
+    windowState(accountKey, accountLimit()),
+  ].find((window) => window.full);
+  if (closed) {
+    return NextResponse.json(
+      {
+        error:
+          "Too many sign-in attempts. Please wait a few minutes and try again.",
+        code: "rate_limited",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(closed.retryAfterSeconds) },
+      },
+    );
+  }
+
   const user = await prisma.adminUser.findUnique({ where: { email } }).catch(
     () => null,
   );
@@ -46,6 +87,8 @@ export async function POST(req: Request) {
   const valid = await bcrypt.compare(password, hash);
 
   if (!user || !valid) {
+    countTry(connectionKey, connectionLimit(), LOGIN_WINDOW_MS);
+    countTry(accountKey, accountLimit(), LOGIN_WINDOW_MS);
     return NextResponse.json(
       { error: "Invalid email or password" },
       { status: 401 },
