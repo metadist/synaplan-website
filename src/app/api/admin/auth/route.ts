@@ -88,13 +88,29 @@ export async function POST(req: Request) {
     );
   }
 
-  const user = await prisma.adminUser.findUnique({ where: { email } }).catch(
-    () => null,
-  );
-
-  // Constant-time comparison even on user-not-found
-  const hash = user?.password ?? "$2b$12$invalidhashplaceholderXXXXXXXXXXXXXX";
-  const valid = await bcrypt.compare(password, hash);
+  let user: Awaited<ReturnType<typeof prisma.adminUser.findUnique>>;
+  let valid: boolean;
+  try {
+    user = await prisma.adminUser.findUnique({ where: { email } });
+    // Constant-time comparison even on user-not-found
+    const hash =
+      user?.password ?? "$2b$12$invalidhashplaceholderXXXXXXXXXXXXXX";
+    valid = await bcrypt.compare(password, hash);
+  } catch (err) {
+    // The database did not answer: nobody typed a wrong password. Nothing
+    // is counted, or an outage would lock out the people who kept trying,
+    // and keep them out after it is over.
+    attempt.giveBack();
+    console.error("[admin/auth] sign-in could not be checked", err);
+    return NextResponse.json(
+      {
+        error:
+          "Sign-in is not available right now. Please try again in a moment.",
+        code: "unavailable",
+      },
+      { status: 503 },
+    );
+  }
 
   if (!user || !valid) {
     // The places stay taken: this is what the windows count.

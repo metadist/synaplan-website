@@ -109,6 +109,24 @@ describe("POST /api/admin/auth", () => {
     expect((await login(EDITOR.email, "right", "198.51.100.99")).status).toBe(429);
   });
 
+  it("counts nothing while the database does not answer, so an outage locks nobody out", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    findUnique.mockRejectedValue(new Error("database is down"));
+    for (let i = 0; i < 30; i++) {
+      const res = await login(EDITOR.email, "right", "203.0.113.80");
+      expect(res.status).toBe(503);
+      expect((await res.json()).code).toBe("unavailable");
+    }
+    expect(compare).not.toHaveBeenCalled();
+    expect(logged).toHaveBeenCalledTimes(30);
+    logged.mockRestore();
+
+    // The database is back: the same person signs in at once.
+    findUnique.mockImplementation(async () => EDITOR);
+
+    expect((await login(EDITOR.email, "right", "203.0.113.80")).status).toBe(200);
+  });
+
   it("does not count a correct password", async () => {
     for (let i = 0; i < 30; i++) {
       expect((await login(EDITOR.email, "right", "203.0.113.60")).status).toBe(200);
