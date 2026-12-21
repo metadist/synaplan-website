@@ -13,10 +13,11 @@
  *
  * Each kind of counter is a pool of its own. A running window is never
  * dropped to make room: when a pool holds as many running windows as it may,
- * every further key counts in one window the pool shares, until old windows
- * have run out. A caller who makes up keys therefore cannot push out
- * somebody's lock or a ceiling for the whole site, and cannot gain a fresh
- * window either.
+ * every further key counts in one window the pool shares. While that shared
+ * window runs, every key without a window of its own counts in it, also
+ * after old windows have run out and there is room again. A caller who makes
+ * up keys therefore cannot push out somebody's lock or a ceiling for the
+ * whole site, and cannot gain a fresh window either.
  */
 
 interface Window {
@@ -51,6 +52,13 @@ export interface Taken {
   taken: boolean;
   /** Seconds until the full window starts again; 0 when the places were taken. */
   retryAfterSeconds: number;
+  /**
+   * Gives the places back, for a request that turned out not to count. It
+   * gives back into the very windows the places were taken from: a window
+   * that started later for the same key is not touched. A second call does
+   * nothing, and neither does a call when nothing was taken.
+   */
+  giveBack(): void;
 }
 
 /** More windows than this never run in one pool at the same time. */
@@ -60,6 +68,20 @@ export const MAX_WINDOWS_PER_POOL = 20_000;
 const SWEEP_EVERY_MS = 1_000;
 
 const OPEN: WindowState = { full: false, retryAfterSeconds: 0 };
+
+function nothingToGiveBack(): void {}
+
+/** Gives one place back into each of these windows, once. */
+function giveBackInto(held: Window[]): () => void {
+  let given = false;
+  return () => {
+    if (given) return;
+    given = true;
+    for (const entry of held) {
+      if (entry.count > 0) entry.count -= 1;
+    }
+  };
+}
 
 declare global {
   var __rateLimitPools: Map<string, Pool> | undefined;
@@ -86,8 +108,9 @@ function hasRoom(pool: Pool, now: number): boolean {
 }
 
 /**
- * The running window `id` counts in: its own, or the pool's shared one when
- * the pool is full of running windows. Null when that window has not started.
+ * The running window `id` counts in: its own, or else the pool's shared one
+ * for as long as that runs. Null when `id` has no running window: the next
+ * try starts one.
  */
 function running(pool: Pool, id: string, now: number): Window | null {
   const own = pool.windows.get(id);
@@ -95,8 +118,11 @@ function running(pool: Pool, id: string, now: number): Window | null {
     if (own.resetAt > now) return own;
     pool.windows.delete(id);
   }
-  if (hasRoom(pool, now)) return null;
-  return pool.shared && pool.shared.resetAt > now ? pool.shared : null;
+  if (pool.shared) {
+    if (pool.shared.resetAt > now) return pool.shared;
+    pool.shared = null;
+  }
+  return null;
 }
 
 function start(pool: Pool, id: string, windowMs: number, now: number): Window {
@@ -130,32 +156,24 @@ export function takePlaces(
   windowMs: number,
   now: number = Date.now(),
 ): Taken {
-  const held: Place[] = [];
+  const held: Window[] = [];
   for (const place of places) {
     if (place.limit <= 0) continue;
     const pool = poolOf(place.pool);
     const entry =
       running(pool, place.id, now) ?? start(pool, place.id, windowMs, now);
     if (entry.count >= place.limit) {
-      giveBack(held, now);
-      return { taken: false, ...state(entry, place.limit, now) };
+      giveBackInto(held)();
+      return {
+        taken: false,
+        retryAfterSeconds: state(entry, place.limit, now).retryAfterSeconds,
+        giveBack: nothingToGiveBack,
+      };
     }
     entry.count += 1;
-    held.push(place);
+    held.push(entry);
   }
-  return { taken: true, retryAfterSeconds: 0 };
-}
-
-/**
- * Gives back the places a request took, for a request that turned out not
- * to count. A window that has run out in the meantime is left alone.
- */
-export function giveBack(places: readonly Place[], now: number = Date.now()): void {
-  for (const place of places) {
-    if (place.limit <= 0) continue;
-    const entry = running(poolOf(place.pool), place.id, now);
-    if (entry && entry.count > 0) entry.count -= 1;
-  }
+  return { taken: true, retryAfterSeconds: 0, giveBack: giveBackInto(held) };
 }
 
 /** Forgets everything. For tests. */

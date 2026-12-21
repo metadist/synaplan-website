@@ -16,7 +16,7 @@ import {
   demoChatConnectionLimit,
   demoChatSiteLimit,
 } from "@/lib/demo-chat-limits";
-import { giveBack, takePlaces, type Place } from "@/lib/rate-limit";
+import { takePlaces, type Place } from "@/lib/rate-limit";
 import {
   createDemoChat,
   fetchMessagesStream,
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
       const chatId = await createDemoChat("synaplan.com try-chat");
       session = { chatId, sent: 0 };
     } catch (err) {
-      giveBack(places);
+      place.giveBack();
       console.error(`${LOG_PREFIX} createDemoChat failed`, err);
       const message =
         err instanceof Error ? err.message : "Failed to create chat session";
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
   }
 
   if (session.sent >= DEMO_CHAT_MESSAGE_LIMIT) {
-    giveBack(places);
+    place.giveBack();
     return NextResponse.json(
       {
         error: "limit",
@@ -125,7 +125,7 @@ export async function POST(req: Request) {
 
   const signed = encodeDemoSession(nextSession);
   if (!signed) {
-    giveBack(places);
+    place.giveBack();
     return NextResponse.json(
       { error: "session_unavailable" },
       { status: 503 },

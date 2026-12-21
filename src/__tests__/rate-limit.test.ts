@@ -4,7 +4,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   MAX_WINDOWS_PER_POOL,
-  giveBack,
   limitFromEnv,
   resetRateLimits,
   takePlaces,
@@ -41,10 +40,10 @@ describe("rate-limit", () => {
 
   it("does not count a refused try", () => {
     const now = 1_000_000;
-    take("k", 1, now);
+    const first = take("k", 1, now);
     for (let i = 0; i < 5; i++) take("k", 1, now);
 
-    giveBack([place("k", 1)], now);
+    first.giveBack();
 
     expect(take("k", 1, now).taken).toBe(true);
   });
@@ -100,28 +99,42 @@ describe("rate-limit", () => {
     expect(take("address", 5, now, "connection").taken).toBe(false);
   });
 
-  it("gives a place back, and never more than were taken", () => {
+  it("gives a place back once, and a refused try has none to give", () => {
     const now = 1_000_000;
+    const first = take("k", 2, now);
     take("k", 2, now);
-    take("k", 2, now);
-    giveBack([place("k", 2)], now);
-    expect(take("k", 2, now).taken).toBe(true);
-    expect(take("k", 2, now).taken).toBe(false);
 
-    for (let i = 0; i < 5; i++) giveBack([place("fresh", 1)], now);
-    expect(take("fresh", 1, now).taken).toBe(true);
-    expect(take("fresh", 1, now).taken).toBe(false);
+    first.giveBack();
+    first.giveBack();
+
+    expect(take("k", 2, now).taken).toBe(true);
+    const refused = take("k", 2, now);
+    expect(refused.taken).toBe(false);
+    refused.giveBack();
+    expect(take("k", 2, now).taken).toBe(false);
   });
 
-  it("leaves a window alone that has run out since the place was taken", () => {
+  it("gives back into the window the place was taken from, not into the next one", () => {
     const now = 1_000_000;
-    take("k", 1, now);
-    take("k", 1, now + MINUTE);
+    const early = take("k", 1, now);
+    expect(take("k", 1, now + MINUTE).taken).toBe(true);
 
-    giveBack([place("k", 1)], now + MINUTE);
-    giveBack([place("k", 1)], now + 2 * MINUTE);
+    // The first request ends only now, after its window has run out.
+    early.giveBack();
 
-    expect(take("k", 1, now + 2 * MINUTE).taken).toBe(true);
+    expect(windowState(place("k", 1), now + MINUTE).full).toBe(true);
+    expect(take("k", 1, now + MINUTE).taken).toBe(false);
+  });
+
+  it("gives back every place of a request, each into its own window", () => {
+    const now = 1_000_000;
+    const both = [place("address", 1, "connection"), place("all", 1, "site")];
+    const request = takePlaces(both, MINUTE, now);
+    expect(takePlaces(both, MINUTE, now).taken).toBe(false);
+
+    request.giveBack();
+
+    expect(takePlaces(both, MINUTE, now).taken).toBe(true);
   });
 
   it("never drops a running window to make room", () => {
@@ -147,6 +160,22 @@ describe("rate-limit", () => {
     expect(windowState(place("late-5", 3), now).full).toBe(true);
     // A key that has its own window is not touched by the shared one.
     expect(take("k0", 3, now).taken).toBe(true);
+  });
+
+  it("keeps a key in the shared window while that runs, also when there is room again", () => {
+    const now = 1_000_000;
+    for (let i = 0; i < MAX_WINDOWS_PER_POOL; i++) take(`k${i}`, 1, now);
+    // Half a minute later the pool is still full: this key starts the shared window.
+    expect(take("late", 1, now + 30_000).taken).toBe(true);
+
+    // After a minute the old windows have run out and there is room, but
+    // the shared window runs for another half minute.
+    expect(take("late", 1, now + MINUTE).taken).toBe(false);
+    expect(take("newcomer", 1, now + MINUTE).taken).toBe(false);
+    expect(windowState(place("late", 1), now + MINUTE).retryAfterSeconds).toBe(30);
+
+    expect(take("late", 1, now + 90_000).taken).toBe(true);
+    expect(take("newcomer", 1, now + 90_000).taken).toBe(true);
   });
 
   it("has room again once old windows have run out", () => {

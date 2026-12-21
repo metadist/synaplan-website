@@ -12,12 +12,7 @@ import {
   adminSessionCookieOptions,
   encodeAdminSession,
 } from "@/lib/admin-session";
-import {
-  giveBack,
-  limitFromEnv,
-  takePlaces,
-  type Place,
-} from "@/lib/rate-limit";
+import { limitFromEnv, takePlaces, type Place } from "@/lib/rate-limit";
 import { visitorAddress } from "@/lib/visitor-address";
 
 export const runtime = "nodejs";
@@ -108,7 +103,7 @@ export async function POST(req: Request) {
       { status: 401 },
     );
   }
-  giveBack(places);
+  attempt.giveBack();
 
   const token = await encodeAdminSession({
     userId: user.id,
