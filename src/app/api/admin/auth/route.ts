@@ -12,8 +12,32 @@ import {
   adminSessionCookieOptions,
   encodeAdminSession,
 } from "@/lib/admin-session";
+import { limitFromEnv, takePlaces, type Place } from "@/lib/rate-limit";
+import { visitorAddress } from "@/lib/visitor-address";
 
 export const runtime = "nodejs";
+
+/**
+ * Wrong passwords per 15 minutes: from one connection, and for one account
+ * from any connection. A full window answers 429 before the password is
+ * looked at. 0 switches a limit off.
+ *
+ * Every try takes its place before the account is read and the password is
+ * compared, and a correct password gives it back. Tries that arrive
+ * together therefore cannot all get past a window that has one place left.
+ */
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_EMAIL_KEY_CHARS = 254;
+const CONNECTION_POOL = "admin-login:connection";
+const ACCOUNT_POOL = "admin-login:account";
+
+function connectionLimit(): number {
+  return limitFromEnv("ADMIN_LOGIN_IP_LIMIT", 20);
+}
+
+function accountLimit(): number {
+  return limitFromEnv("ADMIN_LOGIN_EMAIL_LIMIT", 10);
+}
 
 // ─── POST /api/admin/auth (login) ─────────────────────────────────────────────
 
@@ -37,20 +61,65 @@ export async function POST(req: Request) {
     );
   }
 
-  const user = await prisma.adminUser.findUnique({ where: { email } }).catch(
-    () => null,
-  );
+  const places: Place[] = [
+    {
+      pool: CONNECTION_POOL,
+      id: visitorAddress(req.headers),
+      limit: connectionLimit(),
+    },
+    {
+      pool: ACCOUNT_POOL,
+      id: email.trim().toLowerCase().slice(0, MAX_EMAIL_KEY_CHARS),
+      limit: accountLimit(),
+    },
+  ];
+  const attempt = takePlaces(places, LOGIN_WINDOW_MS);
+  if (!attempt.taken) {
+    return NextResponse.json(
+      {
+        error:
+          "Too many sign-in attempts. Please wait a few minutes and try again.",
+        code: "rate_limited",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(attempt.retryAfterSeconds) },
+      },
+    );
+  }
 
-  // Constant-time comparison even on user-not-found
-  const hash = user?.password ?? "$2b$12$invalidhashplaceholderXXXXXXXXXXXXXX";
-  const valid = await bcrypt.compare(password, hash);
+  let user: Awaited<ReturnType<typeof prisma.adminUser.findUnique>>;
+  let valid: boolean;
+  try {
+    user = await prisma.adminUser.findUnique({ where: { email } });
+    // Constant-time comparison even on user-not-found
+    const hash =
+      user?.password ?? "$2b$12$invalidhashplaceholderXXXXXXXXXXXXXX";
+    valid = await bcrypt.compare(password, hash);
+  } catch (err) {
+    // The database did not answer: nobody typed a wrong password. Nothing
+    // is counted, or an outage would lock out the people who kept trying,
+    // and keep them out after it is over.
+    attempt.giveBack();
+    console.error("[admin/auth] sign-in could not be checked", err);
+    return NextResponse.json(
+      {
+        error:
+          "Sign-in is not available right now. Please try again in a moment.",
+        code: "unavailable",
+      },
+      { status: 503 },
+    );
+  }
 
   if (!user || !valid) {
+    // The places stay taken: this is what the windows count.
     return NextResponse.json(
       { error: "Invalid email or password" },
       { status: 401 },
     );
   }
+  attempt.giveBack();
 
   const token = await encodeAdminSession({
     userId: user.id,
