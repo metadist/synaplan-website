@@ -44,6 +44,7 @@ src/
 ## i18n
 - Locales: `en` (default, no prefix), `de`, `fr`, `es`, `tr` (`/de/...`). The list lives in `src/i18n/locales.ts`.
 - A new key goes into all five languages; `src/__tests__/messages.test.ts` fails otherwise.
+- CSS uppercase turns `i` into `İ` in Turkish. Write English names in such labels in capitals (`GITHUB’da aç`) or mark them `lang="en"`.
 - Blog posts exist only in `en` and `de`. The other languages show the English posts, marked as English.
 - Translation keys: `namespace.key` format
 - Use `useTranslations("namespace")` in client, `getTranslations()` in server

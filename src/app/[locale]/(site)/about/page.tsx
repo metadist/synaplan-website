@@ -119,7 +119,7 @@ export default async function AboutPage({
                   </span>
                   <span className="font-semibold text-foreground">{v.title}</span>
                 </dt>
-                <dd className="text-sm leading-relaxed text-muted-foreground">{v.desc}</dd>
+                <dd className="hyphens-auto break-words text-sm leading-relaxed text-muted-foreground">{v.desc}</dd>
               </div>
             ))}
           </dl>

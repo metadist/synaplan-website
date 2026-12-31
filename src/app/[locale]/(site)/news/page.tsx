@@ -174,7 +174,7 @@ export default async function NewsPage({ params }: Props) {
             <div>
               <div className="mb-3 flex items-center gap-2">
                 <GithubIcon className="size-5 text-foreground" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <span lang="en" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   GitHub
                 </span>
               </div>
