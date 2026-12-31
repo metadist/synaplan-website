@@ -28,8 +28,7 @@ function WidgetNotice({ reason, onClose }: { reason: "blocked" | "failed"; onClo
         role="dialog"
         aria-modal="true"
         aria-labelledby="support-widget-notice-title"
-        className="w-full max-w-md rounded-[14px] border border-[var(--mc-line-strong)] p-6 shadow-2xl"
-        style={{ background: "#171c28" }}
+        className="w-full max-w-md rounded-[14px] border border-[var(--mc-line-strong)] bg-[var(--mc-paper)] p-6 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id="support-widget-notice-title" className="text-lg font-semibold text-[var(--mc-text)]">
