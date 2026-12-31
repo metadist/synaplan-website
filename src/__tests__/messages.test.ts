@@ -66,13 +66,17 @@ describe.each(FOLDERS)("the messages in src/messages/%s", (folder) => {
         if (names.length === 0) continue;
         const t = createTranslator({
           locale,
-          messages: { probe: { text: String(text).replace(/<\/?\w+>/g, "") } },
+          messages: { probe: { text: String(text) } },
           namespace: "probe",
           onError: (error) => {
             throw error;
           },
         });
-        const filled = t("text", Object.fromEntries(names.map((name) => [name, 7])));
+        const tagNames = tags(text).filter((tag) => !tag.startsWith("</")).map((tag) => tag.slice(1, -1));
+        const filled = t.markup("text", {
+          ...Object.fromEntries(names.map((name) => [name, 7])),
+          ...Object.fromEntries(tagNames.map((name) => [name, (chunks: string) => chunks])),
+        });
         expect(filled, path).not.toMatch(/[{}]/);
       }
     });
