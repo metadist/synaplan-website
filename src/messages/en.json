@@ -42,7 +42,11 @@
     "gdprCompliant": "GDPR compliant",
     "openSource": "100% Open Source",
     "getStarted": "Get started",
-    "ctaTryChatTeaser": "Rather chat first? You can try the AI here without signing in."
+    "ctaTryChatTeaser": "Rather chat first? You can try the AI here without signing in.",
+    "home": "Home",
+    "about": "About",
+    "close": "Close",
+    "breadcrumb": "Breadcrumb"
   },
   "tryChat": {
     "metaTitle": "Try Synaplan AI Chat Free — No Login Required",
@@ -389,15 +393,42 @@
     "title": "From message to done — automatically",
     "subtitle": "Synaplan doesn't just answer. It reads your systems, reasons with the best model, and completes the entire process.",
     "steps": [
-      { "title": "Customer writes on WhatsApp", "detail": "A prospect asks for a quote." },
-      { "title": "Synaplan receives it", "detail": "One core, one knowledge base." },
-      { "title": "Reads your CRM", "detail": "Pulls the customer's history and context." },
-      { "title": "Reads your PDFs", "detail": "Grounds the answer in your documents." },
-      { "title": "Asks the best model", "detail": "Routes to GPT-5.5 or your local model." },
-      { "title": "Creates the offer", "detail": "Generates a tailored, on-brand quote." },
-      { "title": "Sends the email", "detail": "Delivers it through your mail system." },
-      { "title": "Books the appointment", "detail": "Creates the Outlook calendar event." },
-      { "title": "Logs everything", "detail": "A full audit trail for every step." }
+      {
+        "title": "Customer writes on WhatsApp",
+        "detail": "A prospect asks for a quote."
+      },
+      {
+        "title": "Synaplan receives it",
+        "detail": "One core, one knowledge base."
+      },
+      {
+        "title": "Reads your CRM",
+        "detail": "Pulls the customer's history and context."
+      },
+      {
+        "title": "Reads your PDFs",
+        "detail": "Grounds the answer in your documents."
+      },
+      {
+        "title": "Asks the best model",
+        "detail": "Routes to GPT-5.5 or your local model."
+      },
+      {
+        "title": "Creates the offer",
+        "detail": "Generates a tailored, on-brand quote."
+      },
+      {
+        "title": "Sends the email",
+        "detail": "Delivers it through your mail system."
+      },
+      {
+        "title": "Books the appointment",
+        "detail": "Creates the Outlook calendar event."
+      },
+      {
+        "title": "Logs everything",
+        "detail": "A full audit trail for every step."
+      }
     ]
   },
   "integrations": {
@@ -589,7 +620,25 @@
   },
   "useCases": {
     "title": "Real results from real companies",
-    "subtitle": "See how organizations use Synaplan to deploy AI securely and efficiently."
+    "subtitle": "See how organizations use Synaplan to deploy AI securely and efficiently.",
+    "stories": {
+      "megaherz": {
+        "quote": "More time for mindfulness and less effort for organization.",
+        "description": "AI-powered support for course information and bookings."
+      },
+      "sani": {
+        "quote": "Caregivers need time for people.",
+        "description": "Automatic answers to frequent questions, reducing team workload."
+      },
+      "nationalSecureCloud": {
+        "quote": "Authorities use Synaplan to securely process sensitive data.",
+        "description": "GDPR-compliant protective layer over external AI services."
+      },
+      "plateArt": {
+        "quote": "Straightforward AI use for support and internal processes.",
+        "description": "Secure AI integration without additional IT burden."
+      }
+    }
   },
   "openSource": {
     "title": "Own your AI. Not your vendor.",
@@ -1124,7 +1173,10 @@
     "s14Legal": "Art. 6(1)(f) GDPR (our legitimate interest in running a partner programme and paying partners correctly); for the cookie Art. 6(1)(a) GDPR (consent)",
     "s14Dpa": "Data processing agreement pursuant to Art. 28 GDPR",
     "s14Transfer": "Dub processes data on servers in the USA. The transfer is based on the EU Commission’s Standard Contractual Clauses.",
-    "s14More": "https://dub.co/legal/privacy"
+    "s14More": "https://dub.co/legal/privacy",
+    "eyebrow": "GDPR",
+    "linkImprint": "Imprint",
+    "linkTerms": "Terms of use"
   },
   "termsOfUse": {
     "metaTitle": "Terms of Use & App EULA — Synaplan",
@@ -1246,7 +1298,14 @@
     "disclaimerTitle": "Disclaimer",
     "disclaimerBody": "Despite careful content control, we assume no liability for the content of external links. The operators of linked pages are solely responsible for their content.",
     "copyrightTitle": "Copyright",
-    "copyrightBody": "The contents and works created on these pages by the site operators are subject to German copyright law. Reproduction, adaptation, distribution and any form of utilisation outside the limits of copyright require the written consent of the respective author."
+    "copyrightBody": "The contents and works created on these pages by the site operators are subject to German copyright law. Reproduction, adaptation, distribution and any form of utilisation outside the limits of copyright require the written consent of the respective author.",
+    "keywords": [
+      "Imprint",
+      "metadist data management GmbH",
+      "Düsseldorf",
+      "legal notice",
+      "HRB 101206"
+    ]
   },
   "contactPage": {
     "metaTitle": "Contact — Talk to the Synaplan Team",
@@ -1392,7 +1451,7 @@
     "faq4Q": "The app does not load or stays blank.",
     "faq4A": "Check your internet connection first, then close the app completely — swipe it away in the app switcher — and open it again. If that does not help, restart the phone and install the latest version from the App Store.",
     "faq5Q": "Which languages does the app support?",
-    "faq5A": "German, English, Spanish and Turkish. The app follows your iPhone language if it is one of these, and uses English otherwise.",
+    "faq5A": "German, English, Spanish, French and Turkish. The app follows your iPhone language if it is one of these, and uses English otherwise.",
     "bugsTitle": "Bugs and feature requests",
     "bugsBody": "Synaplan is open source. Bugs and feature requests belong in the public issue tracker on GitHub, where you can follow what happens to them. Search the existing issues first — someone may have run into the same thing.",
     "bugsCta": "Open an issue on GitHub",
@@ -1816,7 +1875,38 @@
     "joinTitle": "Want to work with us?",
     "joinBody": "We are always open to collaborating with people who share our values. Check our GitHub or reach out directly.",
     "ctaGithub": "Contribute on GitHub",
-    "ctaContact": "Get in touch"
+    "ctaContact": "Get in touch",
+    "members": {
+      "ralf": {
+        "role": "CEO & Founder",
+        "location": "Düsseldorf"
+      },
+      "ana": {
+        "role": "Product & Design",
+        "location": "Germany"
+      },
+      "dominik": {
+        "role": "Backend Developer",
+        "location": "Germany"
+      },
+      "furkan": {
+        "role": "Frontend Developer",
+        "location": "Germany"
+      },
+      "stefan": {
+        "role": "UI Design",
+        "location": "Düsseldorf"
+      },
+      "daniel": {
+        "role": "CEO, Synaplan Schweiz GmbH",
+        "location": "Basel, Switzerland"
+      },
+      "aurel": {
+        "role": "AI / ML Engineer",
+        "location": "Basel, Switzerland"
+      }
+    },
+    "onLinkedIn": "{name} on LinkedIn"
   },
   "philosophyPage": {
     "metaTitle": "Our Philosophy — Why Open-Source AI Matters",
@@ -2255,7 +2345,8 @@
           "node": "onprem-rack-02",
           "result": "erp.post → 14 line items booked"
         }
-      ]
+      ],
+      "stepsLabel": "Mission steps"
     },
     "signals": {
       "num": "01",
@@ -2358,7 +2449,8 @@
           "label": "Control",
           "value": "Approval before anything goes out. The price stays visible."
         }
-      ]
+      ],
+      "topologyLabel": "Synaplan topology"
     },
     "connect": {
       "num": "03",
@@ -2878,7 +2970,8 @@
           "text": "First start, a real server, Kubernetes, and the extra parts — all on docs.synaplan.com.",
           "primary": "Open the install guide",
           "secondary": "Helm charts on GitHub"
-        }
+        },
+        "optionsLabel": "Deployment options"
       },
       "connect": {
         "eyebrow": "CHANNELS",
@@ -3027,7 +3120,8 @@
           "text": "Compare plans or follow the documentation to set up your assistant.",
           "primary": "Compare plans",
           "secondary": "Read the docs"
-        }
+        },
+        "pipelineLabel": "Agent pipeline"
       },
       "source": {
         "eyebrow": "QUELLCODE",
@@ -3092,9 +3186,18 @@
         "lead": "The code is public. The licence is Apache-2.0. There is no cut-down edition beside it. You sell this AI for cloud, email, and the website. 30% on support, 15% on integration. With your own GPU, you set your own token prices.",
         "note": "One edition · The whole code · No licence fee",
         "proofs": [
-          { "name": "Code", "text": "Public. Readable. Forkable." },
-          { "name": "Licence", "text": "Apache-2.0. No fee." },
-          { "name": "Edition", "text": "One. Nothing held back." }
+          {
+            "name": "Code",
+            "text": "Public. Readable. Forkable."
+          },
+          {
+            "name": "Licence",
+            "text": "Apache-2.0. No fee."
+          },
+          {
+            "name": "Edition",
+            "text": "One. Nothing held back."
+          }
         ],
         "ctaPartner": "Become a Synaplan partner",
         "ctaProject": "Bring a first customer project",
@@ -3317,5 +3420,19 @@
       "retry": "Try again",
       "home": "Return to mission control"
     }
+  },
+  "blogPage": {
+    "title": "Blog",
+    "lead": "AI insights, product news and practical tips from the Synaplan team.",
+    "metaTitle": "Blog — AI Insights & Synaplan News",
+    "metaDescription": "Articles on AI strategy, multi-model routing, GDPR compliance and more from the Synaplan team.",
+    "latest": "Latest Articles",
+    "empty": "No posts published yet.",
+    "all": "All posts",
+    "back": "Back to blog",
+    "views": "{count} views",
+    "notFound": "Not Found",
+    "postsInEnglish": "These articles are published in English.",
+    "postInEnglish": "This article is published in English."
   }
 }

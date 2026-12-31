@@ -8,7 +8,16 @@ describe("storeLinksFor", () => {
     expect(links.playStore).toContain("hl=de");
   });
 
+  it("returns the French, Spanish and Turkish store for those languages", () => {
+    for (const locale of ["fr", "es", "tr"]) {
+      const links = storeLinksFor(locale);
+      expect(links.appStore).toContain(`apps.apple.com/${locale}/`);
+      expect(links.playStore).toContain(`hl=${locale}`);
+    }
+  });
+
   it("returns English store listings for other locales", () => {
+    expect(storeLinksFor("it")).toEqual(storeLinksFor("en"));
     const links = storeLinksFor("en");
     expect(links.appStore).toContain("apps.apple.com/us/");
     expect(links.playStore).toContain("hl=en");

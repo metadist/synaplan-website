@@ -116,7 +116,8 @@ export function Terminal({
         <Lamp tone="red" />
         <Lamp tone="amber" />
         <Lamp tone="green" />
-        <span className="ml-2">{title}</span>
+        {/* Always English: keeps Turkish pages from writing "İNCLUDED". */}
+        <span lang="en" className="ml-2">{title}</span>
       </div>
       <pre className="mc-terminal-body">{children}</pre>
     </div>

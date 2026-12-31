@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, getMessages, setRequestLocale } from "next-intl/server";
+import { isLocale, localeInfo } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { MotionPerformanceProvider } from "@/contexts/motion-performance-context";
@@ -47,7 +48,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       siteName: "Synaplan",
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: localeInfo(locale).og,
       type: "website",
       images: [OG_IMAGE],
     },
@@ -70,7 +71,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as "en" | "de")) {
+  if (!isLocale(locale)) {
     notFound();
   }
 

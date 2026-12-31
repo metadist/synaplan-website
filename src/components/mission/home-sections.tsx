@@ -256,7 +256,7 @@ export async function RunSection({ locale }: { locale: string }) {
 
 export async function FlightLogSection({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "mission.log" });
-  const isDE = locale === "de";
+  const tu = await getTranslations({ locale, namespace: "useCases.stories" });
   return (
     <section id="log" className="mc-section mc-panel-light">
       <div className="mc-wrap">
@@ -276,8 +276,8 @@ export async function FlightLogSection({ locale }: { locale: string }) {
                 </span>
               </div>
               <p className="mt-3 text-base font-semibold">{u.company}</p>
-              <p className="mt-2 text-[1.125rem] leading-snug">“{isDE ? u.quoteDE : u.quote}”</p>
-              <p className="mt-2 text-[1.0625rem] leading-relaxed">{isDE ? u.descriptionDE : u.description}</p>
+              <p className="mt-2 text-[1.125rem] leading-snug">“{tu(`${u.key}.quote`)}”</p>
+              <p className="mt-2 text-[1.0625rem] leading-relaxed">{tu(`${u.key}.description`)}</p>
             </Reveal>
           ))}
         </ol>

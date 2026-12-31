@@ -4,9 +4,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Bot, ChevronDown, Layers, MessagesSquare } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { LINKS } from "@/lib/constants";
 import { GithubIcon } from "@/components/icons";
+import { LanguageList, LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ParrotGlyph } from "./parrot-glyph";
 import { Lamp } from "./primitives";
 import { applyParrotEnabled, useParrotEnabled } from "./mode";
@@ -84,25 +85,6 @@ function ProductMenu({ onNavigate }: { onNavigate?: () => void }) {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function LocaleSwitch({ className }: { className?: string }) {
-  const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
-  const t = useTranslations("mission.nav");
-  const other = locale === "en" ? "de" : "en";
-  return (
-    <div className={`mc-switch ${className ?? ""}`} role="group" aria-label={t("language")}>
-      <button type="button" aria-pressed={locale === "en"} onClick={() => locale !== "en" && router.replace(pathname, { locale: "en" })}>
-        EN
-      </button>
-      <button type="button" aria-pressed={locale === "de"} onClick={() => locale !== "de" && router.replace(pathname, { locale: "de" })}>
-        DE
-      </button>
-      <span className="mc-sr">{other}</span>
     </div>
   );
 }
@@ -187,7 +169,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
 
         {/* Right cluster */}
         <div className="flex items-center gap-2">
-          <LocaleSwitch className="hidden md:inline-flex" />
+          <LanguageSwitcher className="hidden md:block" />
           <a
             href={LINKS.github}
             target="_blank"
@@ -254,8 +236,8 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
               </nav>
               <div className="mt-8 flex flex-col gap-4">
                 <p className="mc-label">{t("nav.options")}</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <LocaleSwitch />
+                <LanguageList onNavigate={() => setOpen(false)} />
+                <div>
                   <ParrotSwitch />
                 </div>
                 <a href={launchUrl} className="mc-btn mc-btn--primary mt-4">

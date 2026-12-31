@@ -1,3 +1,5 @@
+import { toLocale } from "@/i18n/locales";
+
 export const LINKS = {
   web: "https://web.synaplan.com/",
   sovereignEU: "https://www.synaplan.eu/",
@@ -15,18 +17,16 @@ export const LINKS = {
   osba: "https://osb-alliance.de/",
 } as const;
 
-export const STORE_LINKS = {
-  appStore: {
-    de: "https://apps.apple.com/de/app/synaplan-ki-chat-wissen/id6784278288",
-    en: "https://apps.apple.com/us/app/synaplan-ai-control/id6784278288",
-  },
-  playStore: {
-    de: "https://play.google.com/store/apps/details?id=com.synaplan.app&hl=de",
-    en: "https://play.google.com/store/apps/details?id=com.synaplan.app&hl=en",
-  },
+/** The App Store page of the storefront that matches the language. English opens the US store. */
+const APP_STORE_LINKS = {
+  en: "https://apps.apple.com/us/app/synaplan-ai-control/id6784278288",
+  de: "https://apps.apple.com/de/app/synaplan-ki-chat-wissen/id6784278288",
+  fr: "https://apps.apple.com/fr/app/synaplan-ai-control/id6784278288",
+  es: "https://apps.apple.com/es/app/synaplan-ai-control/id6784278288",
+  tr: "https://apps.apple.com/tr/app/synaplan-ai-control/id6784278288",
 } as const;
 
-/** Trust center on the sovereignty site. German has no URL prefix there. */
+/** Trust center on the sovereignty site. It exists in German (no URL prefix there) and English. */
 export function trustCenterUrl(locale: string): string {
   return locale === "de"
     ? "https://www.synaplan.eu/trust"
@@ -34,10 +34,22 @@ export function trustCenterUrl(locale: string): string {
 }
 
 export function storeLinksFor(locale: string) {
-  const lang = locale.startsWith("de") ? "de" : "en";
+  const lang = toLocale(locale.split("-")[0]);
   return {
-    appStore: STORE_LINKS.appStore[lang],
-    playStore: STORE_LINKS.playStore[lang],
+    appStore: APP_STORE_LINKS[lang],
+    playStore: `https://play.google.com/store/apps/details?id=com.synaplan.app&hl=${lang}`,
+  };
+}
+
+/**
+ * The store badge artwork for a language. The stores draw their own badges;
+ * the site holds the German and the English one.
+ */
+export function storeBadgesFor(locale: string) {
+  const lang = locale === "de" ? "de" : "en";
+  return {
+    appStore: `/badges/app-store-${lang}.svg`,
+    playStore: `/badges/google-play-${lang}.png`,
   };
 }
 
@@ -51,33 +63,10 @@ export function storeUrlWithCampaign(
   return tagged.toString();
 }
 
+/** Customers with a story. Their words are in the messages: `useCases.stories.<key>`. */
 export const USE_CASES = [
-  {
-    company: "Megaherz Yoga",
-    quote: "More time for mindfulness and less effort for organization.",
-    quoteDE: "Mehr Zeit für Achtsamkeit und weniger Aufwand für Organisation.",
-    description: "AI-powered support for course information and bookings.",
-    descriptionDE: "KI-gestützter Support für Kursinformationen und Buchungen.",
-  },
-  {
-    company: "SANI Pflegedienst",
-    quote: "Caregivers need time for people.",
-    quoteDE: "Pflegekräfte brauchen Zeit für Menschen.",
-    description: "Automatic answers to frequent questions, reducing team workload.",
-    descriptionDE: "Automatische Antworten auf häufige Fragen, Entlastung des Teams.",
-  },
-  {
-    company: "National Secure Cloud",
-    quote: "Authorities use Synaplan to securely process sensitive data.",
-    quoteDE: "Behörden nutzen Synaplan zur sicheren Verarbeitung sensibler Daten.",
-    description: "GDPR-compliant protective layer over external AI services.",
-    descriptionDE: "DSGVO-konforme Schutzschicht über externen KI-Diensten.",
-  },
-  {
-    company: "PlateArt",
-    quote: "Straightforward AI use for support and internal processes.",
-    quoteDE: "Unkomplizierter KI-Einsatz für Support und interne Prozesse.",
-    description: "Secure AI integration without additional IT burden.",
-    descriptionDE: "Sichere KI-Integration ohne zusätzliche IT-Belastung.",
-  },
+  { key: "megaherz", company: "Megaherz Yoga" },
+  { key: "sani", company: "SANI Pflegedienst" },
+  { key: "nationalSecureCloud", company: "National Secure Cloud" },
+  { key: "plateArt", company: "PlateArt" },
 ] as const;

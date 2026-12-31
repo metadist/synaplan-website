@@ -28,7 +28,7 @@ function Box({ children }: { children: ReactNode }) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <p>
+    <p className="break-words">
       <span className="mc-label mr-2">{label}</span>
       {value}
     </p>
@@ -39,7 +39,6 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "privacyPolicy" });
-  const isDE = locale === "de";
 
   const toc = Array.from({ length: 14 }, (_, i) => {
     const id = `s${i + 1}`;
@@ -52,7 +51,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(missionPageJsonLd(locale, PATH, t("metaTitle"), t("metaDescription"))) }}
       />
-      <PageHero eyebrow={isDE ? "DSGVO" : "GDPR"} title={t("pageTitle")} lead={`${t("pageSubtitle")} ${t("lastUpdated")}`} />
+      <PageHero eyebrow={t("eyebrow")} title={t("pageTitle")} lead={`${t("pageSubtitle")} ${t("lastUpdated")}`} />
 
       <section className="mc-section">
         <div className="mc-wrap max-w-3xl">
@@ -265,10 +264,10 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
 
             <div className="flex flex-wrap gap-3 pt-4">
               <Link href="/imprint" className="mc-btn">
-                {isDE ? "Impressum" : "Imprint"} →
+                {t("linkImprint")} →
               </Link>
               <Link href="/terms" className="mc-btn">
-                {isDE ? "Nutzungsbedingungen" : "Terms of use"} →
+                {t("linkTerms")} →
               </Link>
             </div>
           </div>

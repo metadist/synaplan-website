@@ -1,59 +1,71 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.min.css";
 import { prisma } from "@/lib/prisma";
+import { localeInfo, POST_LOCALES, postLocale } from "@/i18n/locales";
 import { canonicalUrl } from "@/lib/jsonld";
+import { blogPath, formatPostDate, postLang } from "@/lib/posts";
 import { ArrowLeft } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+/** The published post with this slug, in the language the visitor gets posts in. */
+function findPost(slug: string, locale: string) {
+  return prisma.post.findFirst({
+    where: { slug, status: "PUBLISHED", locale: postLocale(locale) },
+    include: { author: { select: { name: true } } },
+  });
+}
+
+/**
+ * The slug of the translation a visitor should see when the slug in the URL
+ * belongs to a post in another language, as after a language switch.
+ */
+async function translatedSlug(slug: string, locale: string): Promise<string | null> {
+  const other = await prisma.post.findFirst({
+    where: { slug, status: "PUBLISHED", translationKey: { not: null } },
+    select: { translationKey: true },
+  });
+  if (!other) return null;
+  const translation = await prisma.post.findFirst({
+    where: { translationKey: other.translationKey, status: "PUBLISHED", locale: postLocale(locale) },
+    select: { slug: true },
+  });
+  return translation?.slug ?? null;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  const post = await findPost(slug, locale);
 
-  const post = await prisma.post.findFirst({
-    where: { slug, status: "PUBLISHED", locale },
-    select: { title: true, excerpt: true, coverImage: true, translationKey: true },
-  });
-
-  if (!post) return { title: "Not Found" };
-
-  const canonical = canonicalUrl(locale, `/blog/${slug}`);
-
-  // Build hreflang alternates so the global language switcher can find the
-  // translated post (or fall back to the other-locale blog index when there
-  // is no translation yet).
-  const otherLocale = locale === "de" ? "en" : "de";
-  let sibling = post.translationKey
-    ? await prisma.post.findFirst({
-        where: {
-          translationKey: post.translationKey,
-          locale: otherLocale,
-          status: "PUBLISHED",
-        },
-        select: { slug: true },
-      })
-    : null;
-  // Backwards-compat: pre-translationKey posts often share the same slug
-  // across locales — keep that pair linked too.
-  if (!sibling) {
-    sibling = await prisma.post.findFirst({
-      where: { slug, locale: otherLocale, status: "PUBLISHED" },
-      select: { slug: true },
-    });
+  if (!post) {
+    const t = await getTranslations({ locale, namespace: "blogPage" });
+    return { title: t("notFound") };
   }
 
-  const otherLocalePath = sibling ? `/blog/${sibling.slug}` : "/blog";
-  const languages: Record<string, string> = {
-    "en-US": canonicalUrl(locale === "en" ? locale : otherLocale, locale === "en" ? `/blog/${slug}` : otherLocalePath),
-    "de-DE": canonicalUrl(locale === "de" ? locale : otherLocale, locale === "de" ? `/blog/${slug}` : otherLocalePath),
-  };
+  const canonical = canonicalUrl(post.locale, `/blog/${slug}`);
+
+  // hreflang names the languages this post is written in. Posts from before
+  // translationKey often share the same slug across languages: link those too.
+  const siblings = await prisma.post.findMany({
+    where: {
+      status: "PUBLISHED",
+      locale: { in: POST_LOCALES.filter((code) => code !== post.locale) },
+      OR: [{ slug }, ...(post.translationKey ? [{ translationKey: post.translationKey }] : [])],
+    },
+    select: { slug: true, locale: true, translationKey: true },
+  });
+  const sibling =
+    siblings.find((other) => post.translationKey && other.translationKey === post.translationKey) ?? siblings[0];
+  const languages: Record<string, string> = { [post.locale]: canonical };
+  if (sibling) languages[sibling.locale] = canonicalUrl(sibling.locale, `/blog/${sibling.slug}`);
 
   return {
     title: post.title,
@@ -79,23 +91,19 @@ export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const post = await prisma.post
-    .findFirst({
-      where: { slug, status: "PUBLISHED", locale },
-      include: { author: { select: { name: true } } },
-    })
-    .then(async (p) => {
-      if (p) {
-        // Increment view count (fire-and-forget)
-        prisma.post.update({ where: { id: p.id }, data: { views: { increment: 1 } } }).catch(() => {});
-      }
-      return p;
-    });
+  const t = await getTranslations({ locale, namespace: "blogPage" });
 
-  if (!post) notFound();
+  const post = await findPost(slug, locale);
+  if (!post) {
+    const translation = await translatedSlug(slug, locale);
+    if (translation && translation !== slug) redirect(blogPath(locale, translation));
+    notFound();
+  }
 
-  const isDE = locale === "de";
-  const blogHref = isDE ? "/de/blog" : "/blog";
+  // Increment view count (fire-and-forget)
+  prisma.post.update({ where: { id: post.id }, data: { views: { increment: 1 } } }).catch(() => {});
+
+  const lang = postLang(locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -116,8 +124,8 @@ export default async function BlogPostPage({ params }: Props) {
       url: "https://www.synaplan.com",
       logo: { "@type": "ImageObject", url: "https://www.synaplan.com/logo.png" },
     },
-    url: canonicalUrl(locale, `/blog/${slug}`),
-    inLanguage: locale === "de" ? "de-DE" : "en-US",
+    url: canonicalUrl(post.locale, `/blog/${slug}`),
+    inLanguage: localeInfo(post.locale).tag,
   };
 
   return (
@@ -130,12 +138,18 @@ export default async function BlogPostPage({ params }: Props) {
       <main className="container-narrow section-padding pb-20">
         {/* Back link */}
         <Link
-          href={blogHref}
+          href={blogPath(locale)}
           className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--mc-blue-deep)] underline decoration-[color-mix(in_srgb,var(--mc-blue-deep)_40%,transparent)] underline-offset-4 hover:text-[#001f6b]"
         >
           <ArrowLeft className="size-4" />
-          {isDE ? "Alle Artikel" : "All posts"}
+          {t("all")}
         </Link>
+
+        {lang ? (
+          <p className="mb-8 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+            {t("postInEnglish")}
+          </p>
+        ) : null}
 
         {/* Cover image */}
         {post.coverImage && (
@@ -164,7 +178,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
+          <h1 lang={lang} className="text-4xl font-bold tracking-tight lg:text-5xl">
             {post.title}
           </h1>
 
@@ -172,18 +186,15 @@ export default async function BlogPostPage({ params }: Props) {
             <span>{post.author.name}</span>
             {post.publishedAt && (
               <time dateTime={post.publishedAt.toISOString()}>
-                {new Date(post.publishedAt).toLocaleDateString(
-                  isDE ? "de-DE" : "en-GB",
-                  { day: "numeric", month: "long", year: "numeric" },
-                )}
+                {formatPostDate(post.publishedAt, locale)}
               </time>
             )}
-            <span>{post.views} {isDE ? "Aufrufe" : "views"}</span>
+            <span>{t("views", { count: post.views })}</span>
           </div>
         </header>
 
         {/* Content */}
-        <div className="prose max-w-none">
+        <div lang={lang} className="prose max-w-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
             {post.content}
           </ReactMarkdown>
@@ -192,11 +203,11 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Footer */}
         <div className="mt-16 border-t pt-8">
           <Link
-            href={blogHref}
+            href={blogPath(locale)}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--mc-blue-deep)] underline decoration-[color-mix(in_srgb,var(--mc-blue-deep)_40%,transparent)] underline-offset-4 hover:text-[#001f6b]"
           >
             <ArrowLeft className="size-4" />
-            {isDE ? "Zurück zum Blog" : "Back to blog"}
+            {t("back")}
           </Link>
         </div>
       </main>

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { GithubIcon } from "@/components/icons";
+import { localeInfo } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { LINKS } from "@/lib/constants";
@@ -74,7 +75,7 @@ function formatGithubRepoNumber(
   locale: string,
 ): string {
   if (value === undefined) return "\u2014";
-  return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US").format(
+  return new Intl.NumberFormat(localeInfo(locale).tag).format(
     value,
   );
 }
@@ -263,7 +264,7 @@ export function TryChatExperience({
     setRows((r) => [...r, { role: "assistant", content: "" }]);
     setStreaming(true);
 
-    const langHint = locale !== "en" ? `[Please reply in ${locale === "de" ? "German" : locale}] ` : "";
+    const langHint = locale !== "en" ? `[Please reply in ${localeInfo(locale).englishName}] ` : "";
 
     try {
       const res = await fetch("/api/demo-chat/send", {
@@ -761,7 +762,7 @@ export function TryChatExperience({
               <TryChatFullscreenTopBar
                 onDemoAction={showDemoToast}
                 onExit={() => setIsFullscreen(false)}
-                localeLabel={locale.startsWith("de") ? "DE" : "EN"}
+                localeLabel={locale.toUpperCase()}
               />
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-1 pb-1 sm:px-3">
                 <TryChatDemoChatCard

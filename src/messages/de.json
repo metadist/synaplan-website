@@ -42,7 +42,11 @@
     "gdprCompliant": "DSGVO-konform",
     "openSource": "100% Open Source",
     "getStarted": "Jetzt starten",
-    "ctaTryChatTeaser": "Lieber erst chatten? Hier kannst du die KI ohne Anmeldung ausprobieren."
+    "ctaTryChatTeaser": "Lieber erst chatten? Hier kannst du die KI ohne Anmeldung ausprobieren.",
+    "home": "Startseite",
+    "about": "Über uns",
+    "close": "Schließen",
+    "breadcrumb": "Brotkrumen-Navigation"
   },
   "tryChat": {
     "metaTitle": "Synaplan KI-Chat kostenlos testen — Ohne Anmeldung",
@@ -389,15 +393,42 @@
     "title": "Von der Nachricht bis erledigt — automatisch",
     "subtitle": "Synaplan antwortet nicht nur. Es liest Ihre Systeme, denkt mit dem besten Modell mit und erledigt den gesamten Prozess.",
     "steps": [
-      { "title": "Kunde schreibt auf WhatsApp", "detail": "Ein Interessent bittet um ein Angebot." },
-      { "title": "Synaplan empfängt es", "detail": "Ein Kern, eine Wissensbasis." },
-      { "title": "Liest Ihr CRM", "detail": "Ruft Historie und Kontext des Kunden ab." },
-      { "title": "Liest Ihre PDFs", "detail": "Verankert die Antwort in Ihren Dokumenten." },
-      { "title": "Fragt das beste Modell", "detail": "Routet zu GPT-5.5 oder Ihrem lokalen Modell." },
-      { "title": "Erstellt das Angebot", "detail": "Generiert ein maßgeschneidertes, markenkonformes Angebot." },
-      { "title": "Sendet die E-Mail", "detail": "Zustellung über Ihr Mailsystem." },
-      { "title": "Bucht den Termin", "detail": "Erstellt den Outlook-Kalendereintrag." },
-      { "title": "Protokolliert alles", "detail": "Vollständiger Audit-Trail für jeden Schritt." }
+      {
+        "title": "Kunde schreibt auf WhatsApp",
+        "detail": "Ein Interessent bittet um ein Angebot."
+      },
+      {
+        "title": "Synaplan empfängt es",
+        "detail": "Ein Kern, eine Wissensbasis."
+      },
+      {
+        "title": "Liest Ihr CRM",
+        "detail": "Ruft Historie und Kontext des Kunden ab."
+      },
+      {
+        "title": "Liest Ihre PDFs",
+        "detail": "Verankert die Antwort in Ihren Dokumenten."
+      },
+      {
+        "title": "Fragt das beste Modell",
+        "detail": "Routet zu GPT-5.5 oder Ihrem lokalen Modell."
+      },
+      {
+        "title": "Erstellt das Angebot",
+        "detail": "Generiert ein maßgeschneidertes, markenkonformes Angebot."
+      },
+      {
+        "title": "Sendet die E-Mail",
+        "detail": "Zustellung über Ihr Mailsystem."
+      },
+      {
+        "title": "Bucht den Termin",
+        "detail": "Erstellt den Outlook-Kalendereintrag."
+      },
+      {
+        "title": "Protokolliert alles",
+        "detail": "Vollständiger Audit-Trail für jeden Schritt."
+      }
     ]
   },
   "integrations": {
@@ -589,7 +620,25 @@
   },
   "useCases": {
     "title": "Echte Ergebnisse von echten Unternehmen",
-    "subtitle": "Sehen Sie, wie Organisationen Synaplan nutzen, um KI sicher und effizient einzusetzen."
+    "subtitle": "Sehen Sie, wie Organisationen Synaplan nutzen, um KI sicher und effizient einzusetzen.",
+    "stories": {
+      "megaherz": {
+        "quote": "Mehr Zeit für Achtsamkeit und weniger Aufwand für Organisation.",
+        "description": "KI-gestützter Support für Kursinformationen und Buchungen."
+      },
+      "sani": {
+        "quote": "Pflegekräfte brauchen Zeit für Menschen.",
+        "description": "Automatische Antworten auf häufige Fragen, Entlastung des Teams."
+      },
+      "nationalSecureCloud": {
+        "quote": "Behörden nutzen Synaplan zur sicheren Verarbeitung sensibler Daten.",
+        "description": "DSGVO-konforme Schutzschicht über externen KI-Diensten."
+      },
+      "plateArt": {
+        "quote": "Unkomplizierter KI-Einsatz für Support und interne Prozesse.",
+        "description": "Sichere KI-Integration ohne zusätzliche IT-Belastung."
+      }
+    }
   },
   "openSource": {
     "title": "Ihre KI gehört Ihnen. Nicht dem Anbieter.",
@@ -1124,7 +1173,10 @@
     "s14Legal": "Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse, ein Partnerprogramm zu betreiben und Partner korrekt zu vergüten); für das Cookie Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)",
     "s14Dpa": "Vereinbarung nach Art. 28 DSGVO",
     "s14Transfer": "Dub verarbeitet Daten auf Servern in den USA. Die Datenübermittlung erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission.",
-    "s14More": "https://dub.co/legal/privacy"
+    "s14More": "https://dub.co/legal/privacy",
+    "eyebrow": "DSGVO",
+    "linkImprint": "Impressum",
+    "linkTerms": "Nutzungsbedingungen"
   },
   "termsOfUse": {
     "metaTitle": "Nutzungsbedingungen & App-EULA — Synaplan",
@@ -1246,7 +1298,14 @@
     "disclaimerTitle": "Haftungsausschluss",
     "disclaimerBody": "Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.",
     "copyrightTitle": "Urheberrecht",
-    "copyrightBody": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors."
+    "copyrightBody": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors.",
+    "keywords": [
+      "Impressum",
+      "metadist data management GmbH",
+      "Düsseldorf",
+      "§ 5 TMG",
+      "HRB 101206"
+    ]
   },
   "contactPage": {
     "metaTitle": "Kontakt — Sprechen Sie mit dem Synaplan-Team",
@@ -1392,7 +1451,7 @@
     "faq4Q": "Die App lädt nicht oder bleibt leer.",
     "faq4A": "Prüfen Sie zuerst Ihre Internetverbindung, schließen Sie die App dann vollständig — im App-Umschalter nach oben wegschieben — und öffnen Sie sie erneut. Hilft das nicht, starten Sie das iPhone neu und installieren Sie die aktuelle Version aus dem App Store.",
     "faq5Q": "Welche Sprachen unterstützt die App?",
-    "faq5A": "Deutsch, Englisch, Spanisch und Türkisch. Die App übernimmt die Sprache Ihres iPhones, wenn es eine davon ist, und nutzt ansonsten Englisch.",
+    "faq5A": "Deutsch, Englisch, Spanisch, Französisch und Türkisch. Die App übernimmt die Sprache Ihres iPhones, wenn es eine davon ist, und nutzt ansonsten Englisch.",
     "bugsTitle": "Fehler und Feature-Wünsche",
     "bugsBody": "Synaplan ist Open Source. Fehler und Feature-Wünsche gehören in den öffentlichen Issue-Tracker auf GitHub, wo Sie deren Bearbeitung nachvollziehen können. Sehen Sie zuerst die bestehenden Issues durch — vielleicht hatte jemand dasselbe Problem.",
     "bugsCta": "Issue auf GitHub öffnen",
@@ -1816,7 +1875,38 @@
     "joinTitle": "Interesse an einer Zusammenarbeit?",
     "joinBody": "Wir sind immer offen für die Zusammenarbeit mit Menschen, die unsere Werte teilen. GitHub besuchen oder direkt in Kontakt treten.",
     "ctaGithub": "Auf GitHub mitwirken",
-    "ctaContact": "Kontakt aufnehmen"
+    "ctaContact": "Kontakt aufnehmen",
+    "members": {
+      "ralf": {
+        "role": "CEO & Founder",
+        "location": "Düsseldorf"
+      },
+      "ana": {
+        "role": "Product & Design",
+        "location": "Deutschland"
+      },
+      "dominik": {
+        "role": "Backend Developer",
+        "location": "Deutschland"
+      },
+      "furkan": {
+        "role": "Frontend Developer",
+        "location": "Deutschland"
+      },
+      "stefan": {
+        "role": "UI Design",
+        "location": "Düsseldorf"
+      },
+      "daniel": {
+        "role": "CEO, Synaplan Schweiz GmbH",
+        "location": "Basel, Schweiz"
+      },
+      "aurel": {
+        "role": "AI / ML Engineer",
+        "location": "Basel, Schweiz"
+      }
+    },
+    "onLinkedIn": "{name} auf LinkedIn"
   },
   "philosophyPage": {
     "metaTitle": "Unsere Philosophie — Warum Open-Source-KI wichtig ist",
@@ -2255,7 +2345,8 @@
           "node": "onprem-rack-02",
           "result": "erp.post → 14 Positionen gebucht"
         }
-      ]
+      ],
+      "stepsLabel": "Schritte der Mission"
     },
     "signals": {
       "num": "01",
@@ -2358,7 +2449,8 @@
           "label": "Kontrolle",
           "value": "Freigabe, bevor etwas hinausgeht. Der Preis bleibt sichtbar."
         }
-      ]
+      ],
+      "topologyLabel": "Synaplan-Topologie"
     },
     "connect": {
       "num": "03",
@@ -2878,7 +2970,8 @@
           "text": "Erster Start, ein echter Server, Kubernetes und die Zusatzteile — alles auf docs.synaplan.com.",
           "primary": "Installationsanleitung öffnen",
           "secondary": "Helm-Charts auf GitHub"
-        }
+        },
+        "optionsLabel": "Installationsarten"
       },
       "connect": {
         "eyebrow": "KANÄLE",
@@ -3027,7 +3120,8 @@
           "text": "Vergleichen Sie die Tarife oder lesen Sie in der Dokumentation, wie Sie Ihren Assistenten einrichten.",
           "primary": "Tarife ansehen",
           "secondary": "Zur Doku"
-        }
+        },
+        "pipelineLabel": "Ablauf des Assistenten"
       },
       "source": {
         "eyebrow": "QUELLCODE",
@@ -3092,9 +3186,18 @@
         "lead": "Der Code ist öffentlich. Die Lizenz ist Apache-2.0. Daneben gibt es keine abgespeckte Ausgabe. Sie verkaufen diese KI für Cloud, E-Mail und Website. 30 % auf Support, 15 % auf Integration. Mit eigener GPU bestimmen Sie den Tokenpreis selbst.",
         "note": "Eine Ausgabe · Der ganze Code · Keine Lizenzgebühr",
         "proofs": [
-          { "name": "Code", "text": "Öffentlich. Lesbar. Forkbar." },
-          { "name": "Lizenz", "text": "Apache-2.0. Keine Gebühr." },
-          { "name": "Ausgabe", "text": "Eine. Nichts abgespeckt." }
+          {
+            "name": "Code",
+            "text": "Öffentlich. Lesbar. Forkbar."
+          },
+          {
+            "name": "Lizenz",
+            "text": "Apache-2.0. Keine Gebühr."
+          },
+          {
+            "name": "Ausgabe",
+            "text": "Eine. Nichts abgespeckt."
+          }
         ],
         "ctaPartner": "Jetzt Synaplan-Partner werden",
         "ctaProject": "Erstes Kundenprojekt anfragen",
@@ -3317,5 +3420,19 @@
       "retry": "Erneut versuchen",
       "home": "Zurück zu Mission Control"
     }
+  },
+  "blogPage": {
+    "title": "Blog",
+    "lead": "KI-Insights, Produktneuheiten und Praxis-Tipps vom Synaplan-Team.",
+    "metaTitle": "Blog — KI-Insights & Synaplan News",
+    "metaDescription": "Artikel zu KI-Strategie, Multi-Model-Routing, DSGVO-Compliance und mehr vom Synaplan-Team.",
+    "latest": "Aktuelle Artikel",
+    "empty": "Noch keine Artikel veröffentlicht.",
+    "all": "Alle Artikel",
+    "back": "Zurück zum Blog",
+    "views": "{count} Aufrufe",
+    "notFound": "Nicht gefunden",
+    "postsInEnglish": "Diese Artikel erscheinen auf Englisch.",
+    "postInEnglish": "Dieser Artikel erscheint auf Englisch."
   }
 }

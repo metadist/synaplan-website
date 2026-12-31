@@ -270,8 +270,8 @@ Our `proxy.ts` chains two concerns:
 
 ### Internationalization
 - Default locale: **English** (no URL prefix)
-- German: `/de/...`
-- Translation files: `src/messages/en.json`, `src/messages/de.json`
+- German, French, Spanish, Turkish: `/de/...`, `/fr/...`, `/es/...`, `/tr/...`
+- Translation files: `src/messages/{en,de,fr,es,tr}.json` and the folders `get-started/`, `affiliates/`, `seo/`
 - Server components: `getTranslations()` | Client components: `useTranslations()`
 
 ### JSON-LD & SEO

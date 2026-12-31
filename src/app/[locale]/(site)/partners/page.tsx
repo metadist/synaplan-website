@@ -3,10 +3,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
 import { Lamp, SectionHead } from "@/components/mission/primitives";
 import { LINKS } from "@/lib/constants";
+import { localeInfo } from "@/i18n/locales";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
 
 /**
- * Unlisted partner preview. Reachable at /partners and /de/partners.
+ * Unlisted partner preview. Reachable at /partners in every language.
  * Omitted from navigation, the sitemap, and the search index until the
  * programme is ready to announce.
  */
@@ -42,7 +43,7 @@ export async function generateMetadata({
       url: canonicalUrl(locale, PATH),
       type: "website",
       siteName: "Synaplan",
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: localeInfo(locale).og,
       images: [OG_IMAGE],
     },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
@@ -98,12 +99,12 @@ export default async function PartnerOfferPage({
           </div>
           <div className="grid gap-3">
             {earn.map((item) => (
-              <article key={item.id} className="mc-card mc-frame flex items-end justify-between gap-4 p-5 sm:p-6">
-                <div>
+              <article key={item.id} className="mc-card mc-frame flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
+                <div className="min-w-0 flex-1 basis-40">
                   <p className="mc-section-num">{item.id}</p>
                   <p className="mt-2 max-w-xs text-[1.0625rem] leading-relaxed">{item.text}</p>
                 </div>
-                <p className="text-4xl font-semibold tracking-tight sm:text-5xl">{item.name}</p>
+                <p className="text-4xl font-semibold tracking-tight whitespace-nowrap sm:text-5xl">{item.name}</p>
               </article>
             ))}
           </div>

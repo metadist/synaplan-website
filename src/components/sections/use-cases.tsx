@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Quote, ArrowRight } from "lucide-react";
 import { USE_CASES } from "@/lib/constants";
 import { useMotionPerformance } from "@/contexts/motion-performance-context";
@@ -15,7 +15,6 @@ const GRADIENTS = [
 
 export function UseCasesSection() {
   const t = useTranslations("useCases");
-  const locale = useLocale();
   const { allowHeavyEffects } = useMotionPerformance();
 
   return (
@@ -61,10 +60,10 @@ export function UseCasesSection() {
                 </div>
 
                 <blockquote className="text-lg font-medium leading-relaxed text-foreground">
-                  &ldquo;{locale === "de" ? uc.quoteDE : uc.quote}&rdquo;
+                  &ldquo;{t(`stories.${uc.key}.quote`)}&rdquo;
                 </blockquote>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  {locale === "de" ? uc.descriptionDE : uc.description}
+                  {t(`stories.${uc.key}.description`)}
                 </p>
 
                 <div className="mt-6 flex items-center gap-3 border-t border-border/60 pt-4">

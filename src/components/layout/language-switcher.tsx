@@ -1,40 +1,102 @@
 "use client";
 
-import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import NextLink from "next/link";
+import { ChevronDown, Languages } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { LOCALE_INFO, LOCALES, localeInfo } from "@/i18n/locales";
+import { getPathname, usePathname } from "@/i18n/navigation";
 
 /**
- * EN / DE switcher.
+ * The languages of the site as plain links to the *current* page.
  *
- * Deliberately dumb: it swaps the locale on the *current* pathname and
- * navigates there. Nothing else.
+ * Deliberately dumb: no cookies, no Accept-Language, no "remember last
+ * choice". The visitor lands on the URL of the language they picked, period.
+ * A post that is not translated answers with a normal 404.
  *
- * No <link rel="alternate"> sniffing, no cookies, no Accept-Language, no
- * "remember last choice", no redirect to a marketing-preferred locale. If
- * the visitor clicks EN, they go to the EN URL — period. If that URL does
- * not exist (e.g. a German-only blog post slug), they get a normal 404 and
- * can navigate from there. That is the user's call to make, not ours.
+ * The links use `next/link` with a finished path: the `Link` of next-intl
+ * writes `/en/…` for English when it is given a locale, which would only
+ * redirect to the address without the prefix.
  */
-export function LanguageSwitcher() {
-  const locale = useLocale();
-  const router = useRouter();
+function LanguageLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const current = useLocale();
   const pathname = usePathname();
+  return LOCALES.map((locale) => (
+    <li key={locale}>
+      <NextLink
+        href={getPathname({ locale, href: pathname })}
+        hrefLang={locale}
+        lang={locale}
+        prefetch={false}
+        replace
+        aria-current={locale === current ? "true" : undefined}
+        onClick={onNavigate}
+      >
+        {LOCALE_INFO[locale].name}
+      </NextLink>
+    </li>
+  ));
+}
 
-  const otherLocale = locale === "en" ? "de" : "en";
+/** Header menu: a button with the current language, a list with all of them. */
+export function LanguageSwitcher({ className }: { className?: string }) {
+  const locale = useLocale();
+  const t = useTranslations("mission.nav");
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  function switchLocale() {
-    router.replace(pathname, { locale: otherLocale });
-  }
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
 
   return (
-    <button
-      onClick={switchLocale}
-      className="flex min-h-11 min-w-11 items-center gap-1 rounded-lg border border-border px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-brand-500 hover:text-foreground"
-      aria-label={`Switch to ${otherLocale === "de" ? "German" : "English"}`}
+    <div
+      ref={root}
+      className={`relative ${className ?? ""}`}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.stopPropagation();
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
     >
-      <span className={locale === "en" ? "text-foreground" : ""}>EN</span>
-      <span className="text-border">/</span>
-      <span className={locale === "de" ? "text-foreground" : ""}>DE</span>
-    </button>
+      <button
+        ref={toggle}
+        type="button"
+        className="mc-lang-toggle"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={`${t("language")}: ${localeInfo(locale).name}`}
+        onClick={() => setOpen(!open)}
+      >
+        <Languages aria-hidden className="size-4" />
+        <span>{locale.toUpperCase()}</span>
+        <ChevronDown aria-hidden className={`size-3.5 motion-safe:transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={panelId} hidden={!open} className="mc-lang-menu">
+        <LanguageLinks onNavigate={() => setOpen(false)} />
+      </ul>
+    </div>
+  );
+}
+
+/** All languages at once, for the drawer on phones. */
+export function LanguageList({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations("mission.nav");
+  return (
+    <ul className="mc-lang-list" aria-label={t("language")}>
+      <LanguageLinks onNavigate={onNavigate} />
+    </ul>
   );
 }

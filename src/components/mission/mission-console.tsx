@@ -137,7 +137,7 @@ export function MissionConsole() {
           {t("approvalRequired")}
         </div>
 
-        <ol className="mc-mono text-[0.9375rem]" aria-label="Mission steps">
+        <ol className="mc-mono text-[0.9375rem]" aria-label={t("stepsLabel")}>
           <li className="mc-step mc-line-in" data-state={stateOf("received")}>
             <span aria-hidden>{glyph(stateOf("received"))}</span> {t("steps.received")}
           </li>

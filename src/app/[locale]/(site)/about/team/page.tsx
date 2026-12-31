@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SolutionArticleShell } from "@/components/solutions/solution-article-shell";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, SITE_URL } from "@/lib/jsonld";
+import { buildBreadcrumbSchema, homeCrumb } from "@/lib/jsonld";
 import { LinkedInIcon } from "@/components/icons";
 import { OliverUsEmailLink } from "@/components/oliver-us-email";
 import { LINKS } from "@/lib/constants";
@@ -34,9 +35,9 @@ export async function generateMetadata({
 }
 
 type TeamMember = {
+  /** Role and location are in the messages: `teamPage.members.<key>`. */
+  key: "ralf" | "ana" | "dominik" | "furkan" | "stefan" | "daniel" | "aurel";
   name: string;
-  role: string;
-  location: string;
   linkedin?: string;
   initials: string;
   color: string;
@@ -58,38 +59,33 @@ type TechPartner = {
 
 const TEAM_DE: TeamMember[] = [
   {
+    key: "ralf",
     name: "Ralf",
-    role: "CEO & Founder",
-    location: "Düsseldorf",
     linkedin: "https://www.linkedin.com/in/orgaralf/",
     initials: "R",
     color: "bg-amber-600",
   },
   {
+    key: "ana",
     name: "Ana",
-    role: "Product & Design",
-    location: "Germany",
     initials: "A",
     color: "bg-teal-600",
   },
   {
+    key: "dominik",
     name: "Dominik",
-    role: "Backend Developer",
-    location: "Germany",
     initials: "D",
     color: "bg-sky-600",
   },
   {
+    key: "furkan",
     name: "Furkan",
-    role: "Frontend Developer",
-    location: "Germany",
     initials: "F",
     color: "bg-orange-600",
   },
   {
+    key: "stefan",
     name: "Stefan",
-    role: "UI Design",
-    location: "Düsseldorf",
     initials: "S",
     color: "bg-emerald-600",
   },
@@ -97,16 +93,14 @@ const TEAM_DE: TeamMember[] = [
 
 const TEAM_CH: TeamMember[] = [
   {
+    key: "daniel",
     name: "Daniel",
-    role: "CEO, Synaplan Schweiz GmbH",
-    location: "Basel, Switzerland",
     initials: "D",
     color: "bg-brand-600",
   },
   {
+    key: "aurel",
     name: "Aurel",
-    role: "AI / ML Engineer",
-    location: "Basel, Switzerland",
     initials: "A",
     color: "bg-rose-600",
   },
@@ -164,6 +158,7 @@ const TECH_PARTNERS: TechPartner[] = [
 const ALL_MEMBERS = [...TEAM_DE, ...TEAM_CH];
 
 function MemberCard({ member }: { member: TeamMember }) {
+  const t = useTranslations("teamPage");
   return (
     <div className="group flex flex-col items-center rounded-2xl border border-border bg-background p-6 text-center transition-shadow hover:shadow-md">
       <span
@@ -172,14 +167,14 @@ function MemberCard({ member }: { member: TeamMember }) {
         {member.initials}
       </span>
       <strong className="font-semibold text-foreground">{member.name}</strong>
-      <p className="mt-1 text-sm text-muted-foreground">{member.role}</p>
-      <p className="mt-0.5 text-xs text-muted-foreground/70">{member.location}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t(`members.${member.key}.role`)}</p>
+      <p className="mt-0.5 text-xs text-muted-foreground/70">{t(`members.${member.key}.location`)}</p>
       {member.linkedin && (
         <a
           href={member.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${member.name} on LinkedIn`}
+          aria-label={t("onLinkedIn", { name: member.name })}
           className="mt-3 flex items-center gap-1 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
         >
           <LinkedInIcon className="size-3.5" />
@@ -198,13 +193,13 @@ export default async function TeamPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "teamPage" });
-  const isDE = locale === "de";
+  const tc = await getTranslations({ locale, namespace: "common" });
   const pageUrl = canonicalUrl(locale, PATH);
 
   const personSchemas = ALL_MEMBERS.map((m) => ({
     "@type": "Person",
     name: m.name,
-    jobTitle: m.role,
+    jobTitle: t(`members.${m.key}.role`),
     worksFor: { "@id": "https://metadist.de/#organization" },
     ...(m.linkedin ? { sameAs: [m.linkedin] } : {}),
   }));
@@ -213,8 +208,8 @@ export default async function TeamPage({
     "@context": "https://schema.org",
     "@graph": [
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: isDE ? "Über uns" : "About", url: `${SITE_URL}${isDE ? "/de" : ""}/about` },
+        homeCrumb(locale),
+        { name: tc("about"), url: canonicalUrl(locale, "/about") },
         { name: t("breadcrumbTeam"), url: pageUrl },
       ]),
       ...personSchemas,
@@ -242,8 +237,8 @@ export default async function TeamPage({
       />
       <SolutionArticleShell
         breadcrumbItems={[
-          { label: isDE ? "Startseite" : "Home", href: "/" },
-          { label: isDE ? "Über uns" : "About", href: "/about" },
+          { label: tc("home"), href: "/" },
+          { label: tc("about"), href: "/about" },
           { label: t("breadcrumbTeam") },
         ]}
       >
@@ -264,7 +259,7 @@ export default async function TeamPage({
           <p className="mb-6 text-sm text-muted-foreground">{t("deSub")}</p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM_DE.map((member) => (
-              <MemberCard key={member.name + member.role} member={member} />
+              <MemberCard key={member.key} member={member} />
             ))}
           </div>
         </section>
@@ -275,7 +270,7 @@ export default async function TeamPage({
           <p className="mb-6 text-sm text-muted-foreground">{t("chSub")}</p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM_CH.map((member) => (
-              <MemberCard key={member.name + member.role} member={member} />
+              <MemberCard key={member.key} member={member} />
             ))}
           </div>
         </section>

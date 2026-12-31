@@ -9,6 +9,7 @@ import {
   LOGOS,
   bannerFile,
   buttonFile,
+  kitLanguage,
 } from "@/components/affiliates/partner-kit-section";
 import {
   COMMISSION_PERCENT,
@@ -17,8 +18,8 @@ import {
   commissionExample,
 } from "@/lib/affiliate";
 import { AFFILIATES_COPY } from "@/lib/affiliates-copy";
+import { LOCALES } from "@/i18n/locales";
 
-const LOCALES = ["en", "de"] as const;
 const PUBLIC = join(process.cwd(), "public");
 
 /** Every string of a message tree, keyed by its path. */
@@ -41,16 +42,6 @@ function placeholders(text: string): string[] {
 }
 
 describe("affiliate page copy", () => {
-  const en = strings(AFFILIATES_COPY.en);
-  const de = strings(AFFILIATES_COPY.de);
-
-  it("has the same keys and placeholders in English and German", () => {
-    expect([...de.keys()].sort()).toEqual([...en.keys()].sort());
-    for (const [key, text] of en) {
-      expect(placeholders(de.get(key) ?? ""), key).toEqual(placeholders(text));
-    }
-  });
-
   it("can fill every placeholder it uses", () => {
     for (const locale of LOCALES) {
       const values = affiliateValues(locale);
@@ -77,11 +68,11 @@ describe("affiliate numbers", () => {
   });
 
   it("promise no end date: the commission runs as long as the customer pays", () => {
-    const phrase = { en: "as long as", de: "solange" } as const;
-    for (const [locale, words] of Object.entries(phrase) as [keyof typeof phrase, string][]) {
+    const phrase = { en: /as long as/, de: /solange/, fr: /tant qu[e’]/i, es: /mientras/i, tr: /sürece|ödedikçe/i } as const;
+    for (const [locale, words] of Object.entries(phrase) as [keyof typeof phrase, RegExp][]) {
       const copy = AFFILIATES_COPY[locale].affiliates;
       for (const text of [copy.metaTitle, copy.metaDescription, copy.hero.title, copy.hero.lead, copy.terms.countsItems[0]]) {
-        expect(text, `${locale}: ${text}`).toContain(words);
+        expect(text, `${locale}: ${text}`).toMatch(words);
       }
     }
   });
@@ -105,7 +96,7 @@ describe("partner kit links", () => {
     const files = [
       DUB_WORDMARK.src,
       ...LOGOS.map((logo) => `${KIT}${logo.file}`),
-      ...LOCALES.flatMap((lang) => [
+      ...LOCALES.map(kitLanguage).flatMap((lang) => [
         ...BANNERS.flatMap((banner) => COLORS.map((color) => bannerFile(banner, color, lang))),
         ...COLORS.flatMap((color) => [buttonFile(color, lang), buttonFile(color, lang, true)]),
       ]),

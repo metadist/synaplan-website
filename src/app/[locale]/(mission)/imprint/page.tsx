@@ -18,9 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     PATH,
     t("metaTitle"),
     t("metaDescription"),
-    locale === "de"
-      ? ["Impressum", "metadist data management GmbH", "Düsseldorf", "§ 5 TMG", "HRB 101206"]
-      : ["Imprint", "metadist data management GmbH", "Düsseldorf", "legal notice", "HRB 101206"],
+    t.raw("keywords") as string[],
   );
 }
 

@@ -1,3 +1,5 @@
+import { localeInfo } from "@/i18n/locales";
+
 export type GithubRelease = {
   id: number;
   tag_name: string;
@@ -43,7 +45,7 @@ export async function getGithubReleases(limit = 5): Promise<GithubRelease[]> {
 
 /** Formats a GitHub release date in locale-aware long format */
 export function formatReleaseDate(isoDate: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
+  return new Intl.DateTimeFormat(localeInfo(locale).tag, {
     year: "numeric",
     month: "long",
     day: "numeric",

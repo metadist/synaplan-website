@@ -134,7 +134,7 @@ export async function PluginsHubPage({ locale }: { locale: string }) {
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5">
           <Puzzle className="size-3.5 text-brand-600" />
           <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-            Plugins
+            {t("breadcrumbPlugins")}
           </span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">

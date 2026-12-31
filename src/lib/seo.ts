@@ -1,14 +1,11 @@
-import { routing } from "@/i18n/routing";
+import { DEFAULT_LOCALE, LOCALES, POST_LOCALES, localePrefix, type Locale } from "@/i18n/locales";
 
-const SITE = "https://www.synaplan.com";
+export const SITE_URL = "https://www.synaplan.com";
 
-/** Path must start with `/` (e.g. `/solutions/chat-widget`). */
+/** Absolute URL of a path in a language. The path starts with `/`; the homepage is `/`. */
 export function canonicalUrl(locale: string, path: string): string {
-  const p = path.startsWith("/") ? path : `/${path}`;
-  if (locale === routing.defaultLocale) {
-    return `${SITE}${p}`;
-  }
-  return `${SITE}/${locale}${p}`;
+  const p = path === "/" ? "" : path.startsWith("/") || path === "" ? path : `/${path}`;
+  return `${SITE_URL}${localePrefix(locale)}${p}`;
 }
 
 export const OG_IMAGE = {
@@ -20,11 +17,17 @@ export const OG_IMAGE = {
 };
 
 /** hreflang-style alternate URLs for `alternates.languages`. */
-export function alternateLanguageUrls(path: string): Record<string, string> {
-  const p = path.startsWith("/") ? path : `/${path}`;
+export function alternateLanguageUrls(
+  path: string,
+  locales: readonly Locale[] = LOCALES,
+): Record<string, string> {
   return {
-    en: `${SITE}${p}`,
-    de: `${SITE}/de${p}`,
-    "x-default": `${SITE}${p}`,
+    ...Object.fromEntries(locales.map((locale) => [locale, canonicalUrl(locale, path)])),
+    "x-default": canonicalUrl(DEFAULT_LOCALE, path),
   };
+}
+
+/** hreflang of a page whose content is posts: only the languages posts are written in. */
+export function postListAlternates(path: string): Record<string, string> {
+  return alternateLanguageUrls(path, POST_LOCALES);
 }

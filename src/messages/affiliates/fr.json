@@ -1,0 +1,143 @@
+{
+  "affiliates": {
+    "metaTitle": "Programme d’affiliation Synaplan : {percent} tant que vos clients paient",
+    "metaDescription": "Recommandez Synaplan et touchez {percent} de chaque paiement de siège des clients que vous apportez, tant que ces clients le restent. Suivi et versements via Dub.",
+    "breadcrumbHome": "Accueil",
+    "breadcrumb": "Programme d’affiliation",
+    "hero": {
+      "eyebrow": "Programme d’affiliation",
+      "title": "Recommandez Synaplan. Touchez {percent} de chaque paiement, tant que le client paie.",
+      "lead": "Pour chaque client que vous apportez, vous recevez {percent} de ce qu’il paie pour son siège, chaque mois, tant que ce client le reste. Dub suit votre lien et vous verse vos commissions. La participation est gratuite, et nous examinons chaque candidature.",
+      "apply": "Postuler sur Dub",
+      "terms": "Lire d’abord les conditions"
+    },
+    "example": {
+      "title": "exemple de calcul",
+      "command": "commission {seat} DE",
+      "grossLabel": "le client paie",
+      "grossValue": "{gross} / mois",
+      "netLabel": "hors TVA de {vat}",
+      "netValue": "{net}",
+      "monthlyLabel": "vos {percent}",
+      "monthlyValue": "≈ {monthly} / mois",
+      "yearLabel": "par an",
+      "yearValue": "≈ {yearly}",
+      "note": "Dub enregistre chaque vente en dollars américains au cours du jour ; votre tableau de bord peut donc différer de quelques centimes.",
+      "poweredBy": "Suivi et versements par"
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "heading": "De votre lien à votre versement",
+      "items": [
+        {
+          "title": "Postuler",
+          "text": "Présentez-nous votre public et vos canaux sur Dub. Nous examinons chaque candidature."
+        },
+        {
+          "title": "Obtenir votre lien",
+          "text": "Votre lien sur go.synaplan.com ouvre notre page de démarrage. Vous pouvez aussi créer des liens vers d’autres pages de synaplan.com."
+        },
+        {
+          "title": "Le partager",
+          "text": "Dans des articles, des vidéos, des newsletters, des cours ou auprès de vos clients. Précisez que vous touchez une commission."
+        },
+        {
+          "title": "Être payé",
+          "text": "Chaque commission est retenue {holdDays} jours, le temps que d’éventuels remboursements soient réglés. Dub la verse ensuite. Clics, inscriptions et gains figurent dans votre tableau de bord Dub."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Les conditions",
+      "heading": "Ce qui compte et ce qui ne compte pas",
+      "lead": "Mieux vaut connaître les limites avant de postuler que de les découvrir dans votre tableau de bord.",
+      "counts": "Compte",
+      "countsItems": [
+        "Chaque paiement pour un siège EDU, CORE ou PRO effectué sur le web par un client que vous avez apporté, tant que ce client le reste.",
+        "Une inscription lors de la même visite que le clic. Si le visiteur autorise le cookie sur synaplan.com, une inscription dans les {cookieDays} jours qui suivent compte aussi."
+      ],
+      "notCounted": "Ne compte pas",
+      "notCountedItems": [
+        "Les abonnements achetés dans l’app iPhone ou Android. Ce sont les boutiques d’applications qui les facturent, et votre lien n’y est pas visible.",
+        "L’utilisation supplémentaire de modèles achetée en plus d’un siège.",
+        "Votre propre compte, et les comptes créés pour toucher des commissions.",
+        "Un paiement remboursé dans les {holdDays} jours ou ayant fait l’objet d’une rétrofacturation."
+      ],
+      "rules": "Le règlement complet du programme est sur Dub"
+    },
+    "product": {
+      "title": "Ce que vous recommandez",
+      "heading": "Tous les grands modèles d’IA, dans un seul chat et une seule API",
+      "lead": "GPT, Claude, Gemini, Mistral et des modèles ouverts côte à côte. Un compteur montre ce que coûte chaque réponse, et les sièges commencent à {fromPrice} par mois.",
+      "items": [
+        {
+          "title": "Open source",
+          "text": "Toute la plateforme est publique sur GitHub sous licence Apache 2.0. Votre public peut lire le code avant de lui faire confiance."
+        },
+        {
+          "title": "Apps pour iPhone et Android",
+          "text": "Les utilisateurs inscrits se connectent aux apps avec leur compte web. Orientez votre public vers l’inscription sur le web : elle compte pour vous et lui coûte moins cher qu’un achat dans l’app."
+        },
+        {
+          "title": "Chat et API sur une seule facture",
+          "text": "Synaplan prend en charge les API d’OpenAI et d’Anthropic : le SDK OpenAI, Claude Code et Cursor fonctionnent donc avec Synaplan."
+        }
+      ],
+      "source": "Lire le code source sur GitHub",
+      "appStore": "App Store",
+      "playStore": "Google Play"
+    },
+    "kit": {
+      "title": "Kit partenaire",
+      "heading": "Logos, bannières et boutons, prêts à l’emploi",
+      "lead": "Prenez ce dont vous avez besoin. Une fois dans le programme, vous trouverez le kit complet en un seul ZIP dans vos ressources partenaire sur Dub.",
+      "logos": "Logos",
+      "banners": "Bannières",
+      "buttons": "Boutons",
+      "blue": "bleu",
+      "white": "blanc",
+      "retina": "taille double",
+      "items": {
+        "logoWhite": "Logo pour fonds clairs",
+        "logoBlue": "Logo pour fonds bleus et foncés",
+        "birdBlue": "Icône oiseau, bleue",
+        "birdWhite": "Icône oiseau, blanche",
+        "social": "Bannière réseaux sociaux",
+        "square": "Bannière carrée",
+        "rectangle": "Rectangle moyen",
+        "leaderboard": "Leaderboard",
+        "skyscraper": "Skyscraper",
+        "mobile": "Bannière mobile",
+        "button": "Bouton"
+      }
+    },
+    "desktop": {
+      "title": "Pour les développeurs",
+      "heading": "Mettez votre nom sur notre app de bureau",
+      "lead": "Synaplan Desktop est un client gratuit et open source pour Windows, ainsi que pour macOS et Linux. Il se connecte à un compte Synaplan, permet de chatter et exécute des compétences d’agent (Agent Skills) sur l’ordinateur de l’utilisateur.",
+      "items": [
+        {
+          "title": "Forkez-la",
+          "text": "Le code source est sur GitHub sous licence Apache 2.0. Forkez le dépôt et compilez votre propre version."
+        },
+        {
+          "title": "Ajoutez votre marque",
+          "text": "Placez votre nom et votre logo à côté de ceux de Synaplan, pour vos clients ou votre communauté."
+        },
+        {
+          "title": "Ajoutez votre lien",
+          "text": "Faites pointer le lien des formules de l’app vers votre lien partenaire. Les personnes qui s’inscrivent depuis votre version passent par votre lien, et leurs paiements de siège comptent pour vous."
+        }
+      ],
+      "honest": "Bon à savoir : l’app est une préversion. Il n’existe pas encore d’installateur signé ; vous compilez et signez donc votre version vous-même. Avec synaplan.com, elle fonctionne avec un siège payant.",
+      "repo": "Synaplan Desktop sur GitHub",
+      "build": "Comment la compiler"
+    },
+    "cta": {
+      "title": "Prêt à recommander Synaplan ?",
+      "text": "Postulez sur Dub. Des questions avant ? Écrivez à info@metadist.de.",
+      "apply": "Postuler sur Dub",
+      "program": "Voir le programme sur Dub"
+    }
+  }
+}

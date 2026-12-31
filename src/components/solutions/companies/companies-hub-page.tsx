@@ -21,6 +21,7 @@ export async function CompaniesHubPage({ locale }: { locale: string }) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "companiesPage" });
   const tc = await getTranslations({ locale, namespace: "common" });
+  const tu = await getTranslations({ locale, namespace: "useCases.stories" });
 
   const features = [
     { icon: featureIcons[0], titleKey: "f1Title" as const, descKey: "f1Desc" as const },
@@ -113,10 +114,10 @@ export async function CompaniesHubPage({ locale }: { locale: string }) {
             >
               <p className="text-sm font-semibold text-brand-700">{uc.company}</p>
               <p className="mt-2 font-medium italic text-foreground">
-                &ldquo;{locale === "de" ? uc.quoteDE : uc.quote}&rdquo;
+                &ldquo;{tu(`${uc.key}.quote`)}&rdquo;
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                {locale === "de" ? uc.descriptionDE : uc.description}
+                {tu(`${uc.key}.description`)}
               </p>
             </div>
           ))}

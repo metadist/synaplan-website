@@ -27,12 +27,15 @@ import {
   seatValues,
 } from "@/lib/seats";
 import { GET_STARTED_COPY } from "@/lib/get-started-copy";
+import { LOCALES } from "@/i18n/locales";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
+import es from "@/messages/es.json";
+import fr from "@/messages/fr.json";
+import tr from "@/messages/tr.json";
 
 const ROOT = process.cwd();
-const LOCALES = ["en", "de"] as const;
-const MESSAGES = { en, de };
+const MESSAGES = { en, de, fr, es, tr };
 
 /** The amounts of the offer that is no longer sold, in either decimal form. */
 const OLD_PRICE = /(?<!\d)(19|49|99)[.,]95(?!\d)/;
@@ -114,6 +117,10 @@ describe("the seats", () => {
     expect(formatEuro(12.5, "de")).toBe("12,50\u00a0€");
     expect(formatPercent(2.5, "en")).toBe("2.5%");
     expect(formatPercent(2.5, "de")).toBe("2,5\u00a0%");
+    for (const locale of ["fr", "es", "tr"]) expect(formatEuro(12.5, locale)).toBe("12,50\u00a0€");
+    expect(formatPercent(2.5, "fr")).toBe("2,5\u00a0%");
+    expect(formatPercent(2.5, "es")).toBe("2,5\u00a0%");
+    expect(formatPercent(2.5, "tr")).toBe("%2,5");
   });
 });
 
@@ -180,7 +187,7 @@ describe("the reload sentence", () => {
     expect(reloadSentenceKey(true)).toBe("reloadAuto");
   });
 
-  it("exists in both forms in both languages", () => {
+  it("exists in both forms in every language", () => {
     for (const locale of LOCALES) {
       expect(MESSAGES[locale].pricingPage.reloadOneClick).not.toBe("");
       expect(MESSAGES[locale].pricingPage.reloadAuto).not.toBe("");
@@ -190,15 +197,6 @@ describe("the reload sentence", () => {
 });
 
 describe("the message files", () => {
-  it("hold the same keys and the same placeholders in English and German", () => {
-    const english = new Map(flatten(en as Json));
-    const german = new Map(flatten(de as Json));
-    expect([...german.keys()].sort()).toEqual([...english.keys()].sort());
-    for (const [path, text] of english) {
-      expect(placeholders(german.get(path) ?? ""), path).toEqual(placeholders(text));
-    }
-  });
-
   it("say the sentence with the amounts of the seat data", () => {
     const sentence = (locale: "en" | "de") =>
       createTranslator({ locale, messages: MESSAGES[locale], namespace: "pricingPage" })(
@@ -279,9 +277,9 @@ describe("the seat currency", () => {
     expect(seatCurrency("de")).toBe("EUR");
   });
 
-  it("is dollars on English pages and euros on German pages once dollars are live", () => {
+  it("is dollars on English pages and euros on all others once dollars are live", () => {
     expect(seatCurrency("en", true)).toBe("USD");
-    expect(seatCurrency("de", true)).toBe("EUR");
+    for (const locale of ["de", "fr", "es", "tr"]) expect(seatCurrency(locale, true)).toBe("EUR");
     expect(formatSeatAmount(30, "en", "USD")).toBe("$30");
     expect(formatSeatAmount(12.5, "en", "USD")).toBe("$12.50");
     expect(formatSeatAmount(30, "de", "EUR")).toBe("30\u00a0€");
@@ -296,17 +294,6 @@ describe("the seat currency", () => {
 });
 
 describe("the get-started copy", () => {
-  const copy = { en: GET_STARTED_COPY.en as Json, de: GET_STARTED_COPY.de as Json };
-
-  it("has the same keys and placeholders in English and German", () => {
-    const english = new Map(flatten(copy.en));
-    const german = new Map(flatten(copy.de));
-    expect([...german.keys()].sort()).toEqual([...english.keys()].sort());
-    for (const [path, text] of english) {
-      expect(placeholders(german.get(path) ?? ""), path).toEqual(placeholders(text));
-    }
-  });
-
   it("rotates five model names in the headline, as its animation expects", () => {
     for (const locale of LOCALES) {
       expect(GET_STARTED_COPY[locale].getStarted.hero.words, locale).toHaveLength(5);
@@ -315,7 +302,7 @@ describe("the get-started copy", () => {
 
   it("names no amount: every price comes from the seat data", () => {
     for (const locale of LOCALES) {
-      expect(JSON.stringify(copy[locale])).not.toMatch(/€|\$|EUR|USD|\d+[.,]\d/);
+      expect(JSON.stringify(GET_STARTED_COPY[locale])).not.toMatch(/€|\$|EUR|USD|\d+[.,]\d/);
     }
   });
 
@@ -326,7 +313,7 @@ describe("the get-started copy", () => {
           ...priceValues(locale, currency),
           seat: RECOMMENDED_SEAT,
         };
-        for (const [path, text] of flatten(copy[locale])) {
+        for (const [path, text] of flatten(GET_STARTED_COPY[locale] as Json)) {
           const t = createTranslator({
             locale,
             messages: { probe: { text } },

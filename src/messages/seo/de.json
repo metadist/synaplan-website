@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "solutions": "Lösungen",
+    "chatbot": "KI Chatbot",
+    "software": {
+      "description": "Own the flow. Offene KI-Plattform: die Dateien bleiben, das Modell wählen Sie, der Preis steht auf der Antwort. DSGVO-konform, selbst gehostet.",
+      "openSource": "Selbst gehostet, dauerhaft kostenlos",
+      "seat": "Sitz auf der gehosteten Plattform, Preis pro Monat"
+    },
+    "chatWidget": {
+      "metaTitle": "KI Chatbot für Websites — Chat-Widget mit DSGVO & RAG | Synaplan",
+      "metaDescription": "KI Chatbot für Ihre Website in Minuten einrichten. Synaplan Chat-Widget: KI Kundenservice, DSGVO-konform, RAG auf Ihren Dokumenten. Kein Coding nötig.",
+      "keywords": "KI Chatbot, KI Kundenservice, Chatbot Website, Chat Widget, DSGVO Chatbot, KI Chat Widget",
+      "name": "KI Chatbot & Chat-Widget für Websites",
+      "alt1": "KI Kundenservice",
+      "alt2": "Chatbot Website",
+      "alt3": "DSGVO Chatbot",
+      "description": "Einbettbarer KI-Chatbot für Websites. DSGVO-konform, RAG auf Ihren Dokumenten, White-Label-Design, ab {fromPrice}/Monat.",
+      "offer": "Monatliches Abonnement, jederzeit kündbar"
+    },
+    "app": {
+      "description": "Die Synaplan-App für iPhone und Android. Gleiches Konto, gleiche Chats und Dokumente — unterwegs.",
+      "keywords": "Synaplan App, iPhone, Android, App Store, Google Play, KI App"
+    },
+    "howTo": {
+      "name": "Synaplan einrichten: KI-Chatbot in 3 Schritten",
+      "description": "So richtest du Synaplan als KI-Plattform oder Chat-Widget für deine Website ein.",
+      "step1Name": "Konto erstellen",
+      "step1Text": "Registriere dich auf web.synaplan.com mit einem kostenpflichtigen Tarif oder einem Einladungscode, oder lade die Open-Source-Version von GitHub herunter und starte sie per Docker.",
+      "step2Name": "KI-Modell verbinden",
+      "step2Text": "Wähle dein bevorzugtes KI-Modell (OpenAI, Claude, Groq, Gemini oder lokal via Ollama) und verbinde es mit deinem API-Schlüssel.",
+      "step3Name": "Chat-Widget einbinden",
+      "step3Text": "Kopiere einen einzeiligen Script-Tag und füge ihn in deine Website ein. Das Widget ist sofort einsatzbereit — kein Coding nötig."
+    },
+    "blog": {
+      "name": "Synaplan Blog — KI-Insights & Neuigkeiten",
+      "description": "Artikel zu KI-Strategie, Multi-Model-Routing, DSGVO-Compliance und mehr vom Synaplan-Team.",
+      "feed": "Neuigkeiten, Releases und Insights vom Synaplan-Team."
+    },
+    "pricing": {
+      "description": "Open-Source-KI-Plattform für Unternehmen — Chat-Widget, RAG, Multi-Model-Routing, DSGVO-konform.",
+      "q1": "Ist Synaplan wirklich kostenlos?",
+      "a1": "Die Open-Source-Version von Synaplan ist komplett kostenlos. Du kannst sie von GitHub herunterladen und auf deiner eigenen Infrastruktur betreiben. Für das verwaltete Chat-Widget auf web.synaplan.com fallen ab {fromPrice}/Monat Kosten an.",
+      "q2": "Was kostet das Chat-Widget?",
+      "a2": "Das Synaplan Chat-Widget für Websites ist ab {fromPrice}/Monat erhältlich. Der Preis beinhaltet Hosting, Updates und Support. Modellnutzung über das hinaus, was der Sitz enthält, wird extra berechnet. Das Abonnement ist monatlich kündbar.",
+      "q3": "Gibt es eine kostenlose Testphase?",
+      "a3": "Die Open-Source-Version kannst du kostenlos selbst hosten. Auf web.synaplan.com registrierst du dich mit einem kostenpflichtigen Tarif. Freunde und Partner können einen Einladungscode anfragen, um die Plattform zu testen.",
+      "q4": "Was kostet die Enterprise-Lösung?",
+      "a4": "Der Preis für die Enterprise-Installation (On-Premise auf eurer eigenen Infrastruktur) ist individuell und hängt von Unternehmensgröße, Anforderungen und gewünschten Plugins ab. Kontaktiert uns für ein Angebot.",
+      "q5": "Welche Zahlungsmethoden werden akzeptiert?",
+      "a5": "Für die Platform-Pläne akzeptieren wir Kreditkarte und SEPA-Lastschrift. Enterprise-Kunden können per Rechnung zahlen."
+    },
+    "keywords": {
+      "auditLogs": "KI Compliance, KI Datenschutz, DSGVO KI, Audit Logs, KI Protokollierung",
+      "multiModel": "AI Gateway, LLM Proxy, OpenAI Alternative, Multi-Model Routing, Ollama, KI-Plattform",
+      "documents": "KI Dokumente erstellen, KI Word Dokument, KI Excel, KI PowerPoint, Dokument in Nextcloud speichern, KI Berichte",
+      "memories": "KI Memories, RAG, Retrieval-Augmented Generation, Vektorsuche, Qdrant, Dokument-KI"
+    },
+    "ogBadge": "DSGVO-konform"
+  }
+}

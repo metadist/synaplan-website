@@ -4,7 +4,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
-import { storeLinksFor, storeUrlWithCampaign } from "@/lib/constants";
+import { storeBadgesFor, storeLinksFor, storeUrlWithCampaign } from "@/lib/constants";
 
 type DeviceOs = "ios" | "android" | "other";
 type StoreId = "ios" | "android";
@@ -30,10 +30,10 @@ function subscribeDeviceOs(onChange: () => void) {
 
 export function StoreDownloadCards({ locale }: { locale: string }) {
   const t = useTranslations("appPage");
-  const isDE = locale === "de";
   const deviceOs = useSyncExternalStore(subscribeDeviceOs, detectDeviceOs, () => "other");
 
   const storeLinks = storeLinksFor(locale);
+  const badges = storeBadgesFor(locale);
 
   const stores = useMemo(() => {
     const cards: {
@@ -53,7 +53,7 @@ export function StoreDownloadCards({ locale }: { locale: string }) {
         title: t("iosTitle"),
         desc: t("iosDesc"),
         button: t("iosButton"),
-        badgeSrc: isDE ? "/badges/app-store-de.svg" : "/badges/app-store-en.svg",
+        badgeSrc: badges.appStore,
         badgeAlt: t("iosBadgeAlt"),
         qrSrc: "/app/qr-app-store.svg",
         qrAlt: t("qrIosAlt"),
@@ -64,7 +64,7 @@ export function StoreDownloadCards({ locale }: { locale: string }) {
         title: t("androidTitle"),
         desc: t("androidDesc"),
         button: t("androidButton"),
-        badgeSrc: isDE ? "/badges/google-play-de.png" : "/badges/google-play-en.png",
+        badgeSrc: badges.playStore,
         badgeAlt: t("androidBadgeAlt"),
         qrSrc: "/app/qr-play-store.svg",
         qrAlt: t("qrAndroidAlt"),
@@ -75,7 +75,7 @@ export function StoreDownloadCards({ locale }: { locale: string }) {
       return [...cards].reverse();
     }
     return cards;
-  }, [deviceOs, isDE, storeLinks.appStore, storeLinks.playStore, t]);
+  }, [deviceOs, badges.appStore, badges.playStore, storeLinks.appStore, storeLinks.playStore, t]);
 
   return (
     <div className="grid gap-5 md:grid-cols-2">

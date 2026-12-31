@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeaturePageShell } from "@/components/features/feature-page-shell";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/jsonld";
+import { seoTranslator } from "@/lib/seo-copy";
+import { buildBreadcrumbSchema, homeCrumb, buildServiceSchema } from "@/lib/jsonld";
 import { Upload, Search, Brain, Layers, Sparkles, Server } from "lucide-react";
 
 export const dynamic = "force-static";
@@ -21,10 +22,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords:
-      locale === "de"
-        ? "KI Memories, RAG, Retrieval-Augmented Generation, Vektorsuche, Qdrant, Dokument-KI"
-        : "AI memories, RAG, retrieval augmented generation, vector search, Qdrant, document AI",
+    keywords: seoTranslator(locale)("keywords.memories"),
     openGraph: { title, description, url: canonicalUrl(locale, PATH), images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
     alternates: {
@@ -42,7 +40,6 @@ export default async function MemoriesFeaturePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "memoriesFeaturePage" });
-  const isDE = locale === "de";
   const pageUrl = canonicalUrl(locale, PATH);
 
   const jsonLd = {
@@ -55,8 +52,8 @@ export default async function MemoriesFeaturePage({
         locale,
       }),
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: t("breadcrumbFeatures"), url: `${SITE_URL}${isDE ? "/de" : ""}/features` },
+        homeCrumb(locale),
+        { name: t("breadcrumbFeatures"), url: canonicalUrl(locale, "/features") },
         { name: t("breadcrumbPage"), url: pageUrl },
       ]),
     ],

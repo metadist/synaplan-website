@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Reveal, SectionHead } from "@/components/mission/primitives";
-import { affiliatesLocale, type affiliatesTranslator } from "@/lib/affiliates-copy";
+import type { affiliatesTranslator } from "@/lib/affiliates-copy";
 
 export const KIT = "/partner-kit/";
 
@@ -37,7 +37,12 @@ function size(banner: Banner): string {
   return `${banner.width}×${banner.height}`;
 }
 
-/** The partner kit: three previews, then a link to every file in the page's language. */
+/** The language of the banners and buttons: they exist in German and English. */
+export function kitLanguage(locale: string): "de" | "en" {
+  return locale === "de" ? "de" : "en";
+}
+
+/** The partner kit: three previews, then a link to every file, in German on the German page, else in English. */
 export function PartnerKitSection({
   num,
   locale,
@@ -47,7 +52,7 @@ export function PartnerKitSection({
   locale: string;
   t: ReturnType<typeof affiliatesTranslator>;
 }) {
-  const lang = affiliatesLocale(locale);
+  const lang = kitLanguage(locale);
   const previews = [
     { banner: BANNERS[0], color: "blue" as const },
     { banner: BANNERS[2], color: "white" as const },

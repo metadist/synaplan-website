@@ -1,3 +1,4 @@
+import { localeInfo } from "@/i18n/locales";
 import rawGithubRepoStats from "@/data/github-repo-stats.json";
 
 export type SynaplanGithubRepoStats = {
@@ -80,7 +81,5 @@ export function formatGithubRepoStatNumber(
   locale: string,
 ): string {
   if (value === undefined) return "\u2014";
-  return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US").format(
-    value,
-  );
+  return new Intl.NumberFormat(localeInfo(locale).tag).format(value);
 }

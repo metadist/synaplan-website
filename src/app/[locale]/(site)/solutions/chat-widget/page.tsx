@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { ChatWidgetHubPage } from "@/components/solutions/chat-widget/hub-page";
 import { alternateLanguageUrls, canonicalUrl } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildChatWidgetServiceSchema, SITE_URL } from "@/lib/jsonld";
+import { seoTranslator } from "@/lib/seo-copy";
+import { buildBreadcrumbSchema, homeCrumb, buildChatWidgetServiceSchema } from "@/lib/jsonld";
 
 export const dynamic = "force-static";
 
@@ -14,23 +15,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "chatWidget" });
-  const isDE = locale === "de";
+  const seo = seoTranslator(locale);
 
   // Target keywords: ki chatbot (2.100 SV), ki kundenservice (350 SV, €15 CPC), chatbot website (€26.50 CPC)
-  const title = isDE
-    ? "KI Chatbot für Websites — Chat-Widget mit DSGVO & RAG | Synaplan"
-    : "AI Chatbot for Websites — Chat Widget with GDPR & RAG | Synaplan";
-  const description = isDE
-    ? "KI Chatbot für Ihre Website in Minuten einrichten. Synaplan Chat-Widget: KI Kundenservice, DSGVO-konform, RAG auf Ihren Dokumenten. Kein Coding nötig."
-    : "Add an AI chatbot to your website in minutes. Synaplan chat widget: AI customer service, GDPR-compliant, RAG on your documents. No coding required.";
+  const title = seo("chatWidget.metaTitle");
+  const description = seo("chatWidget.metaDescription");
 
   return {
     title,
     description,
-    keywords: isDE
-      ? "KI Chatbot, KI Kundenservice, Chatbot Website, Chat Widget, DSGVO Chatbot, KI Chat Widget"
-      : "AI chatbot, AI customer service, chatbot website, chat widget, GDPR chatbot, AI chat widget",
+    keywords: seo("chatWidget.keywords"),
     openGraph: {
       title,
       description,
@@ -60,9 +54,8 @@ export default async function ChatWidgetSolutionPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: "chatWidget" });
   const pageUrl = canonicalUrl(locale, PATH);
-  const isDE = locale === "de";
+  const seo = seoTranslator(locale);
 
   // Rich JSON-LD targeting ki chatbot + ki kundenservice
   const jsonLd = {
@@ -70,9 +63,9 @@ export default async function ChatWidgetSolutionPage({
     "@graph": [
       buildChatWidgetServiceSchema(locale, pageUrl),
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: isDE ? "Lösungen" : "Solutions", url: `${SITE_URL}${isDE ? "/de" : ""}/solutions` },
-        { name: isDE ? "KI Chatbot" : "AI Chatbot", url: pageUrl },
+        homeCrumb(locale),
+        { name: seo("solutions"), url: canonicalUrl(locale, "/solutions") },
+        { name: seo("chatbot"), url: pageUrl },
       ]),
     ],
   };

@@ -1,0 +1,103 @@
+{
+  "getStarted": {
+    "metaTitle": "Tüm üst düzey modellerle ChatGPT ve Claude alternatifi, başlangıç fiyatı {fromPrice}",
+    "metaDescription": "GPT, Claude, Gemini, Mistral ve ABD, Asya ile AB’den açık modeller tek sohbette ve tek API’de. Kullanım liste fiyatı artı {markup}, canlı maliyet sayacı, açık kaynak kod. Koltuklar aylık {fromPrice} başlangıç fiyatıyla.",
+    "breadcrumbHome": "Ana sayfa",
+    "breadcrumb": "Başlangıç",
+    "hero": {
+      "kicker": "Tüm üst düzey yapay zekâlar · tek hesap",
+      "titleLead": "Tek sohbette",
+      "words": [
+        "GPT.",
+        "Claude.",
+        "Gemini.",
+        "Mistral.",
+        "hepsi."
+      ],
+      "titleFull": "GPT, Claude, Gemini, Mistral ve diğer hepsi tek sohbette.",
+      "sentences": [
+        "Synaplan; GPT, Claude, Gemini, Mistral ve açık modelleri tek sohbette ve tek API’de birleştirir, böylece her görev en iyi modeli bulur.",
+        "Bir sayaç her yanıtın ne kadar tuttuğunu gösterir; sohbetleriniz iPhone ve Android’de de yanınızdadır.",
+        "Koltukların başlangıç fiyatı ayda {fromPrice}; her ay iptal edebilirsiniz."
+      ],
+      "signup": "Şimdi kayıt olun",
+      "signupNote": "EDU, CORE veya PRO seçimini bir sonraki adımda yaparsınız.",
+      "orbitInner": [
+        "GPT",
+        "Claude",
+        "Gemini",
+        "Mistral"
+      ],
+      "orbitOuter": [
+        "Llama",
+        "Qwen",
+        "Whisper"
+      ],
+      "motion": "Animasyon",
+      "motionOn": "Açık",
+      "motionOff": "Kapalı"
+    },
+    "features": {
+      "kicker": "Sohbetten fazlası",
+      "title": "Synaplan sizin için başka neler yapar",
+      "items": {
+        "rag": {
+          "tag": "RAG",
+          "title": "Kendi dosyalarınızdan yanıtlar",
+          "text": "PDF, Office dosyası ve taranmış belge yükleyin. Synaplan bunlarda arama yapar ve her yanıtın kaynağını belirtir."
+        },
+        "agents": {
+          "tag": "Ajanlar",
+          "title": "Adım adım çalışan ajanlar",
+          "text": "Bir ajan okur, araç kullanır ve taslak yazar. Bir e-posta veya değişiklik ancak siz onayladıktan sonra çıkar."
+        },
+        "code": {
+          "tag": "SIDECAR’lar",
+          "title": "Kapalı bir kutuda çalışan kod",
+          "text": "Python ve Node programları kendi konteynerinde, dosyalarınızın kopyaları üzerinde çalışır. Çalışma bitince konteyner silinir."
+        },
+        "connectors": {
+          "tag": "Bağlayıcılar",
+          "title": "Microsoft 365, Dropbox, Nextcloud",
+          "text": "Bulutlarınızı ve takvimlerinizi bağlayın. Yapay zekâ, izninizle e-postalarınızda arama yapar, dosya kaydeder ve randevu oluşturur."
+        },
+        "mail": {
+          "tag": "E-posta",
+          "title": "Gelen kutunuzda yardım",
+          "text": "Outlook eklentisi e-postaları özetler ve yanıt taslakları hazırlar. Synaplan adresinize gelen bir e-posta yanıt alır."
+        },
+        "mcp": {
+          "tag": "MCP",
+          "title": "İki yönde de MCP",
+          "text": "Synaplan’ı Claude, Cursor veya VS Code içinden kullanın; Jira, GitHub, Notion veya n8n’i sohbetlerinize getirin."
+        },
+        "api": {
+          "tag": "API",
+          "title": "API olarak tüm platform",
+          "text": "Her model, belgeleriniz, ajanlar ve araçlar; REST API ve OpenAI uyumlu uç noktalar üzerinden. Uygulama ne yapıyorsa kodunuz da yapabilir."
+        }
+      }
+    },
+    "more": {
+      "title": "Daha fazla bilgi?",
+      "links": {
+        "pricing": {
+          "title": "Fiyatlar ve koltuklar",
+          "text": "EDU, CORE ve PRO yan yana; model kullanımının maliyetiyle birlikte."
+        },
+        "models": {
+          "title": "Tüm modeller, tek API",
+          "text": "OpenAI uyumlu tek bir API her modele nasıl ulaşır."
+        },
+        "apps": {
+          "title": "iPhone ve Android uygulamaları",
+          "text": "Sohbetleriniz ve dosyalarınız telefonunuzda."
+        },
+        "compare": {
+          "title": "Synaplan mı, ChatGPT mi?",
+          "text": "Geçiş yaptığınızda neler değişir, madde madde."
+        }
+      }
+    }
+  }
+}

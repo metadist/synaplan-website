@@ -1,0 +1,143 @@
+{
+  "affiliates": {
+    "metaTitle": "Programa de afiliados: {percent} mientras sus clientes paguen",
+    "metaDescription": "Recomiende Synaplan y gane el {percent} de cada pago de plaza de los clientes que aporte, mientras sigan siendo clientes. Seguimiento y pagos a través de Dub.",
+    "breadcrumbHome": "Inicio",
+    "breadcrumb": "Programa de afiliados",
+    "hero": {
+      "eyebrow": "Programa de afiliados",
+      "title": "Recomiende Synaplan. Gane el {percent} de cada pago, mientras el cliente pague.",
+      "lead": "Por cada cliente que aporte, recibe el {percent} de lo que paga por su plaza, cada mes, mientras siga siendo cliente. Dub hace el seguimiento de su enlace y le paga. Participar es gratis y revisamos cada solicitud.",
+      "apply": "Enviar solicitud en Dub",
+      "terms": "Leer antes las condiciones"
+    },
+    "example": {
+      "title": "ejemplo de cálculo",
+      "command": "commission {seat} DE",
+      "grossLabel": "el cliente paga",
+      "grossValue": "{gross} / mes",
+      "netLabel": "sin {vat} de IVA",
+      "netValue": "{net}",
+      "monthlyLabel": "su {percent}",
+      "monthlyValue": "≈ {monthly} / mes",
+      "yearLabel": "al año",
+      "yearValue": "≈ {yearly}",
+      "note": "Dub registra cada venta en dólares estadounidenses al cambio del día, por lo que su panel puede diferir en unos céntimos.",
+      "poweredBy": "Seguimiento y pagos por"
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "heading": "De su enlace al cobro",
+      "items": [
+        {
+          "title": "Solicitar",
+          "text": "Cuéntenos en Dub cómo son su audiencia y sus canales. Revisamos todas las solicitudes."
+        },
+        {
+          "title": "Recibir su enlace",
+          "text": "Su enlace en go.synaplan.com abre nuestra página de inicio rápido. También puede crear enlaces a otras páginas de synaplan.com."
+        },
+        {
+          "title": "Compartirlo",
+          "text": "En artículos, vídeos, newsletters, cursos o con sus clientes. Indique que recibe una comisión."
+        },
+        {
+          "title": "Cobrar",
+          "text": "Cada comisión se retiene durante {holdDays} días para que puedan resolverse los reembolsos. Después, Dub la paga. Los clics, registros e ingresos están en su panel de Dub."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Las condiciones",
+      "heading": "Qué cuenta y qué no",
+      "lead": "Es mejor que conozca los límites antes de presentar su solicitud que descubrirlos en su panel.",
+      "counts": "Cuenta",
+      "countsItems": [
+        "Cada pago de una plaza EDU, CORE o PRO que un cliente aportado por usted realice en la web, mientras siga siendo cliente.",
+        "Un registro en la misma visita que el clic. Si el visitante permite la cookie en synaplan.com, también cuenta un registro hasta {cookieDays} días después."
+      ],
+      "notCounted": "No cuenta",
+      "notCountedItems": [
+        "Las suscripciones compradas dentro de la app para iPhone o Android. Las facturan las tiendas de aplicaciones, y allí no se puede ver su enlace.",
+        "El uso adicional de modelos comprado aparte de una plaza.",
+        "Su propia cuenta y las cuentas creadas para ganar comisiones.",
+        "Un pago reembolsado en un plazo de {holdDays} días o devuelto por contracargo."
+      ],
+      "rules": "Las reglas completas del programa están en Dub"
+    },
+    "product": {
+      "title": "Qué recomienda",
+      "heading": "Todos los modelos de IA top, en un chat y una API",
+      "lead": "GPT, Claude, Gemini, Mistral y modelos abiertos lado a lado. Un contador muestra cuánto cuesta cada respuesta, y las plazas empiezan en {fromPrice} al mes.",
+      "items": [
+        {
+          "title": "Open source",
+          "text": "Toda la plataforma es pública en GitHub bajo Apache 2.0. Su audiencia puede leer el código antes de confiar en él."
+        },
+        {
+          "title": "Apps para iPhone y Android",
+          "text": "Los usuarios registrados inician sesión en las apps con su cuenta web. Dirija a la gente al registro en la web: cuenta para usted y les cuesta menos que comprar en la app."
+        },
+        {
+          "title": "Chat y API en una sola factura",
+          "text": "Synaplan habla la API de OpenAI y la de Anthropic, así que el SDK de OpenAI, Claude Code y Cursor funcionan con él."
+        }
+      ],
+      "source": "Leer el código fuente en GitHub",
+      "appStore": "App Store",
+      "playStore": "Google Play"
+    },
+    "kit": {
+      "title": "Kit para partners",
+      "heading": "Logotipos, banners y botones listos para usar",
+      "lead": "Tome lo que necesite. Una vez dentro del programa, Dub ofrece el kit completo en un ZIP entre sus recursos de partner.",
+      "logos": "Logotipos",
+      "banners": "Banners",
+      "buttons": "Botones",
+      "blue": "azul",
+      "white": "blanco",
+      "retina": "doble tamaño",
+      "items": {
+        "logoWhite": "Logotipo para fondos claros",
+        "logoBlue": "Logotipo para fondos azules y oscuros",
+        "birdBlue": "Icono del pájaro, azul",
+        "birdWhite": "Icono del pájaro, blanco",
+        "social": "Banner para redes",
+        "square": "Banner cuadrado",
+        "rectangle": "Rectángulo mediano",
+        "leaderboard": "Leaderboard",
+        "skyscraper": "Skyscraper",
+        "mobile": "Banner móvil",
+        "button": "Botón"
+      }
+    },
+    "desktop": {
+      "title": "Para desarrolladores",
+      "heading": "Ponga su nombre en nuestra app de escritorio",
+      "lead": "Synaplan Desktop es un cliente gratuito y open source para Windows, y también para macOS y Linux. Se conecta a una cuenta de Synaplan, chatea y ejecuta Agent Skills en el propio ordenador del usuario.",
+      "items": [
+        {
+          "title": "Haga un fork",
+          "text": "El código fuente está en GitHub bajo Apache 2.0. Haga un fork del repositorio y compile su propia versión."
+        },
+        {
+          "title": "Añada su marca",
+          "text": "Añada su nombre y su logotipo junto a los de Synaplan, para sus clientes o su comunidad."
+        },
+        {
+          "title": "Añada su enlace",
+          "text": "Haga que el enlace de planes de la app apunte a su enlace de partner. Quienes se registran desde su versión llegan por su enlace, y sus pagos de plaza cuentan para usted."
+        }
+      ],
+      "honest": "Conviene saberlo: la app es una versión preliminar. Aún no hay un instalador firmado, así que usted mismo compila y firma su copia. En synaplan.com funciona con una plaza de pago.",
+      "repo": "Synaplan Desktop en GitHub",
+      "build": "Cómo compilarla"
+    },
+    "cta": {
+      "title": "¿Listo para recomendar Synaplan?",
+      "text": "Envíe su solicitud en Dub. ¿Tiene preguntas antes? Escriba a info@metadist.de.",
+      "apply": "Enviar solicitud en Dub",
+      "program": "Ver el programa en Dub"
+    }
+  }
+}

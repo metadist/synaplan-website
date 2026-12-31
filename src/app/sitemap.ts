@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { routing } from "@/i18n/routing";
+import { DEFAULT_LOCALE, LOCALES, POST_LOCALES } from "@/i18n/locales";
 import { prisma } from "@/lib/prisma";
-
-const SITE = "https://www.synaplan.com";
+import { alternateLanguageUrls, canonicalUrl } from "@/lib/seo";
 
 /**
  * Priority mapping based on SISTRIX keyword research (25.03.2026):
@@ -74,32 +73,22 @@ const PATHS: PathConfig[] = [
   { path: "/terms",                             priority: 0.30, changeFrequency: "yearly" },
 ];
 
-function buildUrl(locale: string, path: string): string {
-  const isDefault = locale === routing.defaultLocale;
-  if (path === "") {
-    return isDefault ? `${SITE}/` : `${SITE}/${locale}`;
-  }
-  return isDefault ? `${SITE}${path}` : `${SITE}/${locale}${path}`;
-}
+/** Lists of posts. In a language without posts their canonical URL is the English page. */
+const POST_LISTS = new Set(["/blog", "/news"]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const locale of routing.locales) {
+  for (const locale of LOCALES) {
     for (const { path, priority, changeFrequency } of PATHS) {
-      const url = buildUrl(locale, path);
-
-      const alternates: Record<string, string> = {};
-      for (const loc of routing.locales) {
-        alternates[loc] = buildUrl(loc, path);
-      }
-      alternates["x-default"] = buildUrl(routing.defaultLocale, path);
+      const pageLocales = POST_LISTS.has(path) ? POST_LOCALES : LOCALES;
+      if (!(pageLocales as readonly string[]).includes(locale)) continue;
 
       entries.push({
-        url,
+        url: canonicalUrl(locale, path),
         changeFrequency,
         priority,
-        alternates: { languages: alternates },
+        alternates: { languages: alternateLanguageUrls(path, pageLocales) },
       });
     }
   }
@@ -107,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic blog posts from the database
   try {
     const posts = await prisma.post.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: "PUBLISHED", locale: { in: [...POST_LOCALES] } },
       select: {
         slug: true,
         locale: true,
@@ -128,10 +117,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const post of posts) {
       const blogPath = `/blog/${post.slug}`;
-      const locale = routing.locales.includes(post.locale as "en" | "de")
-        ? post.locale
-        : routing.defaultLocale;
-      const url = buildUrl(locale, blogPath);
+      const { locale } = post;
+      const url = canonicalUrl(locale, blogPath);
 
       const alternates: Record<string, string> = {};
       alternates[locale] = url;
@@ -140,11 +127,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const translations = translationMap.get(post.translationKey);
         if (translations) {
           for (const [loc, slug] of translations) {
-            alternates[loc] = buildUrl(loc, `/blog/${slug}`);
+            alternates[loc] = canonicalUrl(loc, `/blog/${slug}`);
           }
         }
       }
-      alternates["x-default"] = alternates[routing.defaultLocale] ?? url;
+      alternates["x-default"] = alternates[DEFAULT_LOCALE] ?? url;
 
       entries.push({
         url,

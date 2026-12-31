@@ -1,0 +1,103 @@
+{
+  "getStarted": {
+    "metaTitle": "Alternative à ChatGPT et Claude, tous les grands modèles, dès {fromPrice}",
+    "metaDescription": "GPT, Claude, Gemini, Mistral et des modèles ouverts des États-Unis, d’Asie et de l’UE dans un seul chat et une seule API. Utilisation au prix catalogue plus {markup}, compteur de coûts en direct et code open source. Sièges dès {fromPrice} par mois.",
+    "breadcrumbHome": "Accueil",
+    "breadcrumb": "Commencer",
+    "hero": {
+      "kicker": "Toutes les grandes IA · un seul compte",
+      "titleLead": "Un seul chat pour",
+      "words": [
+        "GPT.",
+        "Claude.",
+        "Gemini.",
+        "Mistral.",
+        "tous."
+      ],
+      "titleFull": "Un seul chat pour GPT, Claude, Gemini, Mistral et tous les autres.",
+      "sentences": [
+        "Synaplan réunit GPT, Claude, Gemini, Mistral et des modèles ouverts dans un seul chat et une seule API, pour que chaque tâche obtienne le meilleur modèle.",
+        "Un compteur montre ce que coûte chaque réponse, et vos chats vous suivent sur iPhone et Android.",
+        "Les sièges commencent à {fromPrice} par mois, et vous pouvez résilier chaque mois."
+      ],
+      "signup": "S’inscrire maintenant",
+      "signupNote": "Vous choisissez EDU, CORE ou PRO à l’étape suivante.",
+      "orbitInner": [
+        "GPT",
+        "Claude",
+        "Gemini",
+        "Mistral"
+      ],
+      "orbitOuter": [
+        "Llama",
+        "Qwen",
+        "Whisper"
+      ],
+      "motion": "Animation",
+      "motionOn": "Oui",
+      "motionOff": "Non"
+    },
+    "features": {
+      "kicker": "Plus que du chat",
+      "title": "Ce que Synaplan fait encore pour vous",
+      "items": {
+        "rag": {
+          "tag": "RAG",
+          "title": "Des réponses tirées de vos propres fichiers",
+          "text": "Téléversez des PDF, des fichiers Office et des scans. Synaplan y effectue des recherches et indique la source de chaque réponse."
+        },
+        "agents": {
+          "tag": "Agents",
+          "title": "Des agents qui travaillent par étapes",
+          "text": "Un agent lit, utilise des outils et rédige des brouillons. Un e-mail ou une modification ne part qu’après votre validation."
+        },
+        "code": {
+          "tag": "Sidecars",
+          "title": "Du code exécuté en vase clos",
+          "text": "Les programmes Python et Node s’exécutent dans leur propre conteneur, sur des copies de vos fichiers. Le conteneur est supprimé à la fin de l’exécution."
+        },
+        "connectors": {
+          "tag": "Connecteurs",
+          "title": "Microsoft 365, Dropbox, Nextcloud",
+          "text": "Reliez vos clouds et vos agendas. L’IA cherche dans vos e-mails, enregistre des fichiers et prend des rendez-vous, avec votre autorisation."
+        },
+        "mail": {
+          "tag": "E-mail",
+          "title": "De l’aide dans votre boîte de réception",
+          "text": "Le complément Outlook résume les e-mails et rédige des réponses. Un e-mail envoyé à votre adresse Synaplan reçoit une réponse."
+        },
+        "mcp": {
+          "tag": "MCP",
+          "title": "MCP, dans les deux sens",
+          "text": "Utilisez Synaplan depuis Claude, Cursor ou VS Code, et faites venir Jira, GitHub, Notion ou n8n dans vos chats."
+        },
+        "api": {
+          "tag": "API",
+          "title": "Toute la plateforme sous forme d’API",
+          "text": "Tous les modèles, vos documents, agents et outils, via l’API REST et des points d’accès compatibles avec OpenAI. Tout ce que fait l’app, votre code peut le faire aussi."
+        }
+      }
+    },
+    "more": {
+      "title": "Envie d’en savoir plus ?",
+      "links": {
+        "pricing": {
+          "title": "Prix et sièges",
+          "text": "EDU, CORE et PRO côte à côte, et ce que coûte l’utilisation des modèles."
+        },
+        "models": {
+          "title": "Tous les modèles, une seule API",
+          "text": "Comment une seule API compatible avec OpenAI donne accès à tous les modèles."
+        },
+        "apps": {
+          "title": "Apps pour iPhone et Android",
+          "text": "Vos chats et vos fichiers sur votre téléphone."
+        },
+        "compare": {
+          "title": "Synaplan ou ChatGPT ?",
+          "text": "Ce qui change quand vous passez à Synaplan, point par point."
+        }
+      }
+    }
+  }
+}

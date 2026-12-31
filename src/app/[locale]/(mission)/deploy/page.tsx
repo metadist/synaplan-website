@@ -57,7 +57,7 @@ export default async function DeployPage({ params }: { params: Promise<{ locale:
                 <p className="mc-lead mt-5">{tier.text}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {tier.facts.map((f) => (
-                    <li key={f} className="mc-chip">
+                    <li key={f} className="mc-chip mc-chip-fact">
                       <Lamp tone="green" />
                       {f}
                     </li>

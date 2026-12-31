@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SolutionArticleShell } from "@/components/solutions/solution-article-shell";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, SITE_URL } from "@/lib/jsonld";
+import { localeInfo } from "@/i18n/locales";
+import { buildBreadcrumbSchema, homeCrumb } from "@/lib/jsonld";
 import { LINKS } from "@/lib/constants";
 import { ExternalLink, ArrowRight } from "lucide-react";
 
@@ -39,15 +40,15 @@ export default async function PhilosophyPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "philosophyPage" });
-  const isDE = locale === "de";
+  const tc = await getTranslations({ locale, namespace: "common" });
   const pageUrl = canonicalUrl(locale, PATH);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: isDE ? "Über uns" : "About", url: `${SITE_URL}${isDE ? "/de" : ""}/about` },
+        homeCrumb(locale),
+        { name: tc("about"), url: canonicalUrl(locale, "/about") },
         { name: t("breadcrumbPhilosophy"), url: pageUrl },
       ]),
       {
@@ -57,7 +58,7 @@ export default async function PhilosophyPage({
         description: t("metaDescription"),
         author: { "@id": "https://metadist.de/#organization" },
         publisher: { "@id": "https://metadist.de/#organization" },
-        inLanguage: isDE ? "de-DE" : "en-US",
+        inLanguage: localeInfo(locale).tag,
         url: pageUrl,
       },
     ],
@@ -78,8 +79,8 @@ export default async function PhilosophyPage({
       />
       <SolutionArticleShell
         breadcrumbItems={[
-          { label: isDE ? "Startseite" : "Home", href: "/" },
-          { label: isDE ? "Über uns" : "About", href: "/about" },
+          { label: tc("home"), href: "/" },
+          { label: tc("about"), href: "/about" },
           { label: t("breadcrumbPhilosophy") },
         ]}
       >
