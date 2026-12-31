@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { LOCALES, isLocale, localePrefix, postLocale } from "@/i18n/locales";
+import { LOCALES, isLocale, localeFromPath, localePrefix, postLocale } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import { nextConfigLegacyRedirects } from "@/lib/legacy-redirects";
 import { blogPath, formatPostDate, postLang } from "@/lib/posts";
@@ -20,6 +20,13 @@ describe("the languages of the site", () => {
   it("are chosen by the URL alone", () => {
     expect(routing.localeDetection).toBe(false);
     expect(routing.localeCookie).toBe(false);
+  });
+
+  it("are read back from a path", () => {
+    for (const locale of LOCALES) {
+      expect(localeFromPath(localePrefix(locale) || "/")).toBe(locale);
+      expect(localeFromPath(`${localePrefix(locale)}/try-chat`)).toBe(locale);
+    }
   });
 
   it("are named as alternates by each page, not by a header that claims all five everywhere", () => {

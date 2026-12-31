@@ -49,6 +49,11 @@ export function localePrefix(locale: string): string {
   return known === DEFAULT_LOCALE ? "" : `/${known}`;
 }
 
+/** The language a URL path is in: `/fr/support` is French, a path without a prefix English. */
+export function localeFromPath(pathname: string): Locale {
+  return toLocale(pathname.split("/")[1] ?? "");
+}
+
 /** The languages blog posts are written in. */
 export const POST_LOCALES = ["en", "de"] as const satisfies readonly Locale[];
 

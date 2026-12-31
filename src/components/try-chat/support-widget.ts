@@ -1,5 +1,7 @@
 "use client";
 
+import { localeFromPath } from "@/i18n/locales";
+
 /**
  * Public website widget. The id is the embed identifier from the snippet
  * on synaplan.com — it is meant to ship in page source, and it is not an
@@ -42,11 +44,28 @@ declare global {
 export type OpenSupportWidgetResult = "opened" | "blocked" | "failed";
 
 let loading: Promise<WidgetApi> | null = null;
+let pageLanguageGuard: MutationObserver | null = null;
+
+/**
+ * The widget writes the browser's language into `<html lang>`. Screen readers,
+ * hyphenation and Turkish capitals depend on it, so the page's own language is
+ * put back. The URL decides, which keeps the language menu working.
+ */
+function keepPageLanguage() {
+  if (pageLanguageGuard) return;
+  const root = document.documentElement;
+  pageLanguageGuard = new MutationObserver(() => {
+    const locale = localeFromPath(window.location.pathname);
+    if (root.lang !== locale) root.lang = locale;
+  });
+  pageLanguageGuard.observe(root, { attributeFilter: ["lang"] });
+}
 
 function loadWidget(): Promise<WidgetApi> {
   if (window.__synaplanSupportWidget) return Promise.resolve(window.__synaplanSupportWidget);
   if (loading) return loading;
 
+  keepPageLanguage();
   loading = new Promise((resolve, reject) => {
     const ready = () => {
       cleanup();
