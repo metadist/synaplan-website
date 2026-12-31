@@ -1,0 +1,143 @@
+{
+  "affiliates": {
+    "metaTitle": "Synaplan satış ortaklığı: müşteriniz ödedikçe {percent}",
+    "metaDescription": "Synaplan’ı tavsiye edin, getirdiğiniz müşterilerin her koltuk ödemesinden, müşteri kaldıkları sürece {percent} kazanın. Takip ve ödemeler Dub üzerinden.",
+    "breadcrumbHome": "Ana sayfa",
+    "breadcrumb": "Satış ortaklığı programı",
+    "hero": {
+      "eyebrow": "Satış ortaklığı programı",
+      "title": "Synaplan’ı tavsiye edin. Müşteri ödediği sürece her ödemeden {percent} kazanın.",
+      "lead": "Getirdiğiniz her müşterinin koltuğu için ödediği tutardan, müşteri kaldığı sürece her ay {percent} alırsınız. Bağlantınızı Dub takip eder ve ödemenizi yapar. Katılım ücretsizdir, her başvuruyu inceleriz.",
+      "apply": "Dub’da başvurun",
+      "terms": "Önce koşulları okuyun"
+    },
+    "example": {
+      "title": "örnek hesap",
+      "command": "commission {seat} DE",
+      "grossLabel": "müşterinin ödediği",
+      "grossValue": "{gross} / ay",
+      "netLabel": "{vat} KDV hariç",
+      "netValue": "{net}",
+      "monthlyLabel": "payınız ({percent})",
+      "monthlyValue": "≈ {monthly} / ay",
+      "yearLabel": "yıllık",
+      "yearValue": "≈ {yearly}",
+      "note": "Dub her satışı günün kuruyla ABD doları olarak kaydeder; bu yüzden panelinizdeki tutar birkaç sent farklı olabilir.",
+      "poweredBy": "Takip ve ödemeler:"
+    },
+    "steps": {
+      "title": "Nasıl çalışır",
+      "heading": "Bağlantınızdan ödemenize",
+      "items": [
+        {
+          "title": "Başvurun",
+          "text": "Dub’da bize hedef kitlenizi ve kanallarınızı anlatın. Her başvuruya bakıyoruz."
+        },
+        {
+          "title": "Bağlantınızı alın",
+          "text": "go.synaplan.com üzerindeki bağlantınız başlangıç sayfamızı açar. Diğer synaplan.com sayfalarına da bağlantı oluşturabilirsiniz."
+        },
+        {
+          "title": "Paylaşın",
+          "text": "Yazılarda, videolarda, bültenlerde, kurslarda veya müşterilerinizle. Komisyon kazandığınızı belirtin."
+        },
+        {
+          "title": "Ödemenizi alın",
+          "text": "Her komisyon, olası iadeler tamamlansın diye {holdDays} gün bekletilir. Ardından Dub ödemeyi yapar. Tıklamalar, kayıtlar ve kazançlar Dub panelinizdedir."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Koşullar",
+      "heading": "Neler sayılır, neler sayılmaz",
+      "lead": "Sınırları panelinizde fark etmek yerine başvurmadan önce bilmeniz daha iyi.",
+      "counts": "Sayılır",
+      "countsItems": [
+        "Getirdiğiniz bir müşterinin, müşteri kaldığı sürece web üzerinden EDU, CORE veya PRO koltuğu için yaptığı her ödeme.",
+        "Tıklamayla aynı ziyarette yapılan kayıt. Ziyaretçi synaplan.com’da çereze izin verirse {cookieDays} gün sonrasına kadar yapılan kayıt da sayılır."
+      ],
+      "notCounted": "Sayılmaz",
+      "notCountedItems": [
+        "iPhone veya Android uygulaması içinde satın alınan abonelikler. Bunları uygulama mağazaları faturalandırır ve bağlantınız orada görülemez.",
+        "Koltuğa ek olarak satın alınan model kullanımı.",
+        "Kendi hesabınız ve komisyon kazanmak için açılan hesaplar.",
+        "{holdDays} gün içinde iade edilen veya ters ibrazla geri alınan ödemeler."
+      ],
+      "rules": "Program kurallarının tamamı Dub’da"
+    },
+    "product": {
+      "title": "Neyi tavsiye ediyorsunuz",
+      "heading": "Tüm üst düzey yapay zekâ modelleri tek sohbette ve tek API’de",
+      "lead": "GPT, Claude, Gemini, Mistral ve açık modeller yan yana. Bir sayaç her yanıtın maliyetini gösterir; koltukların başlangıç fiyatı ayda {fromPrice}.",
+      "items": [
+        {
+          "title": "Açık kaynak",
+          "text": "Platformun tamamı Apache 2.0 altında GitHub’da herkese açık. Kitleniz, güvenmeden önce kodu okuyabilir."
+        },
+        {
+          "title": "iPhone ve Android uygulamaları",
+          "text": "Kayıtlı kullanıcılar uygulamalara web hesaplarıyla giriş yapar. İnsanları web üzerinden kayda yönlendirin: Hem size sayılır hem de onlara uygulama içi satın almadan daha ucuza gelir."
+        },
+        {
+          "title": "Sohbet ve API tek faturada",
+          "text": "Synaplan hem OpenAI hem Anthropic API’sini konuşur; OpenAI SDK, Claude Code ve Cursor onunla çalışır."
+        }
+      ],
+      "source": "Kaynak kodunu GitHub’da okuyun",
+      "appStore": "App Store",
+      "playStore": "Google Play"
+    },
+    "kit": {
+      "title": "İş ortağı kiti",
+      "heading": "Logolar, bannerlar ve düğmeler, kullanıma hazır",
+      "lead": "İhtiyacınız olanı alın. Programa girdiğinizde kitin tamamını Dub’daki iş ortağı kaynaklarınızda tek bir ZIP olarak bulursunuz.",
+      "logos": "Logolar",
+      "banners": "Bannerlar",
+      "buttons": "Düğmeler",
+      "blue": "mavi",
+      "white": "beyaz",
+      "retina": "çift boyut",
+      "items": {
+        "logoWhite": "Açık renkli arka planlar için logo",
+        "logoBlue": "Mavi ve koyu arka planlar için logo",
+        "birdBlue": "Kuş simgesi, mavi",
+        "birdWhite": "Kuş simgesi, beyaz",
+        "social": "Sosyal medya bannerı",
+        "square": "Kare banner",
+        "rectangle": "Orta boy dikdörtgen",
+        "leaderboard": "Leaderboard",
+        "skyscraper": "Skyscraper",
+        "mobile": "Mobil banner",
+        "button": "Düğme"
+      }
+    },
+    "desktop": {
+      "title": "Geliştiriciler için",
+      "heading": "Masaüstü uygulamamıza kendi adınızı verin",
+      "lead": "Synaplan Desktop; Windows’un yanı sıra macOS ve Linux için de ücretsiz, açık kaynaklı bir istemcidir. Bir Synaplan hesabına bağlanır, sohbet eder ve ajan becerilerini (Agent Skills) kullanıcının kendi bilgisayarında çalıştırır.",
+      "items": [
+        {
+          "title": "Fork’layın",
+          "text": "Kaynak kodu Apache 2.0 altında GitHub’da. Depoyu fork’layın ve kendi kopyanızı derleyin."
+        },
+        {
+          "title": "Markanızı ekleyin",
+          "text": "Müşterileriniz veya topluluğunuz için adınızı ve logonuzu Synaplan’ınkinin yanına koyun."
+        },
+        {
+          "title": "Bağlantınızı ekleyin",
+          "text": "Uygulamadaki plan bağlantısını iş ortağı bağlantınıza yönlendirin. Sizin derlemenizden kayıt olanlar bağlantınız üzerinden gelir ve koltuk ödemeleri size sayılır."
+        }
+      ],
+      "honest": "Bilmeniz iyi olur: Uygulama bir önizlemedir. Henüz imzalı bir yükleyici yok; bu nedenle kopyanızı kendiniz derler ve imzalarsınız. synaplan.com üzerinde ücretli bir koltukla çalışır.",
+      "repo": "GitHub’da Synaplan Desktop",
+      "build": "Nasıl derlenir"
+    },
+    "cta": {
+      "title": "Synaplan’ı tavsiye etmeye hazır mısınız?",
+      "text": "Dub’da başvurun. Önce sorularınız mı var? info@metadist.de adresine yazın.",
+      "apply": "Dub’da başvurun",
+      "program": "Programı Dub’da görün"
+    }
+  }
+}

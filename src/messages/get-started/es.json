@@ -1,0 +1,103 @@
+{
+  "getStarted": {
+    "metaTitle": "Alternativa a ChatGPT y Claude con todos los modelos top, desde {fromPrice}",
+    "metaDescription": "GPT, Claude, Gemini, Mistral y modelos abiertos de EE. UU., Asia y la UE en un chat y una API. Uso a precio de lista más {markup}, contador de costes en vivo y código open source. Plazas desde {fromPrice} al mes.",
+    "breadcrumbHome": "Inicio",
+    "breadcrumb": "Empezar",
+    "hero": {
+      "kicker": "Todas las IA top · una cuenta",
+      "titleLead": "Un chat para",
+      "words": [
+        "GPT.",
+        "Claude.",
+        "Gemini.",
+        "Mistral.",
+        "todos."
+      ],
+      "titleFull": "Un chat para GPT, Claude, Gemini, Mistral y todos los demás.",
+      "sentences": [
+        "Synaplan reúne GPT, Claude, Gemini, Mistral y modelos abiertos en un chat y una API, para que cada tarea tenga el mejor modelo.",
+        "Un contador muestra cuánto cuesta cada respuesta, y sus chats le acompañan en iPhone y Android.",
+        "Las plazas empiezan en {fromPrice} al mes y puede cancelar cualquier mes."
+      ],
+      "signup": "Registrarse ahora",
+      "signupNote": "En el siguiente paso elige EDU, CORE o PRO.",
+      "orbitInner": [
+        "GPT",
+        "Claude",
+        "Gemini",
+        "Mistral"
+      ],
+      "orbitOuter": [
+        "Llama",
+        "Qwen",
+        "Whisper"
+      ],
+      "motion": "Animación",
+      "motionOn": "Sí",
+      "motionOff": "No"
+    },
+    "features": {
+      "kicker": "Más que chat",
+      "title": "Qué más hace Synaplan por usted",
+      "items": {
+        "rag": {
+          "tag": "RAG",
+          "title": "Respuestas a partir de sus propios archivos",
+          "text": "Suba PDF, archivos de Office y documentos escaneados. Synaplan busca en ellos e indica la fuente de cada respuesta."
+        },
+        "agents": {
+          "tag": "Agentes",
+          "title": "Agentes que trabajan por pasos",
+          "text": "Un agente lee, usa herramientas y escribe borradores. Un correo o un cambio solo sale después de que usted lo apruebe."
+        },
+        "code": {
+          "tag": "Sidecars",
+          "title": "Código en una caja sellada",
+          "text": "Los programas de Python y Node se ejecutan en su propio contenedor, sobre copias de sus archivos. El contenedor se elimina al terminar la ejecución."
+        },
+        "connectors": {
+          "tag": "Conectores",
+          "title": "Microsoft 365, Dropbox, Nextcloud",
+          "text": "Vincule sus nubes y calendarios. La IA busca en su correo, guarda archivos y reserva citas, con su permiso."
+        },
+        "mail": {
+          "tag": "Correo",
+          "title": "Ayuda en su bandeja de entrada",
+          "text": "El complemento de Outlook resume correos y redacta respuestas. Un correo a su dirección de Synaplan recibe respuesta."
+        },
+        "mcp": {
+          "tag": "MCP",
+          "title": "MCP, en ambas direcciones",
+          "text": "Use Synaplan desde Claude, Cursor o VS Code, y traiga Jira, GitHub, Notion o n8n a sus chats."
+        },
+        "api": {
+          "tag": "API",
+          "title": "Toda la plataforma como API",
+          "text": "Todos los modelos, sus documentos, agentes y herramientas, a través de la API REST y de endpoints compatibles con OpenAI. Lo que hace la app también puede hacerlo su código."
+        }
+      }
+    },
+    "more": {
+      "title": "¿Quiere saber más?",
+      "links": {
+        "pricing": {
+          "title": "Precios y plazas",
+          "text": "EDU, CORE y PRO lado a lado, y cuánto cuesta el uso de los modelos."
+        },
+        "models": {
+          "title": "Todos los modelos, una API",
+          "text": "Cómo una API compatible con OpenAI llega a todos los modelos."
+        },
+        "apps": {
+          "title": "Apps para iPhone y Android",
+          "text": "Sus chats y archivos en el teléfono."
+        },
+        "compare": {
+          "title": "¿Synaplan o ChatGPT?",
+          "text": "Qué cambia al pasarse, punto por punto."
+        }
+      }
+    }
+  }
+}

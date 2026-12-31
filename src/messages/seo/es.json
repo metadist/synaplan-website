@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "solutions": "Soluciones",
+    "chatbot": "Chatbot con IA",
+    "software": {
+      "description": "Own the flow. Plataforma de IA abierta: los archivos se quedan donde están, usted elige el modelo y el precio aparece en la respuesta. Conforme al RGPD, autoalojada.",
+      "openSource": "Autoalojado, gratis para siempre",
+      "seat": "Plaza en la plataforma alojada, precio al mes"
+    },
+    "chatWidget": {
+      "metaTitle": "Chatbot con IA para sitios web: widget con RGPD y RAG | Synaplan",
+      "metaDescription": "Añada un chatbot con IA a su sitio web en minutos: atención al cliente con IA, conforme al RGPD, RAG sobre sus documentos. Widget de Synaplan, sin programar.",
+      "keywords": "chatbot con IA, atención al cliente con IA, chatbot para sitio web, widget de chat, chatbot RGPD, widget de chat con IA",
+      "name": "Chatbot con IA y widget de chat para sitios web",
+      "alt1": "atención al cliente con IA",
+      "alt2": "chatbot para sitio web",
+      "alt3": "chatbot RGPD",
+      "description": "Chatbot con IA integrable en sitios web. Conforme al RGPD, RAG sobre sus documentos, diseño de marca blanca, desde {fromPrice}/mes.",
+      "offer": "Suscripción mensual, cancelable en cualquier momento"
+    },
+    "app": {
+      "description": "La app de Synaplan para iPhone y Android. La misma cuenta, los mismos chats y documentos, donde esté.",
+      "keywords": "app de Synaplan, iPhone, Android, App Store, Google Play, app de IA"
+    },
+    "howTo": {
+      "name": "Configurar Synaplan: chatbot con IA en 3 pasos",
+      "description": "Cómo configurar Synaplan como plataforma de IA o widget de chat para su sitio web.",
+      "step1Name": "Crear una cuenta",
+      "step1Text": "Regístrese en web.synaplan.com con un plan de pago o un código de invitación, o descargue la versión open source de GitHub y ejecútela con Docker.",
+      "step2Name": "Conectar un modelo de IA",
+      "step2Text": "Elija su modelo de IA preferido (OpenAI, Claude, Groq, Gemini o local con Ollama) y conéctelo con su clave API.",
+      "step3Name": "Insertar el widget de chat",
+      "step3Text": "Copie una etiqueta script de una sola línea y péguela en su sitio web. El widget está listo de inmediato, sin programar."
+    },
+    "blog": {
+      "name": "Blog de Synaplan — Ideas y noticias sobre IA",
+      "description": "Artículos sobre estrategia de IA, enrutamiento multimodelo, cumplimiento del RGPD y más, del equipo de Synaplan.",
+      "feed": "Noticias, versiones e ideas del equipo de Synaplan."
+    },
+    "pricing": {
+      "description": "Plataforma de IA open source para empresas: widget de chat, RAG, enrutamiento multimodelo, conforme al RGPD.",
+      "q1": "¿Synaplan es realmente gratis?",
+      "a1": "La versión open source de Synaplan es totalmente gratuita. Puede descargarla de GitHub y ejecutarla en su propia infraestructura. El widget de chat gestionado en web.synaplan.com empieza en {fromPrice}/mes.",
+      "q2": "¿Cuánto cuesta el widget de chat?",
+      "a2": "El widget de chat de Synaplan para sitios web empieza en {fromPrice}/mes. El precio incluye alojamiento, actualizaciones y soporte. El uso de modelos que supere lo incluido en la plaza se factura aparte. Se puede cancelar cada mes.",
+      "q3": "¿Hay una prueba gratuita?",
+      "a3": "La versión open source se puede autoalojar gratis. En web.synaplan.com se registra con un plan de pago. Amigos y partners pueden pedir un código de invitación para probar la plataforma.",
+      "q4": "¿Cuánto cuesta la solución Enterprise?",
+      "a4": "El precio de una instalación Enterprise (on-premise en su propia infraestructura) es individual y depende del tamaño de la empresa, los requisitos y los plugins deseados. Contáctenos para pedir un presupuesto.",
+      "q5": "¿Qué métodos de pago se aceptan?",
+      "a5": "Para los planes de la plataforma aceptamos tarjeta de crédito y adeudo directo SEPA. Los clientes Enterprise pueden pagar con factura."
+    },
+    "keywords": {
+      "auditLogs": "cumplimiento de IA, registros de auditoría de IA, IA RGPD, protección de datos IA, registro de IA",
+      "multiModel": "gateway de IA, proxy LLM, alternativa a OpenAI, enrutamiento multimodelo, Ollama, IA autoalojada",
+      "documents": "generación de documentos con IA, documento Word con IA, Excel con IA, PowerPoint con IA, guardar documento en Nextcloud, informes con IA",
+      "memories": "memorias de IA, RAG, generación aumentada por recuperación, búsqueda vectorial, Qdrant, IA para documentos"
+    },
+    "ogBadge": "Conforme al RGPD"
+  }
+}

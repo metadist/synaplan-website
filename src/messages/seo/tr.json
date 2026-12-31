@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "home": "Ana sayfa",
+    "about": "Hakkımızda",
+    "solutions": "Çözümler",
+    "chatbot": "Yapay zekâ sohbet botu",
+    "software": {
+      "description": "Own the flow. Açık yapay zekâ platformu: Dosyalar yerinde kalır, modeli siz seçersiniz, fiyat yanıtın üzerindedir. GDPR uyumlu, kendi sunucunuzda.",
+      "openSource": "Kendi sunucunuzda, hep ücretsiz",
+      "seat": "Barındırılan platformda koltuk, aylık fiyat"
+    },
+    "chatWidget": {
+      "metaTitle": "Web siteleri için yapay zekâ sohbet botu — GDPR, RAG | Synaplan",
+      "metaDescription": "Web sitenize dakikalar içinde yapay zekâ sohbet botu ekleyin. Synaplan sohbet widget’ı: müşteri hizmetleri, GDPR uyumlu, belgelerinizle RAG. Kodlama gerekmez.",
+      "keywords": "yapay zekâ sohbet botu, yapay zekâ müşteri hizmetleri, web sitesi sohbet botu, sohbet widget’ı, GDPR sohbet botu, yapay zekâ sohbet widget’ı",
+      "name": "Web siteleri için yapay zekâ sohbet botu ve sohbet widget’ı",
+      "alt1": "yapay zekâ müşteri hizmetleri",
+      "alt2": "web sitesi sohbet botu",
+      "alt3": "GDPR sohbet botu",
+      "description": "Web sitelerine yerleştirilebilen yapay zekâ sohbet botu. GDPR uyumlu, belgelerinizle RAG, white-label tasarım, aylık başlangıç {fromPrice}.",
+      "offer": "Aylık abonelik, istediğiniz zaman iptal"
+    },
+    "app": {
+      "description": "iPhone ve Android için Synaplan uygulaması. Aynı hesap, aynı sohbetler ve belgeler — yolda da yanınızda.",
+      "keywords": "Synaplan uygulaması, iPhone, Android, App Store, Google Play, yapay zekâ uygulaması"
+    },
+    "howTo": {
+      "name": "Synaplan kurulumu: 3 adımda yapay zekâ sohbet botu",
+      "description": "Synaplan’ı yapay zekâ platformu veya web siteniz için sohbet widget’ı olarak nasıl kurarsınız.",
+      "step1Name": "Hesap oluşturun",
+      "step1Text": "web.synaplan.com’da ücretli bir planla veya davet koduyla kayıt olun ya da açık kaynak sürümü GitHub’dan indirip Docker ile çalıştırın.",
+      "step2Name": "Bir yapay zekâ modeli bağlayın",
+      "step2Text": "Tercih ettiğiniz yapay zekâ modelini seçin (OpenAI, Claude, Groq, Gemini veya Ollama ile yerel) ve API anahtarınızla bağlayın.",
+      "step3Name": "Sohbet widget’ını yerleştirin",
+      "step3Text": "Tek satırlık script etiketini kopyalayıp web sitenize yapıştırın. Widget hemen hazırdır — kodlama gerekmez."
+    },
+    "blog": {
+      "name": "Synaplan Blog — Yapay zekâ içgörüleri ve haberler",
+      "description": "Synaplan ekibinden yapay zekâ stratejisi, çoklu model yönlendirme, GDPR uyumluluğu ve daha fazlası üzerine yazılar.",
+      "feed": "Synaplan ekibinden haberler, sürümler ve içgörüler."
+    },
+    "pricing": {
+      "description": "İşletmeler için açık kaynak yapay zekâ platformu — sohbet widget’ı, RAG, çoklu model yönlendirme, GDPR uyumlu.",
+      "q1": "Synaplan gerçekten ücretsiz mi?",
+      "a1": "Synaplan’ın açık kaynak sürümü tamamen ücretsizdir. GitHub’dan indirip kendi altyapınızda çalıştırabilirsiniz. web.synaplan.com üzerindeki yönetilen sohbet widget’ının aylık başlangıç fiyatı: {fromPrice}.",
+      "q2": "Sohbet widget’ı ne kadar?",
+      "a2": "Web siteleri için Synaplan sohbet widget’ının aylık başlangıç fiyatı: {fromPrice}. Fiyata barındırma, güncellemeler ve destek dâhildir. Koltuğun içerdiğini aşan model kullanımı ayrıca faturalandırılır. İstediğiniz zaman iptal edebilirsiniz.",
+      "q3": "Ücretsiz deneme süresi var mı?",
+      "a3": "Açık kaynak sürümü kendi sunucunuzda ücretsiz barındırabilirsiniz. web.synaplan.com üzerinde ücretli bir planla kayıt olursunuz. Dostlarımız ve iş ortaklarımız platformu denemek için davet kodu isteyebilir.",
+      "q4": "Kurumsal çözümün fiyatı nedir?",
+      "a4": "Kurumsal kurulumun (kendi altyapınızda, şirket içi) fiyatı size özeldir; şirket büyüklüğüne, gereksinimlere ve istenen eklentilere göre değişir. Teklif için bize ulaşın.",
+      "q5": "Hangi ödeme yöntemleri kabul ediliyor?",
+      "a5": "Platform planları için kredi kartı ve SEPA otomatik ödeme kabul ediyoruz. Kurumsal müşteriler faturayla ödeyebilir."
+    },
+    "keywords": {
+      "auditLogs": "yapay zekâ uyumluluğu, yapay zekâ denetim günlükleri, GDPR yapay zekâ, yapay zekâ günlük kaydı",
+      "multiModel": "yapay zekâ ağ geçidi, LLM proxy, OpenAI alternatifi, çoklu model yönlendirme, Ollama, kendi sunucunuzda yapay zekâ",
+      "documents": "yapay zekâ ile belge oluşturma, yapay zekâ Word belgesi, yapay zekâ Excel, yapay zekâ PowerPoint, belgeyi Nextcloud’a kaydetme, yapay zekâ raporları",
+      "memories": "yapay zekâ anıları, RAG, retrieval augmented generation, vektör araması, Qdrant, belge yapay zekâsı"
+    },
+    "ogBadge": "GDPR uyumlu"
+  }
+}

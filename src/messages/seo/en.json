@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "home": "Home",
+    "about": "About",
+    "solutions": "Solutions",
+    "chatbot": "AI Chatbot",
+    "software": {
+      "description": "Own the flow. Open AI platform: the files stay put, you choose the model, and the price is on the answer. GDPR-compliant, self-hosted.",
+      "openSource": "Self-hosted, free forever",
+      "seat": "Seat on the hosted platform, price per month"
+    },
+    "chatWidget": {
+      "metaTitle": "AI Chatbot for Websites — Chat Widget with GDPR & RAG | Synaplan",
+      "metaDescription": "Add an AI chatbot to your website in minutes. Synaplan chat widget: AI customer service, GDPR-compliant, RAG on your documents. No coding required.",
+      "keywords": "AI chatbot, AI customer service, chatbot website, chat widget, GDPR chatbot, AI chat widget",
+      "name": "AI Chatbot & Chat Widget for Websites",
+      "alt1": "AI customer service",
+      "alt2": "website chatbot",
+      "alt3": "GDPR chatbot",
+      "description": "Embeddable AI chatbot for websites. GDPR-compliant, RAG on your documents, white-label design, from {fromPrice}/month.",
+      "offer": "Monthly subscription, cancel anytime"
+    },
+    "app": {
+      "description": "The Synaplan app for iPhone and Android. Same account, same chats and documents — on the go.",
+      "keywords": "Synaplan app, iPhone, Android, App Store, Google Play, AI app"
+    },
+    "howTo": {
+      "name": "Set up Synaplan: AI chatbot in 3 steps",
+      "description": "How to set up Synaplan as an AI platform or chat widget for your website.",
+      "step1Name": "Create an account",
+      "step1Text": "Sign up at web.synaplan.com with a paid plan or an invitation code, or download the open-source version from GitHub and run it via Docker.",
+      "step2Name": "Connect an AI model",
+      "step2Text": "Choose your preferred AI model (OpenAI, Claude, Groq, Gemini, or local via Ollama) and connect it with your API key.",
+      "step3Name": "Embed the chat widget",
+      "step3Text": "Copy a one-line script tag and paste it into your website. The widget is ready immediately — no coding required."
+    },
+    "blog": {
+      "name": "Synaplan Blog — AI Insights & News",
+      "description": "Articles on AI strategy, multi-model routing, GDPR compliance and more from the Synaplan team.",
+      "feed": "News, releases and insights from the Synaplan team."
+    },
+    "pricing": {
+      "description": "Open-source AI platform for businesses — chat widget, RAG, multi-model routing, GDPR-compliant.",
+      "q1": "Is Synaplan really free?",
+      "a1": "The open-source version of Synaplan is completely free. You can download it from GitHub and run it on your own infrastructure. The managed chat widget on web.synaplan.com starts at {fromPrice}/month.",
+      "q2": "How much does the chat widget cost?",
+      "a2": "The Synaplan chat widget for websites starts at {fromPrice}/month. The price includes hosting, updates and support. Model usage beyond what the seat includes is billed separately. Cancel anytime.",
+      "q3": "Is there a free trial?",
+      "a3": "The open-source version is free to self-host. On web.synaplan.com you sign up with a paid plan. Friends and partners can ask for an invitation code to try the platform.",
+      "q4": "How much does the Enterprise solution cost?",
+      "a4": "The price for an Enterprise installation (on-premise on your own infrastructure) is individual and depends on company size, requirements and desired plugins. Contact us for a quote.",
+      "q5": "What payment methods are accepted?",
+      "a5": "For platform plans we accept credit card and SEPA direct debit. Enterprise customers can pay by invoice."
+    },
+    "keywords": {
+      "auditLogs": "AI compliance, AI audit logs, GDPR AI, ki compliance, ai logging",
+      "multiModel": "AI gateway, LLM proxy, OpenAI alternative, multi-model routing, Ollama, self-hosted AI",
+      "documents": "AI document generation, AI Word document, AI Excel, AI PowerPoint, save document to Nextcloud, AI reports",
+      "memories": "AI memories, RAG, retrieval augmented generation, vector search, Qdrant, document AI"
+    },
+    "ogBadge": "GDPR-Compliant"
+  }
+}
