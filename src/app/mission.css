@@ -272,6 +272,7 @@
     margin-bottom: 1.25rem;
   }
   .mc-section-num {
+    white-space: nowrap;
     font-family: var(--mc-mono);
     font-size: 0.875rem;
     font-weight: 700;
@@ -448,6 +449,37 @@
     background: #ffffff;
   }
 
+  /* Phones: long labels wrap instead of running off the screen. */
+  @media (max-width: 639px) {
+    .mc-btn,
+    .mc-chip {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .mc-btn {
+      padding-inline: 1rem;
+      font-size: 0.9375rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+    .mc-card-tight {
+      padding: 1rem 0.6rem;
+    }
+    .mc-card-tight .mc-label {
+      hyphens: auto;
+    }
+  }
+  .mc-install-url {
+    overflow-wrap: anywhere;
+  }
+
+  /* Grid items may shrink below their longest unbreakable line (code, chips). */
+  .mc-wrap.grid > *,
+  .grid > .mc-reveal {
+    min-width: 0;
+  }
+
   /* ─── Links ─────────────────────────────────────────────────────────────── */
 
   .mc-link {
@@ -568,6 +600,79 @@
     outline-offset: 1px;
   }
 
+  /* Language menu in the header, language list in the drawer */
+  .mc-lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--mc-line-strong);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--mc-text);
+    font-family: var(--mc-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+  .mc-lang-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 10;
+    min-width: 11rem;
+    padding: 0.4rem;
+    background: var(--mc-paper);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius);
+    box-shadow: 0 16px 36px -10px rgb(17 17 17 / 18%);
+  }
+  .mc-lang-menu a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--mc-radius-sm);
+    color: var(--mc-text);
+    text-decoration: none;
+  }
+  .mc-lang-menu a:is(:hover, :focus-visible) {
+    background: var(--color-page-tint);
+  }
+  .mc-lang-menu a[aria-current] {
+    font-weight: 700;
+  }
+  .mc-lang-menu a[aria-current]::before {
+    content: "● ";
+    color: var(--mc-green);
+    font-size: 0.7rem;
+    vertical-align: 0.1em;
+  }
+  .mc-lang-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .mc-lang-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--mc-line-strong);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--mc-text);
+    text-decoration: none;
+  }
+  .mc-lang-list a[aria-current] {
+    background: #111111;
+    color: #f4f4f4;
+  }
+  :is(.mc-lang-toggle, .mc-lang-menu a, .mc-lang-list a):focus-visible {
+    outline: 2px solid var(--mc-cyan);
+    outline-offset: 1px;
+  }
+
   /* ─── Reveal on scroll ──────────────────────────────────────────────────── */
 
   .mc-reveal {
@@ -594,7 +699,7 @@
 
   .mc-console-row {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 7.25rem 1fr;
     gap: 0.75rem;
     padding: 0.22rem 0;
   }

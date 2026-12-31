@@ -41,7 +41,7 @@ export function ChatWidgetHubLanding() {
       <section className="relative overflow-hidden border-b border-[rgb(196_197_215/0.2)] pb-16 pt-6 sm:pb-24 sm:pt-8">
         <FloatingOrbs />
         <div className="container-wide section-padding relative z-10">
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
               <Badge
                 variant="secondary"
