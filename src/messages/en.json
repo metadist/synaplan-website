@@ -315,7 +315,7 @@
     "trustedBy": "Trusted by innovative companies",
     "scrollDown": "Scroll to the next section",
     "tryChatCta": "Try a quick AI chat on this page — no login",
-    "selfHostCta": "Run it yourself in three minutes",
+    "selfHostCta": "Run it yourself in about ten minutes",
     "demoDocsCta": "How the Synaplan Demo works"
   },
   "channels": {
@@ -487,7 +487,7 @@
     },
     "widget": {
       "title": "Chat Widget",
-      "description": "Integrate a KI chatbot into your website in minutes. GDPR-compliant, part of every platform seat."
+      "description": "Integrate an AI chatbot into your website in minutes. GDPR-compliant, part of every platform seat."
     }
   },
   "memoriesSection": {
@@ -1554,7 +1554,7 @@
     "f2Title": "REST API",
     "f2Desc": "Every function exposed as an API endpoint. Build your own UI, automate workflows, or integrate Synaplan into existing tools — documented at docs.synaplan.com.",
     "f3Title": "Plugin system",
-    "f3Desc": "Extend Synaplan with purpose-built plugins for OpenCloud, WordPress, marketing, and more. Or publish your own under the metadist organisation.",
+    "f3Desc": "Extend Synaplan with purpose-built plugins for OpenCloud, WordPress, marketing, and more. Or write your own.",
     "f4Title": "Docker & self-hosting",
     "f4Desc": "Start locally with `make up`. The standard install is about 4 GB and uses a cloud model. Local AI is an optional profile.",
     "f5Title": "Multi-model routing",
@@ -1601,7 +1601,7 @@
     "plugin7Desc": "The same RAG pipeline for the OpenCloud / ownCloud Infinite Scale (oCIS) ecosystem — Spaces-aware document indexing with automatic sync.",
     "plugin7Tag": "Cloud · oCIS",
     "plugin8Name": "ownCloud.online integration",
-    "plugin8Desc": "AI summarize, translate, knowledge base, and research chat inside BW-Tech ownCloud.online — use the full brand name ownCloud.online (not “ownCloud” alone).",
+    "plugin8Desc": "AI summarize, translate, knowledge base, and research chat inside BW-Tech ownCloud.online.",
     "plugin8Tag": "Cloud · ownCloud.online",
     "sectionCtaTitle": "Build your own plugin",
     "sectionCtaBody": "All plugins follow the same open architecture. Fork any existing plugin or start from scratch — the Synaplan API and documentation are publicly available.",
@@ -2656,7 +2656,7 @@
         },
         {
           "q": "What are Synaplan plugins?",
-          "a": "Plugins are company-specific AI extensions that connect Synaplan to your existing business processes. Examples include SortX (AI-powered file management), marketing automation, and document workflows. You can use existing plugins or commission a custom plugin tailored to your company."
+          "a": "Plugins are company-specific AI extensions that connect Synaplan to your existing business processes. Examples include Synasort (AI-powered file management), marketing automation, and document workflows. You can use existing plugins or commission a custom plugin tailored to your company."
         },
         {
           "q": "Which industries and company sizes is Synaplan suited for?",
@@ -2672,7 +2672,7 @@
       "title": "Ready to start?",
       "engineerTitle": "Ready for launch?",
       "text": "Try the chat without an account. The same answer from your own documents, on your website, by email, on WhatsApp and Telegram.",
-      "engineerText": "Start the open-source AI platform in two minutes, or self-host it with Docker on yours. Chatbot, agents, RAG — your infrastructure, your rules.",
+      "engineerText": "Start the open-source AI platform in about ten minutes, or self-host it with Docker on your own server. Chatbot, agents, RAG — your infrastructure, your rules.",
       "marketingPrimary": "Try the chat",
       "marketingSecondary": "Talk to us",
       "primary": "Start on web.synaplan.com",
@@ -3124,7 +3124,7 @@
         "pipelineLabel": "Agent pipeline"
       },
       "source": {
-        "eyebrow": "QUELLCODE",
+        "eyebrow": "SOURCE CODE",
         "title": "The source code is public.",
         "lead": "You can read it, install it, and run it yourself. The licence is Apache-2.0, so there is no fee for the program.",
         "reposTitle": "Repositories",

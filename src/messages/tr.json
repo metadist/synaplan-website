@@ -315,7 +315,7 @@
     "trustedBy": "Yenilikçi şirketler bize güveniyor",
     "scrollDown": "Sonraki bölüme kaydırın",
     "tryChatCta": "Bu sayfada yapay zekâyla kısaca sohbet edin — giriş gerekmez",
-    "selfHostCta": "Üç dakikada kendiniz çalıştırın",
+    "selfHostCta": "Yaklaşık on dakikada kendiniz çalıştırın",
     "demoDocsCta": "Synaplan demosu nasıl çalışır"
   },
   "channels": {
@@ -1554,7 +1554,7 @@
     "f2Title": "REST API",
     "f2Desc": "Her işlev bir API uç noktası olarak sunulur. Kendi arayüzünüzü geliştirin, iş akışlarını otomatikleştirin veya Synaplan’ı mevcut araçlara entegre edin — belgeleri docs.synaplan.com’da.",
     "f3Title": "Eklenti sistemi",
-    "f3Desc": "Synaplan’ı OpenCloud, WordPress, pazarlama ve daha fazlası için özel geliştirilmiş eklentilerle genişletin. Ya da kendi eklentinizi metadist organizasyonu altında yayımlayın.",
+    "f3Desc": "Synaplan’ı OpenCloud, WordPress, pazarlama ve daha fazlası için özel geliştirilmiş eklentilerle genişletin. Ya da kendi eklentinizi yazın.",
     "f4Title": "Docker ve kendi sunucunuz",
     "f4Desc": "`make up` ile yerel olarak başlatın. Standart kurulum yaklaşık 4 GB’tır ve bir bulut modeli kullanır. Yerel yapay zekâ isteğe bağlı bir profildir.",
     "f5Title": "Çoklu model yönlendirme",
@@ -2656,7 +2656,7 @@
         },
         {
           "q": "Synaplan eklentileri nedir?",
-          "a": "Eklentiler, Synaplan’ı mevcut iş süreçlerinize bağlayan, şirkete özel yapay zekâ uzantılarıdır. Örnekler arasında SortX (yapay zekâ destekli dosya yönetimi), pazarlama otomasyonu ve belge iş akışları vardır. Mevcut eklentileri kullanabilir veya şirketinize özel bir eklenti yaptırabilirsiniz."
+          "a": "Eklentiler, Synaplan’ı mevcut iş süreçlerinize bağlayan, şirkete özel yapay zekâ uzantılarıdır. Örnekler arasında Synasort (yapay zekâ destekli dosya yönetimi), pazarlama otomasyonu ve belge iş akışları vardır. Mevcut eklentileri kullanabilir veya şirketinize özel bir eklenti yaptırabilirsiniz."
         },
         {
           "q": "Synaplan hangi sektörler ve şirket büyüklükleri için uygun?",
@@ -2672,7 +2672,7 @@
       "title": "Başlamaya hazır mısınız?",
       "engineerTitle": "Kalkışa hazır mısınız?",
       "text": "Sohbeti hesap açmadan deneyin. Kendi belgelerinizden aynı yanıt; web sitenizde, e-postada, WhatsApp ve Telegram’da.",
-      "engineerText": "Açık kaynak yapay zekâ platformunu iki dakikada başlatın veya Docker ile kendi sunucunuzda barındırın. Sohbet botu, ajanlar, RAG — sizin altyapınız, sizin kurallarınız.",
+      "engineerText": "Açık kaynak yapay zekâ platformunu yaklaşık on dakikada başlatın veya Docker ile kendi sunucunuzda barındırın. Sohbet botu, ajanlar, RAG — sizin altyapınız, sizin kurallarınız.",
       "marketingPrimary": "Sohbeti deneyin",
       "marketingSecondary": "Bizimle konuşun",
       "primary": "web.synaplan.com’da başlayın",
