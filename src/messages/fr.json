@@ -315,7 +315,7 @@
     "trustedBy": "Des entreprises innovantes nous font confiance",
     "scrollDown": "Aller à la section suivante",
     "tryChatCta": "Essayez le chat IA sur cette page — sans connexion",
-    "selfHostCta": "Lancez-le vous-même en trois minutes",
+    "selfHostCta": "Lancez-le vous-même en dix minutes environ",
     "demoDocsCta": "Comment fonctionne la démo Synaplan"
   },
   "channels": {
@@ -1554,7 +1554,7 @@
     "f2Title": "API REST",
     "f2Desc": "Chaque fonction est accessible via l’API. Créez votre propre interface, automatisez des processus ou intégrez Synaplan à vos outils existants — documentation sur docs.synaplan.com.",
     "f3Title": "Système de plugins",
-    "f3Desc": "Étendez Synaplan avec des plugins spécialisés pour OpenCloud, WordPress, le marketing et plus encore. Ou publiez les vôtres au sein de l’organisation metadist.",
+    "f3Desc": "Étendez Synaplan avec des plugins spécialisés pour OpenCloud, WordPress, le marketing et plus encore. Ou écrivez les vôtres.",
     "f4Title": "Docker et auto-hébergement",
     "f4Desc": "Démarrez en local avec `make up`. L’installation standard pèse environ 4 Go et utilise un modèle cloud. L’IA locale est un profil facultatif.",
     "f5Title": "Routage multi-modèles",
@@ -2656,7 +2656,7 @@
         },
         {
           "q": "Que sont les plugins Synaplan ?",
-          "a": "Les plugins sont des extensions d’IA propres à une entreprise, qui relient Synaplan à vos processus métier existants. Par exemple : SortX (gestion de fichiers assistée par l’IA), l’automatisation du marketing et les flux documentaires. Vous pouvez utiliser des plugins existants ou commander un plugin sur mesure pour votre entreprise."
+          "a": "Les plugins sont des extensions d’IA propres à une entreprise, qui relient Synaplan à vos processus métier existants. Par exemple : Synasort (gestion de fichiers assistée par l’IA), l’automatisation du marketing et les flux documentaires. Vous pouvez utiliser des plugins existants ou commander un plugin sur mesure pour votre entreprise."
         },
         {
           "q": "À quels secteurs et tailles d’entreprise Synaplan convient-il ?",
@@ -2672,7 +2672,7 @@
       "title": "Prêt à commencer ?",
       "engineerTitle": "Prêt pour le lancement ?",
       "text": "Essayez le chat sans compte. La même réponse à partir de vos propres documents, sur votre site web, par e-mail, sur WhatsApp et Telegram.",
-      "engineerText": "Lancez la plateforme d’IA open source en deux minutes, ou hébergez-la sur votre infrastructure avec Docker. Chatbot, agents, RAG — votre infrastructure, vos règles.",
+      "engineerText": "Lancez la plateforme d’IA open source en dix minutes environ, ou hébergez-la sur votre infrastructure avec Docker. Chatbot, agents, RAG — votre infrastructure, vos règles.",
       "marketingPrimary": "Essayer le chat",
       "marketingSecondary": "Nous parler",
       "primary": "Démarrer sur web.synaplan.com",

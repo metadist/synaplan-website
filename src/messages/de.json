@@ -82,7 +82,7 @@
     "limitTitle": "Das war’s für diese Demo",
     "limitBody": "Weiter geht’s auf web.synaplan.com mit einem kostenpflichtigen Tarif oder einem Einladungscode. Den schicken wir Freunden und Partnern auf Anfrage, wenn sie die Plattform testen wollen.",
     "unavailableTitle": "Demo gerade nicht erreichbar",
-    "unavailableBody": "Bitte öffne die volle Synaplan-App unter web.synaplan.com — dort chatten mit denselben Modellen und deinem Workspace.",
+    "unavailableBody": "Bitte öffne die volle Synaplan-App unter web.synaplan.com — dort kannst du mit denselben Modellen und deinem Workspace chatten.",
     "ctaWeb": "web.synaplan.com öffnen",
     "ctaRegister": "Registrieren",
     "backHome": "Zur Startseite",
@@ -315,7 +315,7 @@
     "trustedBy": "Vertraut von innovativen Unternehmen",
     "scrollDown": "Zur nächsten Sektion scrollen",
     "tryChatCta": "Kurz den KI-Chat auf dieser Seite ausprobieren — ohne Login",
-    "selfHostCta": "In drei Minuten selbst starten",
+    "selfHostCta": "In etwa zehn Minuten selbst starten",
     "demoDocsCta": "So funktioniert die Synaplan-Demo"
   },
   "channels": {
@@ -746,7 +746,7 @@
     "faq4Q": "Was, wenn PRO nicht mehr reicht?",
     "faq4A": "Für hohe Volumina oder regulierte Umgebungen gibt es Enterprise-Vereinbarungen: individuelle SLAs, Onboarding und Kapazitätsplanung. Sprechen Sie uns an.",
     "faq5Q": "Was kostet die Enterprise-Installation?",
-    "faq5A": "Der Preis richtet sich nach Infrastruktur, gewuenschten Integrationen und individuellem Supportbedarf. Nehmen Sie Kontakt auf - wir erstellen Ihnen ein masgeschneidertes Angebot.",
+    "faq5A": "Der Preis richtet sich nach Infrastruktur, gewünschten Integrationen und individuellem Supportbedarf. Nehmen Sie Kontakt auf - wir erstellen Ihnen ein maßgeschneidertes Angebot.",
     "pageFootnote": "Preise sind Richtwerte für neue Abos und können sich ändern. Der Funktionsumfang entwickelt sich weiter — maßgeblich ist die Abrechnung in der App."
   },
   "faq": {
@@ -1020,7 +1020,7 @@
         "user1": "Habt ihr Dichtung XY für Modell Z?",
         "bot2": "Laut Teile-PDF: abholbar; Lieferung in 24–48 h innerhalb Ihres Einsatzgebiets.",
         "user2": "Was kostet ein Standard-Einsatz?",
-        "bot3": "Anfahrt ab 89 € zzgl. Material — wie auf /preise; ich erfinke keine Zahlen außerhalb Ihrer Quellen.",
+        "bot3": "Anfahrt ab 89 € zzgl. Material — wie auf /preise; ich erfinde keine Zahlen außerhalb Ihrer Quellen.",
         "user3": "Schick mir den Link zur Garantie-PDF."
       },
       "hospitality": {
@@ -1421,7 +1421,7 @@
     "deleteTitle": "Konto löschen",
     "deleteLead": "Sie können Ihr Synaplan-Konto selbst in der App löschen, ohne uns zu fragen.",
     "deletePathLabel": "In der App",
-    "deletePath": "Einstellungen > Danger Zone > Konto löschen",
+    "deletePath": "Einstellungen > Gefahrenzone > Account löschen",
     "deleteBody": "Die Löschung ist endgültig. Es gibt kein Zurück, und wir können die Daten danach nicht wiederherstellen.",
     "deleteRemovesTitle": "Was gelöscht wird",
     "deleteRemoves1": "Ihre Chats und deren Verlauf",
@@ -1554,7 +1554,7 @@
     "f2Title": "REST API",
     "f2Desc": "Jede Funktion als API-Endpunkt. Eigene Oberfläche bauen, Workflows automatisieren oder Synaplan in bestehende Tools integrieren — dokumentiert auf docs.synaplan.com.",
     "f3Title": "Plugin-System",
-    "f3Desc": "Erweitern Sie Synaplan mit Plugins für OpenCloud, WordPress, Marketing und mehr. Oder veröffentlichen Sie eigene Plugins und nehmen Sie sie in die Liste der Synaplan-Plugins auf.",
+    "f3Desc": "Erweitern Sie Synaplan mit Plugins für OpenCloud, WordPress, Marketing und mehr. Oder schreiben Sie eigene Plugins.",
     "f4Title": "Docker & Self-Hosting",
     "f4Desc": "Lokal starten mit `make up`. Die Standardinstallation braucht etwa 4 GB und nutzt ein Cloud-Modell. Lokale KI ist ein optionales Profil.",
     "f5Title": "Multi-Model-Routing",
@@ -1576,7 +1576,7 @@
     "breadcrumbHome": "Startseite",
     "breadcrumbPlugins": "Plugins",
     "heroTitle": "Synaplan für Ihre Workflows erweitern",
-    "heroLead": "Plugins sind Open-Source-Erweiterungen, die Synaplands KI-Funktionen direkt in die Tools und Prozesse Ihres Teams bringen — vom Posteingang über Ihre Dokumente bis zu Marketing und Ihrer eigenen Cloud-Plattform.",
+    "heroLead": "Plugins sind Open-Source-Erweiterungen, die Synaplans KI-Funktionen direkt in die Tools und Prozesse Ihres Teams bringen — vom Posteingang über Ihre Dokumente bis zu Marketing und Ihrer eigenen Cloud-Plattform.",
     "sectionWhatTitle": "Was sind Synaplan-Plugins?",
     "sectionWhatBody": "Jedes Plugin verbindet Synaplan mit einem bestimmten Tool oder Anwendungsfall. Sie werden als separate Open-Source-Repositories unter der metadist-Organisation gepflegt, sodass Ihr Team sie prüfen, forken und anpassen kann. Alle Plugins nutzen dasselbe Model-Routing, die gleiche RAG-Pipeline und die DSGVO-konforme Architektur wie die Kernplattform.",
     "plugin1Name": "Synaads — KI-Marketingkampagnen",
@@ -1601,14 +1601,14 @@
     "plugin7Desc": "Dieselbe RAG-Pipeline für das OpenCloud-/ownCloud-Infinite-Scale-(oCIS)-Ökosystem — Spaces-bewusste Dokumentenindizierung mit automatischer Synchronisierung.",
     "plugin7Tag": "Cloud · oCIS",
     "plugin8Name": "ownCloud.online-Integration",
-    "plugin8Desc": "KI-Zusammenfassung, Übersetzung, Wissensdatenbank und Research-Chat in BW-Tech ownCloud.online — immer den vollen Markennamen ownCloud.online verwenden (nicht nur „ownCloud“).",
+    "plugin8Desc": "KI-Zusammenfassung, Übersetzung, Wissensdatenbank und Research-Chat in BW-Tech ownCloud.online.",
     "plugin8Tag": "Cloud · ownCloud.online",
     "sectionCtaTitle": "Eigenes Plugin entwickeln",
     "sectionCtaBody": "Alle Plugins folgen derselben offenen Architektur. Forken Sie ein bestehendes Plugin oder starten Sie von Grund auf — die Synaplan-API und Dokumentation sind öffentlich zugänglich.",
     "ctaPrimary": "Alle Plugins auf GitHub ansehen",
     "ctaSecondary": "Dokumentation lesen",
     "commissionTitle": "Brauchen Sie ein eigenes Plugin für Ihr Unternehmen?",
-    "commissionBody": "Wir entwickeln maßgeschneiderte Plugins, die Synaplands KI mit Ihren bestehenden Tools, Prozessen und Datenquellen verbinden — vollständig quelloffen und auf Ihre Branche zugeschnitten.",
+    "commissionBody": "Wir entwickeln maßgeschneiderte Plugins, die Synaplans KI mit Ihren bestehenden Tools, Prozessen und Datenquellen verbinden — vollständig quelloffen und auf Ihre Branche zugeschnitten.",
     "commissionCta": "Jetzt anfragen",
     "commissionFeature1": "Individuelle Integrationen für Ihre bestehenden Tools",
     "commissionFeature2": "Als Open Source geliefert — Sie besitzen den Code",
@@ -2656,7 +2656,7 @@
         },
         {
           "q": "Was sind Synaplan-Plugins?",
-          "a": "Plugins sind unternehmensspezifische KI-Erweiterungen, die Synaplan mit Ihren bestehenden Geschäftsprozessen verbinden. Beispiele sind SortX (KI-gestütztes Dateimanagement), Marketing-Automatisierung und Dokumenten-Workflows. Sie können vorhandene Plugins nutzen oder ein maßgeschneidertes Plugin in Auftrag geben."
+          "a": "Plugins sind unternehmensspezifische KI-Erweiterungen, die Synaplan mit Ihren bestehenden Geschäftsprozessen verbinden. Beispiele sind Synasort (KI-gestütztes Dateimanagement), Marketing-Automatisierung und Dokumenten-Workflows. Sie können vorhandene Plugins nutzen oder ein maßgeschneidertes Plugin in Auftrag geben."
         },
         {
           "q": "Für welche Branchen und Unternehmensgrößen eignet sich Synaplan?",
@@ -2672,7 +2672,7 @@
       "title": "Bereit zum Start?",
       "engineerTitle": "Bereit zum Start?",
       "text": "Probieren Sie den Chat ohne Anmeldung. Dieselbe Antwort aus Ihren Unterlagen, auf der Website, in der Mail, auf WhatsApp und Telegram.",
-      "engineerText": "Die Open-Source-KI-Plattform in zwei Minuten starten — oder self-hosten mit Docker auf Ihrer. Chatbot, Agenten, RAG — Ihre Infrastruktur, Ihre Regeln.",
+      "engineerText": "Die Open-Source-KI-Plattform in etwa zehn Minuten starten — oder self-hosten mit Docker auf Ihrem eigenen Server. Chatbot, Agenten, RAG — Ihre Infrastruktur, Ihre Regeln.",
       "marketingPrimary": "Chat ausprobieren",
       "marketingSecondary": "Mit uns sprechen",
       "primary": "Auf web.synaplan.com starten",

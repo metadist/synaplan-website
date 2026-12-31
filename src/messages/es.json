@@ -315,7 +315,7 @@
     "trustedBy": "Empresas innovadoras confían en nosotros",
     "scrollDown": "Ir a la siguiente sección",
     "tryChatCta": "Pruebe un breve chat de IA en esta página, sin iniciar sesión",
-    "selfHostCta": "Póngalo en marcha usted mismo en tres minutos",
+    "selfHostCta": "Póngalo en marcha usted mismo en unos diez minutos",
     "demoDocsCta": "Cómo funciona la demo de Synaplan"
   },
   "channels": {
@@ -1554,7 +1554,7 @@
     "f2Title": "API REST",
     "f2Desc": "Cada función disponible como endpoint de la API. Cree su propia interfaz, automatice flujos de trabajo o integre Synaplan en herramientas existentes, con documentación en docs.synaplan.com.",
     "f3Title": "Sistema de plugins",
-    "f3Desc": "Amplíe Synaplan con plugins específicos para OpenCloud, WordPress, marketing y más. O publique los suyos en la organización metadist.",
+    "f3Desc": "Amplíe Synaplan con plugins específicos para OpenCloud, WordPress, marketing y más. O escriba los suyos.",
     "f4Title": "Docker y autoalojamiento",
     "f4Desc": "Inícielo en local con `make up`. La instalación estándar ocupa unos 4 GB y usa un modelo en la nube. La IA local es un perfil opcional.",
     "f5Title": "Enrutamiento multimodelo",
@@ -2656,7 +2656,7 @@
         },
         {
           "q": "¿Qué son los plugins de Synaplan?",
-          "a": "Los plugins son extensiones de IA específicas para cada empresa que conectan Synaplan con sus procesos de negocio. Algunos ejemplos son SortX (gestión de archivos con IA), automatización del marketing y flujos de documentos. Puede utilizar plugins existentes o encargar uno a medida para su empresa."
+          "a": "Los plugins son extensiones de IA específicas para cada empresa que conectan Synaplan con sus procesos de negocio. Algunos ejemplos son Synasort (gestión de archivos con IA), automatización del marketing y flujos de documentos. Puede utilizar plugins existentes o encargar uno a medida para su empresa."
         },
         {
           "q": "¿Para qué sectores y tamaños de empresa es adecuado Synaplan?",
@@ -2672,7 +2672,7 @@
       "title": "¿Listo para empezar?",
       "engineerTitle": "¿Listo para el lanzamiento?",
       "text": "Pruebe el chat sin cuenta. La misma respuesta a partir de sus documentos, en su sitio web, por correo, en WhatsApp y Telegram.",
-      "engineerText": "Inicie la plataforma de IA open source en dos minutos o autoalójela con Docker en su infraestructura. Chatbot, agentes, RAG: su infraestructura, sus reglas.",
+      "engineerText": "Inicie la plataforma de IA open source en unos diez minutos o autoalójela con Docker en su infraestructura. Chatbot, agentes, RAG: su infraestructura, sus reglas.",
       "marketingPrimary": "Probar el chat",
       "marketingSecondary": "Hable con nosotros",
       "primary": "Empezar en web.synaplan.com",
