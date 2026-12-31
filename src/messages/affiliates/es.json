@@ -1,14 +1,14 @@
 {
   "affiliates": {
     "metaTitle": "Programa de afiliados: {percent} mientras sus clientes paguen",
-    "metaDescription": "Recomiende Synaplan y gane {percent} de cada pago de plaza de los clientes que aporte, mientras sigan siendo clientes. Seguimiento y pagos a través de Dub.",
+    "metaDescription": "Recomiende Synaplan y gane el {percent} de cada pago de plaza de los clientes que aporte, mientras sigan siendo clientes. Seguimiento y pagos a través de Dub.",
     "breadcrumbHome": "Inicio",
     "breadcrumb": "Programa de afiliados",
     "hero": {
       "eyebrow": "Programa de afiliados",
-      "title": "Recomiende Synaplan. Gane {percent} de cada pago, mientras el cliente pague.",
-      "lead": "Por cada cliente que aporte, recibe {percent} de lo que paga por su plaza, cada mes, mientras siga siendo cliente. Dub hace el seguimiento de su enlace y le paga. Participar es gratis y revisamos cada solicitud.",
-      "apply": "Solicitarlo en Dub",
+      "title": "Recomiende Synaplan. Gane el {percent} de cada pago, mientras el cliente pague.",
+      "lead": "Por cada cliente que aporte, recibe el {percent} de lo que paga por su plaza, cada mes, mientras siga siendo cliente. Dub hace el seguimiento de su enlace y le paga. Participar es gratis y revisamos cada solicitud.",
+      "apply": "Enviar solicitud en Dub",
       "terms": "Leer antes las condiciones"
     },
     "example": {
@@ -27,7 +27,7 @@
     },
     "steps": {
       "title": "Cómo funciona",
-      "heading": "De su enlace a su pago",
+      "heading": "De su enlace al cobro",
       "items": [
         {
           "title": "Solicitar",
@@ -135,8 +135,8 @@
     },
     "cta": {
       "title": "¿Listo para recomendar Synaplan?",
-      "text": "Preséntese en Dub. ¿Tiene preguntas antes? Escriba a info@metadist.de.",
-      "apply": "Solicitarlo en Dub",
+      "text": "Envíe su solicitud en Dub. ¿Tiene preguntas antes? Escriba a info@metadist.de.",
+      "apply": "Enviar solicitud en Dub",
       "program": "Ver el programa en Dub"
     }
   }

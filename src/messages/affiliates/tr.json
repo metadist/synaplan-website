@@ -83,7 +83,7 @@
           "text": "Synaplan hem OpenAI hem Anthropic API’sini konuşur; OpenAI SDK, Claude Code ve Cursor onunla çalışır."
         }
       ],
-      "source": "Kaynak kodunu GitHub’da okuyun",
+      "source": "Kaynak kodunu GITHUB’da okuyun",
       "appStore": "App Store",
       "playStore": "Google Play"
     },
@@ -130,7 +130,7 @@
         }
       ],
       "honest": "Bilmeniz iyi olur: Uygulama bir önizlemedir. Henüz imzalı bir yükleyici yok; bu nedenle kopyanızı kendiniz derler ve imzalarsınız. synaplan.com üzerinde ücretli bir koltukla çalışır.",
-      "repo": "GitHub’da Synaplan Desktop",
+      "repo": "GITHUB’da Synaplan Desktop",
       "build": "Nasıl derlenir"
     },
     "cta": {

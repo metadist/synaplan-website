@@ -50,7 +50,7 @@
   },
   "tryChat": {
     "metaTitle": "Essayer le chat IA Synaplan gratuitement — Sans connexion",
-    "metaDescription": "Discutez avec l’IA de Synaplan dans votre navigateur — sans compte ni installation. Testez multi-modèles, RAG et plus. Espace complet : formule payante ou code d’invitation.",
+    "metaDescription": "Discutez avec l’IA de Synaplan dans votre navigateur — sans compte ni installation. Testez le multi-modèles, le RAG et plus. Espace complet : formule payante ou code d’invitation.",
     "badge": "Démo en direct",
     "heroEyebrow": "Aperçu en direct",
     "heroDisplay": "Démo en direct",
@@ -341,7 +341,7 @@
     "title": "Deux apps mobiles. La même IA. Vos connaissances.",
     "subtitle": "Synaplan est disponible sur iOS et Android — discutez avec les meilleurs modèles et vos propres documents, depuis le serveur Synaplan de votre choix.",
     "point1": "Discutez avec vos documents et obtenez des réponses avec leurs sources.",
-    "point2": "Saisie vocale, génération d’images et mode sombre — prêts en déplacement.",
+    "point2": "Saisie vocale, génération d’images et mode sombre — à portée de main en déplacement.",
     "point3": "Connectez-vous à synaplan.com ou à votre propre serveur auto-hébergé.",
     "imageAlt": "App Android Synaplan sur Google Play, avec des captures d’écran du chat, des connaissances et des canaux",
     "appStoreEyebrow": "Télécharger dans l’",
@@ -395,7 +395,7 @@
     "steps": [
       {
         "title": "Un client écrit sur WhatsApp",
-        "detail": "Un prospect demande une offre."
+        "detail": "Un prospect demande un devis."
       },
       {
         "title": "Synaplan le reçoit",
@@ -802,7 +802,7 @@
     "platform": "Plateforme",
     "resources": "Ressources",
     "company": "Entreprise",
-    "legal": "Mentions",
+    "legal": "Informations légales",
     "docs": "Documentation",
     "github": "Dépôt GitHub",
     "discord": "Discord",
@@ -858,7 +858,7 @@
       "faq4A": "Consultez la documentation sur l’extrait de code et le plugin WordPress, ou testez-le directement via WhatsApp avec vos responsables informatiques et marketing.",
       "bottomCtaTitle": "Prêt à l’essayer sur votre site ?",
       "bottomCtaLead": "Inscrivez-vous avec une formule payante ou un code d’invitation, ou testez-le via WhatsApp pour faire le point sur la sécurité et l’image de marque.",
-      "landingHeroBadge": "IA pour site web · Prête pour les leads",
+      "landingHeroBadge": "IA pour site web · Conçue pour générer des prospects",
       "landingStatsTitle": "Des expériences rapides, une gouvernance sérieuse",
       "landingStatsSubtitle": "En accord avec nos objectifs de SEO technique : interface réactive, décalages de mise en page minimes et traitement des données adapté à l’UE.",
       "stat1Value": "< 2,5 s",
@@ -916,7 +916,7 @@
       "demoCaption": "Démo sectorielle — messages scénarisés pour l’artisanat.",
       "painSectionTitle": "Cela vous parle ?",
       "pain1Title": "Le téléphone sature dès 7 h 01",
-      "pain1Desc": "Les questions répétées sur la zone d’intervention et les horaires épuisent vos capacités — automatisez la première réponse avec des réponses fondées.",
+      "pain1Desc": "Les questions répétées sur la zone d’intervention et les horaires épuisent vos capacités — automatisez la première réponse à partir de vos propres contenus.",
       "pain2Title": "Des PDF que personne ne lit",
       "pain2Desc": "Les caractéristiques se cachent dans les manuels — le widget affiche le bon paragraphe au lieu de « voir notre site web ».",
       "pain3Title": "L’inquiétude hors horaires",
@@ -1020,7 +1020,7 @@
         "user1": "Avez-vous le joint de taille XY pour le modèle Z ?",
         "bot2": "D’après votre PDF de pièces : disponible au retrait ; livraison sous 24–48 h dans votre zone d’intervention.",
         "user2": "Combien coûte une intervention standard ?",
-        "bot3": "Déplacement dès 89 € + matériel — les détails correspondent à votre page /pricing ; je n’invente jamais de chiffres en dehors de celle-ci.",
+        "bot3": "Déplacement dès 89 € + fournitures — les détails correspondent à votre page /pricing ; je n’invente jamais de chiffres en dehors de celle-ci.",
         "user3": "Envoyez-moi le lien vers le PDF de garantie, s’il vous plaît."
       },
       "hospitality": {
@@ -1090,7 +1090,7 @@
     "s4Provider": "Calendly, LLC, 271 17th St NW, Ste 1000, Atlanta, GA 30363, États-Unis",
     "s4Purpose": "Planification de démonstrations du produit",
     "s4Legal": "Art. 6, par. 1, point a) du RGPD (consentement par l’utilisation active du formulaire de réservation)",
-    "s4Transfer": "Calendly traite des données sur des serveurs situés aux États-Unis. Calendly est certifié au titre du cadre de protection des données UE–États-Unis (Data Privacy Framework, DPF).",
+    "s4Transfer": "Calendly traite également des données sur des serveurs situés aux États-Unis. Calendly est certifié au titre du cadre de protection des données UE–États-Unis (Data Privacy Framework, DPF).",
     "s4More": "https://calendly.com/legal/privacy-notice",
     "s5Title": "5. Hébergement par Hetzner",
     "s5Body": "Ce site web est hébergé sur des serveurs exploités par Hetzner Online GmbH. L’hébergeur traite pour notre compte les données collectées lors de votre visite sur le site web.",
@@ -1200,14 +1200,14 @@
         "title": "Open source et licence Apache 2.0",
         "body": [
           "Synaplan est un logiciel open source. Son code source est publié sur GitHub et distribué sous la licence Apache, version 2.0. Vous êtes libre de consulter, d’exécuter, de modifier et d’héberger vous-même le logiciel dans le cadre de cette licence.",
-          "Comme le prévoit la licence Apache 2.0, le logiciel est fourni « EN L’ÉTAT » (« AS IS »), sans garantie d’aucune sorte, expresse ou implicite. Si vous hébergez vous-même Synaplan, vous le faites sous votre propre responsabilité et êtes l’exploitant de votre propre instance. Les présentes Conditions régissent uniquement votre utilisation du service hébergé et des apps officielles exploités par metadist."
+          "Comme le prévoit la licence Apache 2.0, le logiciel est fourni « EN L’ÉTAT » (« AS IS »), SANS GARANTIE NI CONDITION D’AUCUNE SORTE, expresse ou implicite. Si vous hébergez vous-même Synaplan, vous le faites sous votre propre responsabilité et êtes l’exploitant de votre propre instance. Les présentes Conditions régissent uniquement votre utilisation du service hébergé et des apps officielles exploités par metadist."
         ]
       },
       {
         "title": "Votre compte et l’utilisation autorisée",
         "body": [
           "Vous êtes responsable de votre compte, de la conservation sécurisée de vos identifiants et de l’ensemble des requêtes, fichiers et autres contenus que vous transmettez (« Vos contenus »), ainsi que des résultats que vous générez à partir de ceux-ci.",
-          "Vous vous engagez à ne pas utiliser le Service pour créer, téléverser ou diffuser des contenus illicites, portant atteinte aux droits d’autrui, nuisibles, trompeurs, haineux, harcelants, relevant de l’exploitation sexuelle ou autrement répréhensibles, à ne pas contourner les filtres de sécurité et à ne pas utiliser le Service pour nuire à autrui ou enfreindre le droit applicable.",
+          "Vous vous engagez à ne pas utiliser le Service pour créer, téléverser ou diffuser des contenus illicites, portant atteinte aux droits d’autrui, nuisibles, trompeurs, haineux, harcelants, relevant de l’exploitation sexuelle ou autrement répréhensibles, à ne pas tenter de contourner les filtres de sécurité et à ne pas utiliser le Service pour nuire à autrui ou enfreindre le droit applicable.",
           "Nous appliquons une politique de tolérance zéro à l’égard des contenus répréhensibles et des comportements abusifs et pouvons suspendre, bloquer ou résilier les comptes qui enfreignent les présentes Conditions ou le droit applicable."
         ]
       },
@@ -1314,7 +1314,7 @@
     "breadcrumbContact": "Contact",
     "badge": "Contact",
     "heroTitle": "Parlons de votre projet d’IA",
-    "heroLead": "Vous évaluez Synaplan pour votre entreprise, avez besoin d’aide pour une installation auto-hébergée ou souhaitez un devis sur site ? Choisissez le canal qui vous convient le mieux. Nous répondons en anglais et en allemand.",
+    "heroLead": "Vous évaluez Synaplan pour votre entreprise, avez besoin d’aide pour une installation auto-hébergée ou souhaitez un devis pour une installation sur site ? Choisissez le canal qui vous convient le mieux. Nous répondons en anglais et en allemand.",
     "responseTime": "Réponse sous un jour ouvré",
     "officeHours": "Lun.–ven., 9 h–17 h (CET)",
     "channelsTitle": "Nous joindre directement",
@@ -1343,7 +1343,7 @@
     "topicOpenSourceTitle": "Bugs et suggestions",
     "topicOpenSourceDesc": "Synaplan est open source. Signalez les problèmes et suivez leur avancement publiquement sur GitHub.",
     "topicOpenSourceCta": "Ouvrir un ticket GitHub",
-    "topicEnterpriseTitle": "Entreprise et sur site",
+    "topicEnterpriseTitle": "Entreprise et installation sur site",
     "topicEnterpriseDesc": "Déploiements auto-hébergés, plugins sur mesure, SLA et contrats de sous-traitance des données.",
     "topicEnterpriseCta": "Demander un devis",
     "topicEnterpriseSubject": "Demande entreprise",
@@ -1384,7 +1384,7 @@
     "jumpReport": "Signaler un contenu",
     "jumpFaq": "Questions fréquentes",
     "jumpBugs": "Bugs et suggestions",
-    "jumpLegal": "Mentions et entreprise",
+    "jumpLegal": "Mentions légales et entreprise",
     "helpTitle": "Obtenir de l’aide",
     "helpLead": "L’e-mail est le moyen le plus rapide de joindre une personne. La documentation et la communauté Discord répondent tout de suite à la plupart des questions d’installation.",
     "emailTitle": "E-mail",
@@ -1456,7 +1456,7 @@
     "bugsBody": "Synaplan est open source. Les bugs et les suggestions se signalent dans l’outil de suivi public sur GitHub, où vous pouvez voir ce qu’ils deviennent. Parcourez d’abord les tickets existants — quelqu’un a peut-être rencontré le même problème.",
     "bugsCta": "Ouvrir un ticket sur GitHub",
     "bugsSecondary": "Parcourir le dépôt",
-    "legalTitle": "Mentions et entreprise",
+    "legalTitle": "Mentions légales et entreprise",
     "legalLead": "Synaplan est exploité par :",
     "legalCompany": "metadist data management GmbH",
     "legalStreet": "Königsallee 82",
@@ -1480,11 +1480,11 @@
     "f1Title": "Tous les modèles, une seule interface",
     "f1Desc": "GPT, Claude, Gemini, Llama et des modèles Ollama locaux — routés automatiquement selon le coût, la latence et vos propres règles. Pas de comptes séparés, pas de copier-coller entre outils.",
     "f2Title": "Base de connaissances et RAG",
-    "f2Desc": "Téléversez manuels, listes de prix, règles et FAQ. L’IA répond à partir de vos documents — pas d’Internet. La recherche sémantique garantit des résultats précis et fidèles à votre marque.",
+    "f2Desc": "Téléversez manuels, listes de prix, règles et FAQ. L’IA répond à partir de vos documents — et non à partir d’Internet. La recherche sémantique garantit des résultats précis et fidèles à votre marque.",
     "f3Title": "Audit et conformité",
     "f3Desc": "Chaque requête est journalisée avec le modèle, le coût et l’utilisateur. Définissez des rôles et des limites d’utilisation par service. Souveraineté totale des données pour les secteurs réglementés — auto-hébergement si nécessaire.",
     "f4Title": "Prêt pour le RGPD, hébergé dans l’UE",
-    "f4Desc": "Hébergement en Europe avec une séparation claire des données. Vos données n’entraînent jamais de modèles externes. Déployez sur vos propres serveurs pour une souveraineté totale des données.",
+    "f4Desc": "Hébergement en Europe avec une séparation claire des données. Vos données ne servent jamais à entraîner des modèles externes. Déployez sur vos propres serveurs pour une souveraineté totale des données.",
     "f5Title": "Maîtrise des coûts",
     "f5Desc": "Fixez des budgets mensuels par équipe, modèle ou cas d’usage. Le routage choisit automatiquement le modèle le moins cher qui répond à vos exigences de qualité — sans facture surprise.",
     "f6Title": "Widget de chat pour vos clients",
@@ -1601,7 +1601,7 @@
     "plugin7Desc": "Le même pipeline RAG pour l’écosystème OpenCloud / ownCloud Infinite Scale (oCIS) — indexation des documents tenant compte des Spaces, avec synchronisation automatique.",
     "plugin7Tag": "Cloud · oCIS",
     "plugin8Name": "Intégration ownCloud.online",
-    "plugin8Desc": "Résumé, traduction, base de connaissances et recherche par chat avec l’IA dans ownCloud.online de BW-Tech — utilisez le nom de marque complet ownCloud.online (et non « ownCloud » seul).",
+    "plugin8Desc": "Résumé, traduction, base de connaissances et recherche par chat avec l’IA dans ownCloud.online de BW-Tech.",
     "plugin8Tag": "Cloud · ownCloud.online",
     "sectionCtaTitle": "Créez votre propre plugin",
     "sectionCtaBody": "Tous les plugins suivent la même architecture ouverte. Forkez un plugin existant ou partez de zéro — l’API et la documentation de Synaplan sont accessibles publiquement.",
@@ -1660,7 +1660,7 @@
     "heroTitle": "Une seule API. Tous les modèles d’IA.",
     "heroLead": "Finie la gestion de cinq API de fournisseurs d’IA différentes. Synaplan dirige les requêtes vers OpenAI, Claude, Gemini, Groq et des modèles Ollama locaux via un point d’accès unique — avec solutions de repli, maîtrise des coûts et observabilité complète.",
     "why1Title": "Flexibilité des modèles",
-    "why1Desc": "Changez de modèle selon le cas d’usage — Groq, rapide, pour le chat, GPT-5.5, puissant, pour le raisonnement, Ollama en local pour les environnements soumis à un RGPD strict.",
+    "why1Desc": "Changez de modèle selon le cas d’usage — Groq, rapide, pour le chat, GPT-5.5, puissant, pour le raisonnement, Ollama en local pour les environnements soumis à une application stricte du RGPD.",
     "why2Title": "Maîtrise des coûts",
     "why2Desc": "Dirigez les requêtes simples vers des modèles moins chers et les complexes vers des modèles plus puissants. Définissez des règles selon le coût, la latence ou les capacités.",
     "why3Title": "Aucune dépendance à un fournisseur",
@@ -1742,9 +1742,9 @@
     "breadcrumbPage": "Intégration MCP",
     "badge": "Model Context Protocol",
     "heroTitle": "Un seul protocole ouvert. Dans les deux sens.",
-    "heroLead": "Synaplan est à la fois serveur MCP et client MCP. Utilisez votre base de connaissances, vos mémoires et tout le pipeline de chat dans Claude, Cursor ou VS Code — et reliez Jira, Confluence, GitHub, Notion ou n8n à votre IA comme sources de données en direct.",
+    "heroLead": "Synaplan est à la fois serveur MCP et client MCP. Utilisez votre base de connaissances, vos souvenirs et tout le pipeline de chat dans Claude, Cursor ou VS Code — et reliez Jira, Confluence, GitHub, Notion ou n8n à votre IA comme sources de données en direct.",
     "why1Title": "Vos connaissances dans chaque outil d’IA",
-    "why1Desc": "Reliez Claude Desktop, Cursor ou VS Code au point d’accès MCP de Synaplan et cherchez dans vos documents, mémoires et chats sans quitter votre éditeur.",
+    "why1Desc": "Reliez Claude Desktop, Cursor ou VS Code au point d’accès MCP de Synaplan et cherchez dans vos documents, souvenirs et chats sans quitter votre éditeur.",
     "why2Title": "Des outils externes comme sources de données",
     "why2Desc": "Ajoutez n’importe quel serveur MCP Streamable HTTP — avec des modèles prêts à l’emploi pour Jira, Confluence, GitHub, Notion et n8n. L’IA intègre tickets, pages et issues en direct dans ses réponses.",
     "why3Title": "Tout le pipeline, pas seulement le chat",
@@ -1949,7 +1949,7 @@
     "p5Name": "CastApp",
     "p5Desc": "Plateforme de talents et de casting. Mise en correspondance des profils et communication assistées par l’IA.",
     "p6Name": "Ocean View Consulting",
-    "p6Desc": "Conseil en informatique et en numérisation. Partenaire d’implémentation de Synaplan pour les grandes entreprises.",
+    "p6Desc": "Conseil en informatique et en transformation numérique. Partenaire d’implémentation de Synaplan pour les grandes entreprises.",
     "integrationsTitle": "Intégrations",
     "int1Title": "OIDC / SSO",
     "int1Desc": "Authentification unique via tout fournisseur d’identité compatible OIDC — Keycloak, Azure AD, Zitadel.",
@@ -1995,7 +1995,7 @@
     "ragLink": "Découvrir Mémoires et RAG",
     "ragHref": "/features/memories",
     "memoriesTitle": "Migrez vos mémoires IA — d’un modèle à l’autre",
-    "memoriesDesc": "ChatGPT garde les mémoires enfermées chez OpenAI. Avec Synaplan, vos préférences, votre ton, votre contexte et l’historique de vos conversations sont structurés et portables. Passez de GPT à Claude ou à un modèle local — vos souvenirs vous suivent. Classez-les, vérifiez ce que l’IA sait et gardez le contrôle du contexte qui façonne chaque réponse.",
+    "memoriesDesc": "ChatGPT garde les souvenirs enfermés chez OpenAI. Avec Synaplan, vos préférences, votre ton, votre contexte et l’historique de vos conversations sont structurés et portables. Passez de GPT à Claude ou à un modèle local — vos souvenirs vous suivent. Classez-les, vérifiez ce que l’IA sait et gardez le contrôle du contexte qui façonne chaque réponse.",
     "memoriesLink": "En savoir plus sur les mémoires IA",
     "memoriesHref": "/features/memories",
     "ctaPrimary": "Voir sur GitHub",
@@ -2019,7 +2019,7 @@
     "inference": "Le processus qui consiste à envoyer un prompt à un modèle d’IA et à recevoir une réponse. Une inférence plus rapide signifie des réponses plus rapides.",
     "embedding": "Une représentation numérique d’un texte qui en capture le sens. Sert à trouver des contenus sémantiquement proches dans une base de connaissances.",
     "vectorDb": "Une base de données optimisée pour stocker et rechercher des embeddings. Permet une recherche de similarité rapide parmi des millions de documents.",
-    "gdpr": "Règlement général sur la protection des données — la loi européenne sur la protection de la vie privée qui régit la collecte, le traitement et la conservation des données personnelles.",
+    "gdpr": "Règlement général sur la protection des données — le règlement européen sur la protection de la vie privée qui régit la collecte, le traitement et la conservation des données personnelles.",
     "sso": "Single Sign-On (authentification unique) — permet aux utilisateurs de se connecter une seule fois pour accéder à plusieurs systèmes. OIDC (OpenID Connect) est le standard le plus courant.",
     "auditLog": "Un enregistrement chronologique de chaque interaction avec l’IA — qui a demandé quoi, quel modèle a répondu, combien de tokens ont été utilisés et quand.",
     "multiModel": "La possibilité d’envoyer des prompts à différents fournisseurs d’IA (OpenAI, Anthropic, Google, Ollama) depuis une seule interface, selon le coût, la vitesse ou vos règles.",
@@ -2091,7 +2091,7 @@
       },
       "deploy": {
         "title": "Installer Synaplan avec Docker ou Kubernetes | Synaplan",
-        "description": "Installez Synaplan avec Docker sur un portable ou un serveur, ou avec Kubernetes si vous avez déjà un cluster. Ou utilisez la version hébergée par nous en Allemagne. Même programme, sans frais de licence.",
+        "description": "Installez Synaplan avec Docker sur un ordinateur portable ou un serveur, ou avec Kubernetes si vous avez déjà un cluster. Ou utilisez la version hébergée par nous en Allemagne. Même programme, sans frais de licence.",
         "keywords": [
           "IA auto-hébergée",
           "IA sur site",
@@ -2356,7 +2356,7 @@
       "heading": "Un seul assistant pour toutes les demandes de vos clients.",
       "engineerHeading": "WhatsApp, Outlook, e-mail et site web — une seule IA pour chaque canal.",
       "text": "Votre assistant s’appuie sur les mêmes documents validés pour répondre aux questions par e-mail, dans le chat de votre site web et dans les messageries.",
-      "engineerText": "Un chatbot IA conforme au RGPD et les mêmes agents sur WhatsApp Business, Outlook, le widget de votre site web, le bureau et l’API. Chaque message rencontre la même base de connaissances RAG et les mêmes règles — d’où qu’il vienne.",
+      "engineerText": "Un chatbot IA conforme au RGPD et les mêmes agents sur WhatsApp Business, Outlook, le widget de votre site web, l’app de bureau et l’API. Chaque message rencontre la même base de connaissances RAG et les mêmes règles — d’où qu’il vienne.",
       "core": "Assistant",
       "channels": [
         {
@@ -2519,7 +2519,7 @@
       },
       "ladder": [
         {
-          "label": "Portable",
+          "label": "PC portable",
           "desc": "Docker sur votre ordinateur. Environ dix minutes."
         },
         {
@@ -2670,7 +2670,7 @@
     },
     "cta": {
       "title": "Prêt à commencer ?",
-      "engineerTitle": "Prêt au lancement ?",
+      "engineerTitle": "Prêt pour le lancement ?",
       "text": "Essayez le chat sans compte. La même réponse à partir de vos propres documents, sur votre site web, par e-mail, sur WhatsApp et Telegram.",
       "engineerText": "Lancez la plateforme d’IA open source en deux minutes, ou hébergez-la sur votre infrastructure avec Docker. Chatbot, agents, RAG — votre infrastructure, vos règles.",
       "marketingPrimary": "Essayer le chat",
@@ -2708,7 +2708,7 @@
       "product": "Produit",
       "deep": "En détail",
       "company": "Entreprise",
-      "legal": "Mentions",
+      "legal": "Informations légales",
       "features": "Toutes les fonctions",
       "solutions": "Solutions",
       "pricing": "Tarifs",
@@ -2774,7 +2774,7 @@
           {
             "id": "SYS-05",
             "name": "Canaux",
-            "desc": "E-mail, WhatsApp, le complément Outlook, le web et le bureau. La même réponse, où que la question arrive.",
+            "desc": "E-mail, WhatsApp, le complément Outlook, le web et l’app de bureau. La même réponse, où que la question arrive.",
             "status": "opérationnel",
             "href": "/connect"
           },
@@ -2902,7 +2902,7 @@
         "tiers": [
           {
             "id": "T-01",
-            "label": "Portable",
+            "label": "PC portable",
             "heading": "Commencez sur votre propre ordinateur.",
             "text": "Installez Docker, puis exécutez une commande. Synaplan s’ouvre dans votre navigateur. Le premier démarrage prend quelques minutes.",
             "facts": [
@@ -3048,7 +3048,7 @@
       "agents": {
         "eyebrow": "ASSISTANTS",
         "title": "Votre assistant rédige la réponse. Vous la validez.",
-        "lead": "Un client demande une échéance de contrat. Votre assistant trouve la clause et rédige un e-mail. Vous vérifiez la source et le brouillon avant l’envoi.",
+        "lead": "Un client vous interroge sur une échéance de contrat. Votre assistant trouve la clause et rédige un e-mail. Vous vérifiez la source et le brouillon avant l’envoi.",
         "preview": "Définissez les instructions de l’assistant et choisissez les outils qu’il peut utiliser.",
         "start": "Ouvrir Synaplan",
         "contact": "Nous parler",
@@ -3196,7 +3196,7 @@
           },
           {
             "name": "Édition",
-            "text": "Une seule. Rien n’est retenu."
+            "text": "Une seule. Rien n’est laissé de côté."
           }
         ],
         "ctaPartner": "Devenir partenaire",
@@ -3298,7 +3298,7 @@
           {
             "id": "03",
             "name": "Site web",
-            "text": "Les mêmes questions sur la livraison et les retours arrivent au service client. Vous placez le widget de chat sur une page de test. Il est mis en ligne après leur accord."
+            "text": "Les mêmes questions sur la livraison et les retours arrivent au service client. Vous placez le widget de chat sur une page de test. Il est mis en ligne après son accord."
           }
         ],
         "modelsNum": "05",

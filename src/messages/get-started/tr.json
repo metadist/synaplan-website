@@ -1,6 +1,6 @@
 {
   "getStarted": {
-    "metaTitle": "Tüm üst modellerle ChatGPT ve Claude alternatifi, başlangıç {fromPrice}",
+    "metaTitle": "Tüm üst düzey modellerle ChatGPT ve Claude alternatifi, başlangıç fiyatı {fromPrice}",
     "metaDescription": "GPT, Claude, Gemini, Mistral ve ABD, Asya ile AB’den açık modeller tek sohbette ve tek API’de. Kullanım liste fiyatı artı {markup}, canlı maliyet sayacı, açık kaynak kod. Koltuklar aylık {fromPrice} başlangıç fiyatıyla.",
     "breadcrumbHome": "Ana sayfa",
     "breadcrumb": "Başlangıç",
@@ -52,7 +52,7 @@
           "text": "Bir ajan okur, araç kullanır ve taslak yazar. Bir e-posta veya değişiklik ancak siz onayladıktan sonra çıkar."
         },
         "code": {
-          "tag": "Sidecar’lar",
+          "tag": "SIDECAR’lar",
           "title": "Kapalı bir kutuda çalışan kod",
           "text": "Python ve Node programları kendi konteynerinde, dosyalarınızın kopyaları üzerinde çalışır. Çalışma bitince konteyner silinir."
         },

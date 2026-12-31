@@ -68,7 +68,7 @@
     "quickPrompt1": "En una frase: ¿qué es RAG en Synaplan?",
     "quickPrompt2": "¿Cómo funciona aquí el enrutamiento multimodelo?",
     "quickPrompt3": "¿Qué debería saber sobre seguridad y RGPD?",
-    "bottomCard1Title": "Conforme al RGPD",
+    "bottomCard1Title": "Preparado para el RGPD",
     "bottomCard1Body": "Alojamiento en Europa con una clara separación de datos. Sus datos siguen siendo suyos, no del modelo.",
     "bottomCard2Title": "Independiente del modelo",
     "bottomCard2Body": "Utilice GPT, Claude, modelos locales y más. Synaplan enruta según el coste, la latencia y sus políticas.",
@@ -315,7 +315,7 @@
     "trustedBy": "Empresas innovadoras confían en nosotros",
     "scrollDown": "Ir a la siguiente sección",
     "tryChatCta": "Pruebe un breve chat de IA en esta página, sin iniciar sesión",
-    "selfHostCta": "Póngalo en marcha en tres minutos",
+    "selfHostCta": "Póngalo en marcha usted mismo en tres minutos",
     "demoDocsCta": "Cómo funciona la demo de Synaplan"
   },
   "channels": {
@@ -344,7 +344,7 @@
     "point2": "Entrada por voz, generación de imágenes y modo oscuro, donde esté.",
     "point3": "Conéctese a synaplan.com o a su propio servidor autoalojado.",
     "imageAlt": "App de Synaplan para Android en Google Play, con capturas del chat, el conocimiento y los canales",
-    "appStoreEyebrow": "Descárgalo en el",
+    "appStoreEyebrow": "Consíguelo en el",
     "appStoreLabel": "App Store",
     "appStoreAria": "Descargar Synaplan en el App Store",
     "playStoreEyebrow": "Disponible en",
@@ -492,7 +492,7 @@
   },
   "memoriesSection": {
     "badge": "Memorias",
-    "title": "Memorias de IA y RAG: estructuradas y realmente útiles",
+    "title": "Memorias de IA y RAG: estructuradas y utilizadas de verdad",
     "subtitle": "Registre preferencias, tono y datos como memorias por categorías. La vista neuronal muestra cómo se conectan con sus categorías para que el modelo pueda redactar respuestas, automatizar el correo y sonar como usted.",
     "bullet1": "Responda más rápido a los correos recurrentes con un contexto que recuerda su tono, sus firmas y sus políticas, sin pegar cada vez las mismas instrucciones.",
     "bullet2": "Base la automatización en lo que usted ha aprobado: las memorias siguen agrupadas por categoría, así que el enrutamiento y RAG siguen siendo explicables para los equipos y el cumplimiento normativo.",
@@ -605,7 +605,7 @@
     "widget": {
       "label": "Alcance",
       "title": "En su sitio web en minutos",
-      "description": "Integre un chatbot <knowledgeBase>basado en su conocimiento</knowledgeBase> en cualquier sitio mediante un fragmento de código o el plugin de WordPress. Multilingüe, adaptable a su marca y conforme al <gdpr>RGPD</gdpr>."
+      "description": "Integre un chatbot <knowledgeBase>basado en su conocimiento</knowledgeBase> en cualquier sitio mediante un fragmento de código o el plugin de WordPress. Multilingüe, adaptable a su marca y preparado para el <gdpr>RGPD</gdpr>."
     },
     "dashboard": {
       "label": "Control",
@@ -764,7 +764,7 @@
       },
       {
         "q": "¿Cumple Synaplan el RGPD?",
-        "a": "Puede utilizar Synaplan en Alemania o en la UE. Con un modelo en su propio servidor, la pregunta no sale de casa."
+        "a": "Puede alojar Synaplan en Alemania o en la UE. Con un modelo en su propio servidor, la pregunta no sale de su empresa."
       },
       {
         "q": "¿Cómo añado el widget de chat a mi sitio web?",
@@ -841,7 +841,7 @@
       "sectionComplianceP1": "Aloje en la UE, defina la conservación de los archivos subidos y cuente con registros aptos para auditorías cuando tenga que explicar qué vio el modelo. Autoaloje Synaplan cuando su equipo de seguridad exija plena soberanía de los datos.",
       "sectionExploreTitle": "Dónde lo utilizan los equipos",
       "sectionExploreLead": "Guías por sector: cómo implantan el widget los oficios, los hoteles y los equipos de servicio sin ahogarse en tickets.",
-      "cardTradesTitle": "Oficios y artesanía",
+      "cardTradesTitle": "Oficios",
       "cardTradesDesc": "Citas, líneas de emergencia y preguntas sobre repuestos, respondidas a partir de sus páginas y PDF reales.",
       "cardHospitalityTitle": "Hoteles y hostelería",
       "cardHospitalityDesc": "Menos carga en recepción: llegadas, aparcamiento, desayuno y consejos locales a partir de su contenido seleccionado.",
@@ -860,7 +860,7 @@
       "bottomCtaLead": "Regístrese con un plan de pago o un código de invitación, o pruébelo por WhatsApp para alinear seguridad y marca.",
       "landingHeroBadge": "IA para su web · Lista para captar leads",
       "landingStatsTitle": "Experiencias rápidas, gobernanza seria",
-      "landingStatsSubtitle": "En línea con nuestros objetivos de SEO técnico: interfaz ágil, mínimos cambios de diseño y tratamiento de datos apto para la UE.",
+      "landingStatsSubtitle": "En línea con nuestros objetivos de SEO técnico: interfaz ágil, mínimos saltos de diseño y tratamiento de datos apto para la UE.",
       "stat1Value": "< 2,5 s",
       "stat1Label": "Objetivo LCP",
       "stat1Desc": "Un widget ligero y páginas principalmente estáticas ayudan a mantener el Largest Contentful Paint en un rango saludable.",
@@ -902,7 +902,7 @@
     "trades": {
       "metaTitle": "Chatbot con IA para oficios — Atención al cliente con IA",
       "metaDescription": "Responda a preguntas sobre citas, precios y emergencias en el sitio web de su negocio con un widget de chat de Synaplan basado en sus páginas y PDF reales.",
-      "breadcrumbCurrent": "Oficios y artesanía",
+      "breadcrumbCurrent": "Oficios",
       "heroTitle": "Menos llamadas perdidas, más tiempo en la obra",
       "heroLead": "Los talleres y los equipos de servicio regionales utilizan el widget de Synaplan para las preguntas repetidas (horarios, zonas de servicio, solicitudes de oferta y fichas técnicas en PDF) sin mantener un bot de FAQ aparte.",
       "section1Title": "Intenciones típicas de los visitantes",
@@ -911,7 +911,7 @@
       "section2Body": "Aunque la oficina esté cerrada, los visitantes se orientan con sus horarios publicados y sus reglas de guardia. Las escalaciones siguen llegando a su equipo: el widget reduce el ruido, no la responsabilidad.",
       "section3Title": "Una página clara para clientes potenciales",
       "section3Body": "Use esta URL cuando quiera explicarlo de forma concisa: titular, demo en vivo y dos llamadas a la acción para que los visitantes entiendan Synaplan de un vistazo sin buscar en una página de inicio genérica.",
-      "landingHeroBadge": "Oficios y artesanía",
+      "landingHeroBadge": "Oficios",
       "landingCtaHint": "Contexto útil para visitantes interesados en «chatbot para fontanero de urgencias», «IA para oficios» o servicios locales: Synaplan explicado en un solo lugar.",
       "demoCaption": "Demo del sector: mensajes con guion para oficios.",
       "painSectionTitle": "¿Le resulta familiar?",
@@ -969,7 +969,7 @@
       "breadcrumbCurrent": "Referencias de clientes",
       "heroTitle": "Desplegado por equipos que necesitan claridad y control",
       "heroLead": "A continuación, formas representativas en que los clientes usan Synaplan. Las citas proceden de nuestros materiales públicos; los despliegues varían según el plan y la configuración.",
-      "introP1": "En todos los sectores aparece el mismo patrón: conectar el conocimiento aprobado, enrutar los modelos de forma centralizada y ofrecer autoservicio a los visitantes sin TI en la sombra.",
+      "introP1": "En los distintos sectores aparece el mismo patrón: conectar el conocimiento aprobado, enrutar los modelos de forma centralizada y ofrecer autoservicio a los visitantes sin TI en la sombra.",
       "introP2": "Use estos casos como referencia para su implantación, desde sitios web de pymes hasta entornos regulados.",
       "megaherzSpotlightBadge": "Destacado",
       "megaherzSiteCaption": "Sitio web completo",
@@ -1005,7 +1005,7 @@
         "bot1": "De lunes a viernes 9:00–18:00 CET, sábado 10:00–14:00, según el rastreo de su página /horario.",
         "user1": "¿Tienen un PDF del producto que pueda descargar?",
         "bot2": "Sí: handbuch.pdf está indexado; si lo desea, puedo resumir las secciones de garantía y seguridad.",
-        "user2": "Necesitamos un alojamiento conforme al RGPD. ¿Qué opciones hay?",
+        "user2": "Necesitamos un alojamiento respetuoso con el RGPD. ¿Qué opciones hay?",
         "bot3": "Synaplan admite alojamiento en la UE, reglas de conservación para los archivos subidos y registros detallados para auditorías. Autoalójelo si sus políticas lo exigen.",
         "user3": "Reserve una llamada de configuración de 15 minutos para nuestro equipo de marketing."
       },
@@ -1016,7 +1016,7 @@
         "placeholder": "Pregunte por citas, piezas o emergencias…",
         "bot0": "Buenos días. Respondo a partir de sus páginas de servicio, listas de precios y reglas de guardia. ¿En qué puedo ayudarle?",
         "user0": "¿Pueden venir mañana por la mañana por una fuga?",
-        "bot1": "Horario de emergencias: lun–sáb 7:00–20:00 según su horario publicado. Puedo ofrecerle el próximo hueco o escalarlo.",
+        "bot1": "Horario de emergencias: lun–sáb 7:00–20:00 según su horario publicado. Puedo ofrecerle el próximo hueco o pasar el caso al equipo.",
         "user1": "¿Tienen en stock la junta XY para el modelo Z?",
         "bot2": "Según su PDF de piezas: disponible para recogida; entrega en 24–48 h dentro de su zona de servicio.",
         "user2": "¿Cuánto cuesta una visita estándar?",
@@ -1087,7 +1087,7 @@
     "s3LogsDuration": "7 días",
     "s4Title": "4. Reservar una demo (Calendly)",
     "s4Body": "En nuestro sitio web le ofrecemos la posibilidad de concertar una demo a través del servicio Calendly. Al utilizar la función de reserva, sus datos (nombre, dirección de correo electrónico, en su caso otros datos que facilite y la cita elegida) se transmiten a Calendly y se tratan allí. Solo se transmiten datos a Calendly cuando usted rellena y envía activamente el formulario de reserva.",
-    "s4Provider": "Calendly, LLC, 271 17th St NW, Ste 1000, Atlanta, GA 30363, USA",
+    "s4Provider": "Calendly, LLC, 271 17th St NW, Ste 1000, Atlanta, GA 30363, EE. UU.",
     "s4Purpose": "Concertación de citas para demostraciones del producto",
     "s4Legal": "Art. 6.1.a) del RGPD (consentimiento mediante el uso activo del formulario de reserva)",
     "s4Transfer": "Calendly trata datos también en servidores situados en EE. UU. Calendly está certificada conforme al EU-U.S. Data Privacy Framework (DPF, Marco de Privacidad de Datos UE-EE. UU.).",
@@ -1109,7 +1109,7 @@
     "s7Title": "7. Google Analytics",
     "s7Body": "Si acepta en el aviso de cookies, cargamos en su navegador Google Analytics 4 (ID de medición G-0D8L6ESEFT) de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Hasta que usted acepte, el script no se carga, no se envía ninguna solicitud a Google y no se instalan cookies de análisis. Google Analytics registra qué páginas se utilizan, junto con el navegador, el dispositivo, la región aproximada y la página de procedencia, para que podamos mejorar el sitio web. No lo utilizamos con fines publicitarios.",
     "s7Measures": "La etiqueta solo se inserta después de que haga clic en «Aceptar». El almacenamiento para publicidad y personalización permanece desactivado, al igual que las señales de Google. Google Analytics 4 no almacena su dirección IP completa. Las cookies que instala (_ga y _ga_…) duran hasta dos años. Su sí o su no se guarda únicamente en este navegador durante 180 días y no es en sí una cookie de seguimiento; después volveremos a preguntarle. Puede retirar su consentimiento desde la configuración de cookies en el pie de página. Con ello se detiene la medición y se eliminan las cookies de análisis ya instaladas.",
-    "s7Legal": "Art. 6.1.a) del RGPD y, para el almacenamiento de información en su dispositivo, § 25, apdo. 1, TDDDG (consentimiento). Puede retirar su consentimiento en cualquier momento a través de la configuración de cookies. Sin consentimiento no se recogen datos de análisis.",
+    "s7Legal": "Art. 6.1.a) del RGPD y, para el almacenamiento de información en su dispositivo, el § 25, apdo. 1, de la ley alemana TDDDG (consentimiento). Puede retirar su consentimiento en cualquier momento a través de la configuración de cookies. Sin consentimiento no se recogen datos de análisis.",
     "s7Transfer": "Google LLC, en EE. UU., también puede tratar estos datos. Las transferencias se basan en las cláusulas contractuales tipo de la Comisión Europea y, cuando proceda, en el EU-U.S. Data Privacy Framework. Más información: https://policies.google.com/privacy",
     "s8Title": "8. Conservación y supresión de datos",
     "s8Body": "Conservamos los datos personales solo durante el tiempo necesario para la finalidad correspondiente o el que exijan los plazos legales de conservación. Una vez transcurridos los plazos de conservación, sus datos se eliminan automáticamente, salvo que lo impidan obligaciones legales de conservación (p. ej., los plazos fiscales de 6 o 10 años).",
@@ -1167,7 +1167,7 @@
     "s13Body": "Por la presente nos oponemos al uso de los datos de contacto publicados en cumplimiento de la obligación de aviso legal para el envío de publicidad y material informativo no solicitados expresamente. Los operadores del sitio se reservan expresamente el derecho a emprender acciones legales en caso de envío no solicitado de información publicitaria, por ejemplo mediante correos spam.",
     "s14Title": "14. Programa de partners (Dub)",
     "s14Body": "Los partners recomiendan Synaplan con sus propios enlaces y nosotros les pagamos una comisión por las suscripciones que aportan. Estos enlaces apuntan a go.synaplan.com, un servicio de enlaces que Dub gestiona para nosotros. Cuando abre uno de estos enlaces, Dub registra el clic y le redirige a nuestro sitio web con un ID de clic (dub_id) en la dirección. En este sitio web eliminamos el ID de clic de la dirección y lo añadimos únicamente a los enlaces a nuestra plataforma (web.synaplan.com) durante su visita; solo se guarda en una cookie con su consentimiento (sección 3). Si después crea una cuenta en web.synaplan.com, comunicamos a Dub el registro y los pagos de suscripción posteriores de esa cuenta para que se pueda calcular la comisión del partner.",
-    "s14Provider": "Dub Technologies, Inc., 2261 Market Street STE 5906, San Francisco, CA 94114, USA",
+    "s14Provider": "Dub Technologies, Inc., 2261 Market Street STE 5906, San Francisco, CA 94114, EE. UU.",
     "s14Data": "Al abrir un enlace: dirección IP (utilizada para la ubicación aproximada), navegador, dispositivo, página de procedencia y hora. Para una cuenta creada a través del enlace de un partner: el ID de clic, el número de cuenta y la dirección de correo electrónico, así como, por cada factura de suscripción pagada, su número, importe neto y moneda.",
     "s14Purpose": "Atribución de registros y suscripciones al partner que los recomendó y pago de comisiones a los partners",
     "s14Legal": "Art. 6.1.f) del RGPD (nuestro interés legítimo en gestionar un programa de partners y pagar correctamente a los partners); para la cookie, art. 6.1.a) del RGPD (consentimiento)",
@@ -1483,17 +1483,17 @@
     "f2Desc": "Suba manuales, listas de precios, políticas y FAQ. La IA responde a partir de sus documentos, no de internet. La búsqueda semántica mantiene los resultados precisos y fieles a su marca.",
     "f3Title": "Auditoría y cumplimiento",
     "f3Desc": "Cada consulta se registra con modelo, coste y usuario. Defina roles y límites de uso por departamento. Soberanía total de los datos para sectores regulados, con autoalojamiento cuando haga falta.",
-    "f4Title": "Conforme al RGPD, alojado en la UE",
+    "f4Title": "Preparado para el RGPD, alojado en la UE",
     "f4Desc": "Alojamiento en Europa con una clara separación de datos. Sus datos nunca entrenan modelos externos. Despliegue en sus propios servidores para una soberanía total de los datos.",
     "f5Title": "Control de costes",
     "f5Desc": "Defina presupuestos mensuales por equipo, modelo o caso de uso. El enrutamiento elige automáticamente el modelo más económico que cumple sus requisitos de calidad, sin facturas inesperadas.",
     "f6Title": "Widget de chat para clientes",
     "f6Desc": "Ofrezca a los visitantes respuestas inmediatas desde la misma base de conocimiento que usa su equipo. Se integra en cualquier sitio web en minutos, sin una plataforma de bots aparte.",
-    "useCasesTitle": "En uso en todos los sectores",
+    "useCasesTitle": "En uso en distintos sectores",
     "sovereignTitle": "Sector público y soberanía digital",
     "sovereignBody": "Las administraciones públicas y las organizaciones reguladas de la UE y Suiza disponen de una edición propia que da prioridad a la soberanía: alojamiento en UE/CH, open source y datos que nunca salen de su jurisdicción.",
     "sovereignCta": "Descubrir synaplan UE/CH",
-    "trustCta": "Centro de confianza: DPA, garantías, subencargados",
+    "trustCta": "Centro de confianza: contrato de encargo, garantías, subencargados",
     "ctaBannerTitle": "¿Listo para poner orden en sus flujos de trabajo de IA?",
     "ctaBannerBody": "Regístrese con un plan de pago o pida un código de invitación, y conecte hoy mismo su primera fuente de conocimiento.",
     "openSource": "100 % open source",
@@ -1515,7 +1515,7 @@
     "iosDesc": "Descargue Synaplan en el App Store.",
     "androidTitle": "Android",
     "androidDesc": "Descargue Synaplan en Google Play.",
-    "iosBadgeAlt": "Descárgalo en el App Store",
+    "iosBadgeAlt": "Consíguelo en el App Store",
     "androidBadgeAlt": "Disponible en Google Play",
     "iosButton": "Abrir el App Store",
     "androidButton": "Abrir Google Play",
@@ -1578,9 +1578,9 @@
     "heroTitle": "Amplíe Synaplan para sus flujos de trabajo",
     "heroLead": "Los plugins son extensiones open source que llevan las capacidades de IA de Synaplan directamente a las herramientas y procesos que su equipo ya utiliza, desde la bandeja de entrada y los documentos hasta el marketing y su propia plataforma en la nube.",
     "sectionWhatTitle": "¿Qué son los plugins de Synaplan?",
-    "sectionWhatBody": "Cada plugin conecta el núcleo de IA de Synaplan con una herramienta o un caso de uso concretos. Se mantienen como repositorios open source separados en la organización metadist para que su equipo pueda auditarlos, bifurcarlos y adaptarlos. Todos los plugins comparten el mismo enrutamiento de modelos, el pipeline RAG y la arquitectura conforme al RGPD de la plataforma principal.",
+    "sectionWhatBody": "Cada plugin conecta el núcleo de IA de Synaplan con una herramienta o un caso de uso concretos. Se mantienen como repositorios open source separados en la organización metadist para que su equipo pueda auditarlos, bifurcarlos y adaptarlos. Todos los plugins comparten el mismo enrutamiento de modelos, el pipeline RAG y la arquitectura respetuosa con el RGPD de la plataforma principal.",
     "plugin1Name": "Synaads — campañas de marketing con IA",
-    "plugin1Desc": "Convierta un briefing de campaña en landing pages, planes de Google Ads, textos publicitarios y gráficos para redes sociales: conforme al RGPD, multilingüe y exportable en ZIP con un clic.",
+    "plugin1Desc": "Convierta un briefing de campaña en landing pages, planes de Google Ads, textos publicitarios y gráficos para redes sociales: preparados para el RGPD, multilingües y exportables en ZIP con un clic.",
     "plugin1Tag": "Campañas · Google Ads",
     "plugin2Name": "Synaform 4.x — rellenar formularios estándar",
     "plugin2Desc": "Mejor lectura con IA de PDF y documentos para volcarlos en sus plantillas de Word y formularios estándar. Flujos basados en colecciones para onboarding, informes, formularios de admisión y expedientes.",
@@ -1601,7 +1601,7 @@
     "plugin7Desc": "El mismo pipeline RAG para el ecosistema OpenCloud / ownCloud Infinite Scale (oCIS): indexación de documentos compatible con Spaces y sincronización automática.",
     "plugin7Tag": "Nube · oCIS",
     "plugin8Name": "Integración con ownCloud.online",
-    "plugin8Desc": "Resúmenes, traducción, base de conocimiento y chat de investigación con IA dentro de BW-Tech ownCloud.online. Use siempre el nombre de marca completo, ownCloud.online (no solo «ownCloud»).",
+    "plugin8Desc": "Resúmenes, traducción, base de conocimiento y chat de investigación con IA dentro de BW-Tech ownCloud.online.",
     "plugin8Tag": "Nube · ownCloud.online",
     "sectionCtaTitle": "Cree su propio plugin",
     "sectionCtaBody": "Todos los plugins siguen la misma arquitectura abierta. Haga un fork de cualquier plugin existente o empiece desde cero: la API y la documentación de Synaplan son públicas.",
@@ -1685,7 +1685,7 @@
     "ctaSecondary": "Probar por WhatsApp"
   },
   "auditLogsPage": {
-    "metaTitle": "Cumplimiento y registros de auditoría de IA según el RGPD",
+    "metaTitle": "Cumplimiento y auditoría de IA — Preparado para el RGPD",
     "metaDescription": "Cada interacción con la IA, registrada: usuario, modelo, tokens, fecha y hora. Para el RGPD y auditorías empresariales. Autoalojado, sin telemetría de terceros.",
     "breadcrumbHome": "Inicio",
     "breadcrumbFeatures": "Funciones",
@@ -1983,7 +1983,7 @@
     "f1Title": "Enrutamiento multimodelo",
     "f1Desc": "Cambie entre OpenAI, Anthropic, Google, Groq y modelos autoalojados sin modificar su integración. Enrute por coste, latencia o política, automáticamente.",
     "f2Title": "Sus datos, sus reglas",
-    "f2Desc": "Autoalójelo en su propia infraestructura o use el SaaS alojado en la UE. Cada interacción queda registrada con un registro de auditoría completo. Conforme al RGPD desde el diseño.",
+    "f2Desc": "Autoalójelo en su propia infraestructura o use el SaaS alojado en la UE. Cada interacción queda registrada con un registro de auditoría completo. Preparado para el RGPD desde el diseño.",
     "f3Title": "100 % open source",
     "f3Desc": "Licencia Apache 2.0. Examine cada línea de código, contribuya en GitHub o haga un fork. Sin caja negra, sin dependencia de proveedor, sin telemetría oculta.",
     "worksWithTitle": "Funciona con ChatGPT y va más allá",
@@ -2113,7 +2113,7 @@
       },
       "connect": {
         "title": "IA para WhatsApp, Outlook y su sitio web | Synaplan",
-        "description": "IA para WhatsApp, Outlook y su sitio web: la misma respuesta llegue por donde llegue la pregunta. Outlook es un complemento del correo. Los archivos pueden quedarse en OpenCloud, Nextcloud, Dropbox u ownCloud.online.",
+        "description": "IA para WhatsApp, Outlook y su sitio web: la misma respuesta llegue por donde llegue la pregunta. En Outlook es un complemento. Los archivos pueden quedarse en OpenCloud, Nextcloud, Dropbox u ownCloud.online.",
         "keywords": [
           "IA para WhatsApp",
           "IA para Outlook",
@@ -2660,7 +2660,7 @@
         },
         {
           "q": "¿Para qué sectores y tamaños de empresa es adecuado Synaplan?",
-          "a": "Synaplan lo utilizan pymes y grandes empresas de sectores como la hostelería, los oficios y la artesanía, la sanidad y la tecnología. Los operadores de sitios web usan el widget de chat para la atención al cliente, mientras que las organizaciones más grandes emplean toda la plataforma para la gestión interna del conocimiento, el procesamiento de documentos, la integración con WhatsApp y la automatización del correo."
+          "a": "Synaplan lo utilizan pymes y grandes empresas de sectores como la hostelería, los oficios, la sanidad y la tecnología. Los operadores de sitios web usan el widget de chat para la atención al cliente, mientras que las organizaciones más grandes emplean toda la plataforma para la gestión interna del conocimiento, el procesamiento de documentos, la integración con WhatsApp y la automatización del correo."
         },
         {
           "q": "¿En qué lenguajes está escrito?",
@@ -2818,7 +2818,7 @@
           {
             "num": "01",
             "title": "Búsqueda en documentos",
-            "heading": "¿Dónde pone el plazo de entrega?",
+            "heading": "¿Dónde figura el plazo de entrega?",
             "text": "Pregunte en el chat cuánto tarda la entrega. Synaplan busca en la oferta y le muestra el pasaje correspondiente en el PDF para que pueda comprobar la respuesta.",
             "items": [
               {
@@ -3201,7 +3201,7 @@
         ],
         "ctaPartner": "Hágase partner",
         "ctaProject": "Traer un primer proyecto",
-        "mailPartnerSubject": "Conversación sobre partnership con Synaplan",
+        "mailPartnerSubject": "Conversación sobre una colaboración con Synaplan",
         "mailProjectSubject": "Proyecto de cliente con Synaplan",
         "mailQuestionSubject": "Pregunta para Synaplan",
         "mailBody": "Empresa:\nPersona de contacto:\nQué gestionamos ya para nuestros clientes:\nUna tarea típica:\n",
@@ -3235,7 +3235,7 @@
           {
             "id": "Servidor",
             "name": "En servidor propio",
-            "text": "La instancia funciona en las instalaciones del cliente o en las de usted. Con marca compartida: su nombre junto al nuestro."
+            "text": "La instancia funciona en las instalaciones del cliente o en su propia empresa. Con marca compartida: su nombre junto al nuestro."
           }
         ],
         "priceNum": "02",

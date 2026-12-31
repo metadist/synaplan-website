@@ -49,7 +49,7 @@
     "breadcrumb": "Sayfa yolu"
   },
   "tryChat": {
-    "metaTitle": "Synaplan yapay zekâ sohbetini ücretsiz deneyin — girişsiz",
+    "metaTitle": "Synaplan yapay zekâ sohbetini ücretsiz deneyin — giriş gerekmez",
     "metaDescription": "Synaplan’ın yapay zekâsıyla tarayıcınızda sohbet edin — hesap ve kurulum yok. Çok modelli yanıtları, RAG’i ve fazlasını deneyin. Tam çalışma alanı: ücretli plan veya davet kodu.",
     "badge": "Canlı demo",
     "heroEyebrow": "Canlı önizleme",
@@ -123,7 +123,7 @@
     "exploreCard3Body": "Geliştiriciler ve işletim ekipleri için API referansları, kurulum yolları ve entegrasyon kılavuzları.",
     "exploreCtaInternal": "Daha fazla bilgi",
     "exploreCtaDocs": "Belgeleri aç",
-    "trustSectionTitle": "Açıkta geliştirildi",
+    "trustSectionTitle": "Herkese açık geliştirildi",
     "trustSectionBody": "Synaplan %100 açık kaynaktır. Kodu okuyun, katkıda bulunun veya kendi sunucunuzda barındırın — kontrol sizde kalır.",
     "trustStatStars": "GitHub yıldızı",
     "trustStatForks": "Fork",
@@ -365,7 +365,7 @@
     },
     "hr": {
       "name": "İK ajanı",
-      "description": "İşe alıştırma, politika soruları ve şirket içi taleplerle ilgilenir."
+      "description": "İşe alıştırma, şirket kurallarıyla ilgili sorular ve şirket içi taleplerle ilgilenir."
     },
     "knowledge": {
       "name": "Bilgi ajanı",
@@ -415,7 +415,7 @@
       },
       {
         "title": "Teklifi oluşturur",
-        "detail": "Size özel, markanıza uygun bir teklif hazırlar."
+        "detail": "Müşteriye özel, markanıza uygun bir teklif hazırlar."
       },
       {
         "title": "E-postayı gönderir",
@@ -605,7 +605,7 @@
     "widget": {
       "label": "Erişim",
       "title": "Dakikalar içinde web sitenizde yayında",
-      "description": "Kod parçası veya WordPress eklentisiyle her siteye <knowledgeBase>bilgi tabanına dayalı</knowledgeBase> bir sohbet botu yerleştirin. Çok dilli, markanıza uyarlanabilir, <gdpr>GDPR</gdpr> uyumlu."
+      "description": "Kod parçası veya WordPress eklentisiyle her siteye <knowledgeBase>bilgi tabanına dayalı</knowledgeBase> bir sohbet botu yerleştirin. Çok dilli, markanıza uyarlanabilir, <gdpr>GDPR</gdpr>’ye hazır."
     },
     "dashboard": {
       "label": "Kontrol",
@@ -631,7 +631,7 @@
         "description": "Sık sorulan sorulara otomatik yanıtlar; ekibin iş yükü azalır."
       },
       "nationalSecureCloud": {
-        "quote": "Kurumlar, hassas verileri güvenle işlemek için Synaplan kullanıyor.",
+        "quote": "Kamu kurumları, hassas verileri güvenle işlemek için Synaplan kullanıyor.",
         "description": "Harici yapay zekâ hizmetlerinin üzerinde GDPR uyumlu koruma katmanı."
       },
       "plateArt": {
@@ -655,8 +655,8 @@
     "license": "Lisans"
   },
   "pricingPage": {
-    "metaTitle": "Fiyatlar — Ücretsiz açık kaynak, koltuk başlangıcı {fromPrice}",
-    "metaDescription": "Yapay zekâ platformunu kullanmanın üç yolu: kendi sunucunuzda ücretsiz (açık kaynak), yönetilen platformda koltuk (EDU, CORE veya PRO, aylık başlangıç {fromPrice}) veya kurumsal şirket içi kurulum.",
+    "metaTitle": "Fiyatlar — Ücretsiz açık kaynak, koltuk başlangıç fiyatı {fromPrice}",
+    "metaDescription": "Yapay zekâ platformunu kullanmanın üç yolu: kendi sunucunuzda ücretsiz (açık kaynak), yönetilen platformda koltuk (EDU, CORE veya PRO, aylık başlangıç fiyatı {fromPrice}) veya kurumsal şirket içi kurulum.",
     "breadcrumbHome": "Ana sayfa",
     "breadcrumbPricing": "Fiyatlar",
     "heroEyebrow": "Planlar ve fiyatlar",
@@ -695,11 +695,11 @@
     "pathEnterpriseF5": "Uyumluluk ve güvenlik incelemesi",
     "pathEnterpriseCta": "Bize ulaşın",
     "platformSectionTitle": "Platformda üç koltuk",
-    "platformSectionSub": "Her koltuk web.synaplan.com kapısını açar. Koltuklar, kullanabileceğiniz modeller ve içerdikleri kullanım bakımından ayrılır.",
+    "platformSectionSub": "Her koltukla web.synaplan.com’u kullanabilirsiniz. Koltuklar, kullanabileceğiniz modeller ve içerdikleri kullanım bakımından ayrılır.",
     "seatSentence": "Aylık {seatPrices}.",
     "markupSentence": "Modeller ABD doları cinsinden liste fiyatı artı {markup}; bir dolar bir euro sayılır.",
     "reloadAuto": "Bütçeniz kendiliğinden yenilenir, böylece sohbetin ortasında kalmazsınız.",
-    "reloadOneClick": "Bütçeniz azaldığında tek tıkla yükleme yaparsınız.",
+    "reloadOneClick": "Bütçeniz azaldığında tek tıkla bakiye yüklersiniz.",
     "vatNote": "Koltuk fiyatları aylıktır ve KDV dâhildir.",
     "recommended": "Önerilen",
     "seats": {
@@ -710,7 +710,7 @@
       "apiKeys": "API anahtarları",
       "cta": "{seat} seçin",
       "EDU": {
-        "audience": "Öğrenciler, öğrenenler ve hafif günlük kullanım için.",
+        "audience": "Öğrenciler, yeni şeyler öğrenenler ve hafif günlük kullanım için.",
         "models": "Hızlı, uygun fiyatlı modeller"
       },
       "CORE": {
@@ -784,7 +784,7 @@
       },
       {
         "q": "Synaplan eklentileri nedir?",
-        "a": "Asistanı mevcut çalışma biçiminize bağlayan uzantılar; örneğin dosyaları sıralamak veya belgeleri işlemek için."
+        "a": "Asistanı mevcut çalışma biçiminize bağlayan uzantılar; örneğin dosyaları sınıflandırmak veya belgeleri işlemek için."
       },
       {
         "q": "Synaplan hangi sektörler ve şirket büyüklükleri için uygun?",
@@ -820,13 +820,13 @@
     "tryChat": "Giriş yapmadan sohbet",
     "mobileApp": "Mobil uygulama",
     "plugins": "Eklentiler",
-    "sovereign": "Egemen (AB/CH)",
+    "sovereign": "Egemen sürüm (AB/CH)",
     "osbaHint": "Open Source Business Alliance üyesi"
   },
   "chatWidget": {
     "hub": {
       "metaTitle": "Web siteniz için yapay zekâ sohbet widget’ı — GDPR uyumlu",
-      "metaDescription": "Web siteniz için dakikalar içinde yapay zekâ sohbet botu. Kendi içeriğinize dayanır: sayfalar, PDF’ler, SSS. GDPR uyumlu müşteri hizmetleri, aylık başlangıç {fromPrice}.",
+      "metaDescription": "Web siteniz için dakikalar içinde yapay zekâ sohbet botu. Kendi içeriğinize dayanır: sayfalar, PDF’ler, SSS. GDPR uyumlu müşteri hizmetleri, aylık başlangıç fiyatı {fromPrice}.",
       "breadcrumbHome": "Ana sayfa",
       "breadcrumbChatWidget": "Sohbet widget’ı",
       "heroTitle": "Web siteniz için yapay zekâ sohbet botu — kendi içeriğinize dayanır",
@@ -836,7 +836,7 @@
       "sectionEmbedP2": "Ziyaretçiler çalışma saatleri, fiyatlar, indirmeler ve iletişim seçenekleri için anında yardım alır; ekibiniz karmaşık konulara odaklanır.",
       "sectionKnowledgeTitle": "İşinize uyan bilgi",
       "sectionKnowledgeP1": "Herkese açık tarama hedeflerini (ör. /hours, /pricing) özel kaynaklarla birleştirin: PDF el kitapları, Word teklifleri, SSS maddeleri ve kişiselleştirilmiş yanıtlar için CRM veya kendi API’nize bağlayıcılar.",
-      "sectionKnowledgeP2": "Her soru türünün neyi okuyabileceğine siz karar verirsiniz — ana sayfamızdaki etkileşimli akışa benzer şekilde: Ziyaretçi niyetlerini doğru kaynağa eşleyin, içerik değişince güncelleyin.",
+      "sectionKnowledgeP2": "Her soru türünün neyi okuyabileceğine siz karar verirsiniz — ana sayfamızdaki etkileşimli akışa benzer şekilde: Ziyaretçi sorularını doğru kaynağa eşleyin, içerik değişince güncelleyin.",
       "sectionComplianceTitle": "Avrupa’nın beklentilerine göre tasarlandı",
       "sectionComplianceP1": "AB’de barındırın, yüklemeler için saklama süresi belirleyin ve modelin ne gördüğünü açıklamanız gerektiğinde denetime uygun günlüklere güvenin. Güvenlik ekibiniz tam veri egemenliği isterse Synaplan’ı kendi sunucunuzda barındırın.",
       "sectionExploreTitle": "Ekipler nerede kullanıyor",
@@ -858,7 +858,7 @@
       "faq4A": "Yerleştirme kodu ve WordPress eklentisi için belgeleri açın veya BT ve pazarlama ekibinizle birlikte doğrudan WhatsApp üzerinden test edin.",
       "bottomCtaTitle": "Kendi sitenizde denemeye hazır mısınız?",
       "bottomCtaLead": "Ücretli bir planla veya davet koduyla kayıt olun ya da güvenlik ve marka konularını netleştirmek için WhatsApp üzerinden test edin.",
-      "landingHeroBadge": "Site yapay zekâsı · Lead’e hazır",
+      "landingHeroBadge": "Site yapay zekâsı · Müşteri talebi toplamaya hazır",
       "landingStatsTitle": "Hızlı deneyim, ciddi yönetişim",
       "landingStatsSubtitle": "Teknik SEO hedeflerimizle uyumlu: duyarlı arayüz, en az düzen kayması ve AB’ye uygun veri işleme.",
       "stat1Value": "< 2,5 sn",
@@ -873,7 +873,7 @@
       "stepSectionTitle": "Dört adımda yayında",
       "step1Title": "Kaynakları bağlayın",
       "step1Desc": "Sayfaları taratın, PDF yükleyin veya yapılandırılmış SSS yapıştırın — ekibinizin güvendiği aynı bilgi.",
-      "step2Title": "Niyetleri eşleyin",
+      "step2Title": "Soruları eşleyin",
       "step2Desc": "Ziyaretçi sorularını doğru kaynağa yönlendirin (ana sayfamızdaki akış demosu gibi).",
       "step3Title": "Uyarlayın ve ekleyin",
       "step3Desc": "Markanıza uydurun, kod parçasını veya WordPress eklentisini ekleyin, yayımlayın.",
@@ -888,13 +888,13 @@
       "pain3Desc": "AB’de barındırma, saklama ve günlükler, hukuk ve BT ekiplerinin gerçekten yaptığı görüşmeler için tasarlandı.",
       "benefitSectionTitle": "Ekipler web sitesi için neden Synaplan’ı seçiyor",
       "benefit1Title": "Şirket içi iş akışlarıyla aynı modeller",
-      "benefit1Desc": "“Web sitesi yapay zekâsı” ile “ciddi yapay zekâ” arasında ayrım yok — kuruluşunuz için tek kural yüzeyi.",
+      "benefit1Desc": "“Web sitesi yapay zekâsı” ile “ciddi yapay zekâ” arasında ayrım yok — kuruluşunuz için tek kural seti.",
       "benefit2Title": "Kopyala yapıştırsız çok dillilik",
       "benefit2Desc": "Ziyaretçilere kendi dillerinde hizmet verin, onayladığınız kaynak metne bağlı kalın.",
       "benefit3Title": "Açık kaynak, incelenebilir",
       "benefit3Desc": "Kara kutu yok — güvenlik ekibiniz yayına çıkanı inceleyebilir. Gerektiğinde kendi sunucunuzda barındırın.",
       "docsCtaLabel": "Teknik belgeler ve yerleştirme kılavuzları",
-      "pricingHighlight": "Koltuklar: aylık başlangıç {fromPrice}. Web sitesi widget’ı dâhildir.",
+      "pricingHighlight": "Koltuklar: aylık başlangıç fiyatı {fromPrice}. Web sitesi widget’ı dâhildir.",
       "demoCaption": "Etkileşimli önizleme — canlı veri değil, senaryolu demo.",
       "midCtaTitle": "Deneyin",
       "midCtaLead": "Ücretli bir planla veya davet koduyla kayıt olun ya da WhatsApp üzerinden deneyin — yerleştirmeyi, bilgi kaynaklarınızı ve web sitesi widget’ınızın ayarlarını birlikte ele alırız."
@@ -904,9 +904,9 @@
       "metaDescription": "Gerçek sayfalarınıza ve PDF’lerinize dayanan Synaplan sohbet widget’ıyla işletme sitenizde randevu, fiyat ve acil durum sorularını yanıtlayın.",
       "breadcrumbCurrent": "Zanaat ve esnaf",
       "heroTitle": "Daha az telefon trafiği, işe daha çok zaman",
-      "heroLead": "Usta atölyeleri ve bölgesel servis ekipleri, tekrarlayan soruları — çalışma saatleri, hizmet bölgeleri, teklif talepleri ve PDF teknik belgeler — ayrı bir SSS botuyla uğraşmadan Synaplan widget’ıyla karşılıyor.",
-      "section1Title": "Tipik ziyaretçi niyetleri",
-      "section1Body": "Ne zaman gelebilirsiniz? Bu parça sizde var mı? Acil numaranız nerede? Garanti PDF’inde ne yazıyor? Her niyeti bir tarama yoluna, yüklenen bir belgeye veya kısa bir yapılandırılmış listeye eşleyin — yanıtlar kısa ve somut kalsın.",
+      "heroLead": "Ustalık belgeli işletmeler ve bölgesel servis ekipleri, tekrarlayan soruları — çalışma saatleri, hizmet bölgeleri, teklif talepleri ve PDF teknik belgeler — ayrı bir SSS botuyla uğraşmadan Synaplan widget’ıyla karşılıyor.",
+      "section1Title": "Ziyaretçilerin tipik soruları",
+      "section1Body": "Ne zaman gelebilirsiniz? Bu parça sizde var mı? Acil numaranız nerede? Garanti PDF’inde ne yazıyor? Her soruyu bir tarama yoluna, yüklenen bir belgeye veya kısa bir yapılandırılmış listeye eşleyin — yanıtlar kısa ve somut kalsın.",
       "section2Title": "Mesai dışı ve yoğun saatler",
       "section2Body": "Ofis kapalıyken bile ziyaretçiler, yayımladığınız saatlerden ve nöbet kurallarınızdan yön bulur. Üst birime aktarılan konular yine ekibinize gider — widget gürültüyü azaltır, sorumluluğu değil.",
       "section3Title": "Potansiyel müşteriler için net tek sayfa",
@@ -941,7 +941,7 @@
       "section1Body": "Ziyaretçi sorularını fiyat ve kural sayfalarınıza, PDF broşürlerinize ve mevsime göre değişen konular için özenle hazırlanmış bir SSS listesine yönlendirin. Üyelik veya sadakat verileri için CRM kurallarınızla birlikte bağlayıcıları kullanın.",
       "section2Title": "Diller ve üslup",
       "section2Body": "Widget’ı Synaplan’da marka sesinize uydurun ve uluslararası misafirlere çok dilli modellerle hizmet verin — yine onayladığınız metne dayanarak.",
-      "section3Title": "Misafir niyetleri ve bulunabilirlik için tasarlandı",
+      "section3Title": "Misafir soruları ve bulunabilirlik için tasarlandı",
       "section3Body": "Metinler, misafirlerin olanaklar ve destinasyon hakkında gerçekten sorduğu sorularla uyumludur; yapılandırılmış veriler ve SSS tarzı içerik, arama sonuçlarında görünürlüğü destekler.",
       "landingHeroBadge": "Oteller ve ev sahipleri",
       "landingCtaHint": "“Otel sohbet botu”, misafir mesajlaşması veya destinasyon ve olanak soruları gibi konularla uyumlu — Synaplan tek ve net bir bakışta.",
@@ -986,12 +986,12 @@
       "story2Body": "Sık sorulan sorular uygun olduğunda yapılandırılmış yanıtlarla karşılanıyor; bakım ekibinin üzerindeki baskı azalırken yetkiliye aktarma yolları net kalıyor.",
       "story3Company": "National Secure Cloud",
       "story3Role": "Kamu bulutu",
-      "story3Quote": "Kurumlar, hassas verileri güvenle işlemek için Synaplan kullanıyor.",
+      "story3Quote": "Kamu kurumları, hassas verileri güvenle işlemek için Synaplan kullanıyor.",
       "story3Body": "Harici yapay zekâ hizmetlerinin üzerindeki GDPR odaklı bir katman, ekiplerin modern araçları benimserken uyumluluk beklentilerini karşılamasına yardımcı oluyor.",
       "story4Company": "PlateArt",
       "story4Role": "Ürün ve destek",
       "story4Quote": "Destek ve şirket içi süreçler için zahmetsiz yapay zekâ kullanımı.",
-      "story4Body": "KOBİ’lere uygun devreye alma: Web sitesi ve şirket içi iş akışları, ağır bir BT projesi olmadan ortak yönetişimi paylaşıyor."
+      "story4Body": "KOBİ’lere uygun devreye alma: Web sitesi ve şirket içi iş akışları, ağır bir BT projesi olmadan aynı yönetişimi paylaşıyor."
     },
     "demos": {
       "replay": "Demoyu yeniden oynat",
@@ -1020,7 +1020,7 @@
         "user1": "Z modeli için XY ölçüsünde conta var mı?",
         "bot2": "Parça PDF’inize göre: teslim alınabilir; hizmet bölgenizde 24–48 saat içinde teslimat.",
         "user2": "Standart bir servis ziyareti ne kadar?",
-        "bot3": "Servis çağrısı başlangıç 89 € + malzeme — ayrıntılar /pricing sayfanızla aynıdır; onun dışında asla rakam uydurmam.",
+        "bot3": "Servis çağrısı 89 €’dan başlar, malzeme hariç — ayrıntılar /pricing sayfanızla aynıdır; onun dışında asla rakam uydurmam.",
         "user3": "Bana garanti PDF’inin bağlantısını gönderin."
       },
       "hospitality": {
@@ -1087,7 +1087,7 @@
     "s3LogsDuration": "7 gün",
     "s4Title": "4. Demo randevusu (Calendly)",
     "s4Body": "Web sitemiz, Calendly hizmeti üzerinden demo randevusu alma olanağı sunar. Randevu işlevini kullandığınızda bilgileriniz (ad, e-posta adresi, varsa verdiğiniz diğer bilgiler ve seçilen zaman dilimi) Calendly’ye aktarılır ve orada işlenir. Veriler Calendly’ye ancak randevu formunu etkin olarak doldurup gönderdiğinizde aktarılır.",
-    "s4Provider": "Calendly, LLC, 271 17th St NW, Ste 1000, Atlanta, GA 30363, USA",
+    "s4Provider": "Calendly, LLC, 271 17th St NW, Ste 1000, Atlanta, GA 30363, ABD",
     "s4Purpose": "Ürün tanıtımları için randevu planlama",
     "s4Legal": "GDPR Madde 6(1)(a) (randevu formunun etkin olarak kullanılması yoluyla rıza)",
     "s4Transfer": "Calendly, verileri ABD’deki sunucularda da işler. Calendly, EU-U.S. Data Privacy Framework (DPF) kapsamında sertifikalıdır.",
@@ -1098,7 +1098,7 @@
     "s5Data": "IP adresi, erişim zamanı, erişilen sayfalar, yönlendiren sayfa, tarayıcı bilgileri",
     "s5Legal": "GDPR Madde 6(1)(f) (güvenilir barındırmaya ilişkin meşru menfaat)",
     "s5Dpa": "GDPR Madde 28 uyarınca veri işleme sözleşmesi yapılmıştır",
-    "s6Title": "6. Cloudflare Content Delivery Network (CDN)",
+    "s6Title": "6. Cloudflare Content DELIVERY Network (CDN)",
     "s6Body": "Web sitemizin güvenliğini ve yayın hızını artırmak için Cloudflare’in Content Delivery Network (CDN) hizmetini kullanıyoruz. CDN, içerikleri kullanıcılara optimize edilmiş biçimde ileten, dünya geneline dağılmış bir sunucu ağıdır.",
     "s6Provider": "Cloudflare Germany GmbH, Rosental 7, 80331 Münih, Almanya",
     "s6Data": "IP adresi, zaman damgaları, HTTP istekleri, tarayıcı bilgileri",
@@ -1106,10 +1106,10 @@
     "s6Legal": "GDPR Madde 6(1)(f)",
     "s6Dpa": "GDPR Madde 28 uyarınca veri işleme sözleşmesi",
     "s6Transfer": "Cloudflare, verileri ABD’deki sunucularda da işler. Aktarım, AB Komisyonu’nun Standart Sözleşme Maddeleri’ne ve EU-U.S. Data Privacy Framework’e (DPF) dayanır.",
-    "s7Title": "7. Google Analytics",
+    "s7Title": "7. Google ANALYTICS",
     "s7Body": "Çerez bildiriminde kabul ederseniz, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, İrlanda tarafından sunulan Google Analytics 4’ü (ölçüm kimliği G-0D8L6ESEFT) tarayıcınızda yükleriz. Siz kabul edene kadar betik yüklenmez, Google’a hiçbir istek gönderilmez ve hiçbir analiz çerezi yerleştirilmez. Google Analytics, siteyi geliştirebilmemiz için hangi sayfaların kullanıldığını tarayıcı, cihaz, yaklaşık bölge ve yönlendiren sayfa bilgisiyle birlikte kaydeder. Bunu reklam için kullanmıyoruz.",
     "s7Measures": "Etiket yalnızca “Kabul et” seçeneğine tıkladıktan sonra eklenir. Reklam ve kişiselleştirme amaçlı depolama kapalı kalır, Google sinyalleri de kapalı kalır. Google Analytics 4 tam IP adresinizi saklamaz. Yerleştirdiği çerezler (_ga ve _ga_…) en fazla iki yıl geçerlidir. Evet veya hayır yanıtınız yalnızca bu tarayıcıda 180 gün saklanır ve kendisi bir izleme çerezi değildir; bu sürenin sonunda yeniden sorarız. Rızanızı sayfanın altındaki Çerez ayarları üzerinden geri çekebilirsiniz. Bu işlem, sonraki ölçümü durdurur ve daha önce yerleştirilmiş analiz çerezlerini siler.",
-    "s7Legal": "GDPR Madde 6(1)(a) ve cihazınızda bilgi saklanması bakımından § 25 Abs. 1 TDDDG (rıza). Rızanızı Çerez ayarları üzerinden istediğiniz zaman geri çekebilirsiniz. Rıza olmadan hiçbir analiz verisi toplanmaz.",
+    "s7Legal": "GDPR Madde 6(1)(a) ve cihazınızda bilgi saklanması bakımından Alman TDDDG yasasının § 25(1) hükmü (rıza). Rızanızı Çerez ayarları üzerinden istediğiniz zaman geri çekebilirsiniz. Rıza olmadan hiçbir analiz verisi toplanmaz.",
     "s7Transfer": "ABD’deki Google LLC de bu verileri işleyebilir. Aktarımlar, AB Komisyonu’nun Standart Sözleşme Maddeleri’ne ve uygulanabildiği ölçüde EU-U.S. Data Privacy Framework’e dayanır. Daha fazla bilgi: https://policies.google.com/privacy",
     "s8Title": "8. Verilerin saklanması ve silinmesi",
     "s8Body": "Kişisel verileri yalnızca ilgili amaç için gerekli olduğu veya yasal saklama yükümlülüklerinin gerektirdiği süre boyunca saklarız. Saklama süresi dolduktan sonra, yasal saklama yükümlülükleri (ör. vergi mevzuatındaki 6 veya 10 yıllık saklama süreleri) buna engel olmadıkça verileriniz otomatik olarak silinir.",
@@ -1167,7 +1167,7 @@
     "s13Body": "Künye yükümlülüğü kapsamında yayımlanan iletişim bilgilerinin, açıkça talep edilmemiş reklam ve bilgilendirme materyallerinin gönderilmesi amacıyla kullanılmasına işbu vesileyle itiraz ederiz. Site işletmecileri, istenmeyen e-postalar gibi talep edilmemiş reklam içeriklerinin gönderilmesi hâlinde yasal yollara başvurma hakkını açıkça saklı tutar.",
     "s14Title": "14. İş ortağı programı (Dub)",
     "s14Body": "İş ortakları Synaplan’ı kendi bağlantılarıyla tavsiye eder, biz de getirdikleri abonelikler için onlara komisyon öderiz. Bu bağlantılar, Dub’ın bizim için işlettiği bir bağlantı hizmeti olan go.synaplan.com adresine yönlendirir. Böyle bir bağlantıyı açtığınızda Dub tıklamayı kaydeder ve sizi adresteki bir tıklama kimliğiyle (dub_id) web sitemize yönlendirir. Bu web sitesinde tıklama kimliğini adresten kaldırır ve ziyaretiniz süresince yalnızca platformumuza (web.synaplan.com) giden bağlantılara ekleriz; bir çerezde ancak rızanızla saklanır (bölüm 3). Ardından web.synaplan.com üzerinde bir hesap oluşturursanız, iş ortağının komisyonu hesaplanabilsin diye kaydı ve bu hesabın sonraki abonelik ödemelerini Dub’a bildiririz.",
-    "s14Provider": "Dub Technologies, Inc., 2261 Market Street STE 5906, San Francisco, CA 94114, USA",
+    "s14Provider": "Dub Technologies, Inc., 2261 Market Street STE 5906, San Francisco, CA 94114, ABD",
     "s14Data": "Bir bağlantı açıldığında: IP adresi (yaklaşık konum için kullanılır), tarayıcı, cihaz, yönlendiren sayfa ve zaman. İş ortağı bağlantısıyla oluşturulan bir hesap için: tıklama kimliği, hesap numarası ve e-posta adresi ile ödenen her abonelik faturasının numarası, net tutarı ve para birimi.",
     "s14Purpose": "Kayıtların ve aboneliklerin, yönlendiren iş ortağının hesabına yazılması ve iş ortağı komisyonlarının ödenmesi",
     "s14Legal": "GDPR Madde 6(1)(f) (bir iş ortağı programı yürütme ve iş ortaklarına doğru ödeme yapma konusundaki meşru menfaatimiz); çerez için GDPR Madde 6(1)(a) (rıza)",
@@ -1480,7 +1480,7 @@
     "f1Title": "Tüm modeller, tek arayüz",
     "f1Desc": "GPT, Claude, Gemini, Llama ve yerel Ollama modelleri — maliyete, gecikmeye ve kendi kurallarınıza göre otomatik yönlendirilir. Ayrı hesaplar yok, araçlar arasında kopyala yapıştır yok.",
     "f2Title": "Bilgi tabanı ve RAG",
-    "f2Desc": "El kitapları, fiyat listeleri, politikalar ve SSS yükleyin. Yapay zekâ internetten değil, belgelerinizden yanıt verir. Anlamsal arama sonuçları doğru ve markanıza uygun tutar.",
+    "f2Desc": "El kitapları, fiyat listeleri, şirket kuralları ve SSS yükleyin. Yapay zekâ internetten değil, belgelerinizden yanıt verir. Anlamsal arama sonuçları doğru ve markanıza uygun tutar.",
     "f3Title": "Denetim ve uyumluluk",
     "f3Desc": "Her sorgu; model, maliyet ve kullanıcıyla kaydedilir. Departman bazında rol ve kullanım sınırı belirleyin. Regülasyona tabi sektörler için tam veri egemenliği — gerektiğinde kendi sunucunuzda barındırın.",
     "f4Title": "GDPR’ye hazır, AB’de barındırılır",
@@ -1588,9 +1588,9 @@
     "plugin3Name": "Synamail — Outlook eklentisi",
     "plugin3Desc": "Genel kullanıma açık: özetleme, çeviri, yanıt taslağı, yapay zekâ kişi profilleri ve yazma asistanı — Outlook’un içinde, kendi Synaplan sunucunuzdan yanıtlanır.",
     "plugin3Tag": "Outlook · GA",
-    "plugin4Name": "Synasort — yapay zekâ ile belge sıralama",
+    "plugin4Name": "Synasort — yapay zekâ ile belge sınıflandırma",
     "plugin4Desc": "Synasort’a yerel bir klasör gösterin; yapay zekâ her belgeyi doğru kategoriye yerleştirsin, bu sırada tutarları, tarihleri ve tarafları çıkarsın. (Deneysel — yalnızca danışmanlık kapsamında.)",
-    "plugin4Tag": "Sıralama · Deneysel",
+    "plugin4Tag": "Sınıflandırma · Deneysel",
     "plugin5Name": "TTS — Text-to-Speech",
     "plugin5Desc": "Yapay zekâ yanıtlarına doğal bir ses verin. Varsayılan olarak yerel Piper motoru veya ElevenLabs bulut sesleri — hizmet algılandığında Synaplan bunu otomatik açar.",
     "plugin5Tag": "Ses · Audio",
@@ -1601,7 +1601,7 @@
     "plugin7Desc": "OpenCloud / ownCloud Infinite Scale (oCIS) ekosistemi için aynı RAG işlem hattı — Spaces’i tanıyan belge indeksleme ve otomatik eşitleme.",
     "plugin7Tag": "Bulut · oCIS",
     "plugin8Name": "ownCloud.online entegrasyonu",
-    "plugin8Desc": "BW-Tech ownCloud.online içinde yapay zekâ ile özetleme, çeviri, bilgi tabanı ve araştırma sohbeti — marka adını tam olarak ownCloud.online biçiminde kullanın (yalnızca “ownCloud” değil).",
+    "plugin8Desc": "BW-Tech ownCloud.online içinde yapay zekâ ile özetleme, çeviri, bilgi tabanı ve araştırma sohbeti.",
     "plugin8Tag": "Bulut · ownCloud.online",
     "sectionCtaTitle": "Kendi eklentinizi geliştirin",
     "sectionCtaBody": "Tüm eklentiler aynı açık mimariyi izler. Mevcut bir eklentiyi fork’layın veya sıfırdan başlayın — Synaplan API’si ve belgeleri herkese açıktır.",
@@ -1629,7 +1629,7 @@
     "f2Desc": "Her biçimde belge yükleyin — Synaplan içeriği çıkarır, vektöre dönüştürür ve anahtar kelimeye göre değil, anlama göre bulur. MariaDB VECTOR veya Qdrant üzerinde gerçek vektör araması, tamamen kendi sunucunuzda.",
     "f2Href": "/features/memories",
     "f3Title": "Denetim günlükleri ve uyumluluk",
-    "f3Desc": "Her yapay zekâ etkileşimi kaydedilir, ilişkilendirilebilir ve dışa aktarılabilir. GDPR, kurumsal denetimler ve regülasyona tabi sektörler için tasarlandı.",
+    "f3Desc": "Her yapay zekâ etkileşimi kaydedilir, kaynağına kadar izlenebilir ve dışa aktarılabilir. GDPR, kurumsal denetimler ve regülasyona tabi sektörler için tasarlandı.",
     "f3Href": "/features/audit-logs",
     "f4Title": "Yerleştirilebilir sohbet widget’ı",
     "f4Desc": "Tek bir script etiketiyle dakikalar içinde her web sitesine white-label bir yapay zekâ asistanı ekleyin. Sizin modelleriniz ve verilerinizle çalışır.",
@@ -1674,14 +1674,14 @@
     "modelsTitle": "Modeller ve sağlayıcılar",
     "modelsLead": "Burada tek tek model adı saymanın anlamı yok — birkaç haftada bir eskiyorlar. Bunun yerine: Üç büyük ticari sağlayıcıyı ve giderek büyüyen bir uzman sağlayıcı listesini kapsıyor, dilediğiniz modeli Ollama veya NVIDIA Triton ile yerel olarak çalıştırıyor, doğrudan <hf>HuggingFace</hf> bağlantısı sunuyor ve inanılmaz hızlı çıkarım için <groq>Groq</groq> ile iş birliği yapıyoruz. Tam ve güncel katalog API belgelerimizde.",
     "modelsCtaLabel": "Desteklenen tüm modelleri API belgelerinde görün",
-    "model1": "OpenAI · Anthropic · Google — üç büyükler",
+    "model1": "OpenAI · ANTHROPIC · Google — üç büyükler",
     "model2": "Niş ve uzman sağlayıcılar",
     "model3": "Ollama — yerel açık kaynak modeller",
-    "model4": "NVIDIA Triton — kendi GPU’nuzda barındırma",
+    "model4": "NVIDIA TRITON — kendi GPU’nuzda barındırma",
     "model5": "HuggingFace — doğrudan entegrasyon",
     "model6": "Groq — ultra hızlı çıkarım ortağı",
     "ctaTitle": "Dakikalar içinde yapay zekâ modellerini yönlendirmeye başlayın",
-    "ctaPrimary": "GitHub’da görün",
+    "ctaPrimary": "GITHUB’da görün",
     "ctaSecondary": "WhatsApp’tan deneyin"
   },
   "auditLogsPage": {
@@ -1692,11 +1692,11 @@
     "breadcrumbPage": "Denetim ve uyumluluk",
     "badge": "Uyumluluk",
     "heroTitle": "Kanıtlayabileceğiniz yapay zekâ uyumluluğu — her etkileşim kaydedilir",
-    "heroLead": "Her istem. Her yanıt. Her model kararı — kaydedilir, ilişkilendirilebilir ve dışa aktarılabilir. Synaplan; kurumsal satın alma, GDPR incelemeleri ve regülasyona tabi sektörler için yapay zekâyı denetlenebilir kılar.",
+    "heroLead": "Her istem. Her yanıt. Her model kararı — kaydedilir, kaynağına kadar izlenebilir ve dışa aktarılabilir. Synaplan; kurumsal satın alma, GDPR incelemeleri ve regülasyona tabi sektörler için yapay zekâyı denetlenebilir kılar.",
     "why1Title": "Etkileşimlerin tam kaydı",
     "why1Desc": "Her yapay zekâ etkileşimi için kullanıcı, mesaj, model, token sayısı, gecikme ve sonuç kaydedilir. Kara kutu yok.",
     "why2Title": "GDPR’ye hazır",
-    "why2Desc": "Veriler AB’de kalır, saklama süreleri yapılandırılabilir, kullanıcı verileri talep üzerine dışa aktarılır veya silinir.",
+    "why2Desc": "AB’de veri barındırma, saklama süreleri yapılandırılabilir, kullanıcı verileri talep üzerine dışa aktarılır veya silinir.",
     "why3Title": "Kurumsal denetim için dışa aktarma",
     "why3Desc": "Günlükleri JSON veya CSV olarak dışa aktarın. Kullanıcıya, zaman aralığına, modele veya çalışma alanına göre filtreleyin. SIEM uyumlu.",
     "why4Title": "Rol tabanlı erişim",
@@ -1706,7 +1706,7 @@
     "why6Title": "Kendi sunucunuz = tam kontrol",
     "why6Desc": "Üçüncü taraf telemetrisi yok. Günlükleriniz sunucularınızda kalır. Kimin neye erişebileceği tamamen sizin kontrolünüzde.",
     "ctaTitle": "Uyumluluğu güvenle gösterin",
-    "ctaPrimary": "GitHub’da görün",
+    "ctaPrimary": "GITHUB’da görün",
     "ctaSecondary": "WhatsApp’tan deneyin"
   },
   "memoriesFeaturePage": {
@@ -1731,7 +1731,7 @@
     "why6Title": "Açık kaynak ve kendi sunucunuzda",
     "why6Desc": "Belgeleriniz sunucunuzdan asla çıkmaz — embedding’ler bile Ollama ile yerel çalışabilir. Synaplan, MariaDB ve Qdrant tek bir Docker Compose ile kurulur.",
     "ctaTitle": "Yapay zekânıza gerçek bir bellek verin",
-    "ctaPrimary": "GitHub’da görün",
+    "ctaPrimary": "GITHUB’da görün",
     "ctaSecondary": "WhatsApp’tan deneyin"
   },
   "mcpPage": {
@@ -1753,7 +1753,7 @@
     "why4Desc": "Varsayılan, okumadır. Destek kaydı oluşturmak veya güncellemek için her sunucuda ayrıca açık izin gerekir; yıkıcı işlemler her zaman engellenir.",
     "why5Title": "Konu bazında araç kontrolü",
     "why5Desc": "Hangi yapay zekâ görevlerinin hangi MCP veri kaynaklarını kullanabileceğine tam olarak siz karar verin. Destek asistanınız wiki’yi, geliştirme asistanınız issue listesini görür.",
-    "why6Title": "Tasarımdan güvenli",
+    "why6Title": "Tasarımı gereği güvenli",
     "why6Desc": "Synaplan API anahtarları veya OIDC ile kimlik doğrulayın. Harici sunucuların giriş bilgileri kendi altyapınızda şifreli saklanır.",
     "worksWithTitle": "Uyumlu araçlar",
     "worksWithLead": "Model Context Protocol konuşan her araç Synaplan’a bağlanır — kullanıcılarımızın en sık kurduğu eşleşmeler bunlar.",
@@ -1825,7 +1825,7 @@
     "why6Title": "Belgelerden fazlası",
     "why6Desc": "Aynı işlem hattı görsel, video ve ses de üretir — bağlı takviminize doğrudan giden takvim davetleri (.ics) de.",
     "ctaTitle": "Evrak işini yapay zekânıza bırakın",
-    "ctaPrimary": "GitHub’da görün",
+    "ctaPrimary": "GITHUB’da görün",
     "ctaSecondary": "WhatsApp’tan deneyin"
   },
   "aboutPage": {
@@ -1839,11 +1839,11 @@
     "missionTitle": "Misyonumuz",
     "missionBody": "Şirketlere yapay zekâları üzerinde gerçek kontrol veren açık kaynak platformu geliştiriyoruz — tek sağlayıcıya bağımlılık yok, kara kutu kararlar yok, erişemediğiniz veya denetleyemediğiniz veri yok.",
     "v1Title": "Varsayılan olarak açık kaynak",
-    "v1Desc": "Platformun tamamı herkese açık biçimde denetlenebilir. Gizli telemetri yok, tescilli bağımlılık yok.",
+    "v1Desc": "Platformun tamamı herkese açık biçimde denetlenebilir. Gizli telemetri yok, kapalı yazılıma bağımlılık yok.",
     "v2Title": "Mimari olarak gizlilik",
     "v2Desc": "GDPR uyumluluğu her veri akışına, saklama politikasına ve barındırma seçeneğine baştan yerleştirilmiştir.",
     "v3Title": "Kontrol altında yapay zekâ",
-    "v3Desc": "Her model kararı kaydedilir. Her yanıt ilişkilendirilebilir. Her kurulum sizindir.",
+    "v3Desc": "Her model kararı kaydedilir. Her yanıtın kaynağı izlenebilir. Her kurulum sizindir.",
     "ctaTeam": "Ekiple tanışın",
     "ctaPhilosophy": "Felsefemizi okuyun",
     "ctaPartners": "İş ortaklarımız"
@@ -1918,7 +1918,7 @@
     "heroTitle": "Yapay zekâ insanlara hizmet etmeli — tersi değil",
     "heroLead": "Synaplan’ı, şirketler denetleyemedikleri, kontrol edemedikleri ve güvenemedikleri yapay zekâ araçlarını benimsediği için başlattık. Farklı bir şey geliştirmeye karar verdik.",
     "s1Title": "Neden açık kaynak",
-    "s1Body": "Hassas iş verilerini işleyen yazılım denetlenebilir olmalıdır — yalnızca bizim tarafımızdan değil; sizin, hukuk ekibinizin ve uyum sorumlunuzun tarafından da. Açık kaynak bizim için bir iş modeli değil, güvenin ön koşuludur.",
+    "s1Body": "Hassas iş verilerini işleyen yazılım denetlenebilir olmalıdır — yalnızca biz değil; siz, hukuk ekibiniz ve uyum sorumlunuz da denetleyebilmelidir. Açık kaynak bizim için bir iş modeli değil, güvenin ön koşuludur.",
     "s2Title": "Neden kendi sunucunuzda",
     "s2Body": "Veri egemenliği önemlidir. İster çalışan konuşmaları, ister müşteri soruları, ister şirket içi belgeler olsun — verileriniz koyduğunuz yerde kalmalıdır. Kendi sunucunuzda barındırma, Synaplan’da yalnızca bir seçenek değil, ciddi kurulumlar için önerilen yoldur.",
     "s3Title": "Neden çoklu model",
@@ -2168,7 +2168,7 @@
           "Açık kaynak yapay zekâ",
           "Apache-2.0",
           "Kendi sunucunuzda",
-          "GitHub",
+          "GITHUB",
           "Helm chart’lar",
           "Dijital egemenlik"
         ]
@@ -2198,7 +2198,7 @@
       "menu": "Menüyü aç",
       "close": "Menüyü kapat",
       "launch": "Başlat",
-      "github": "GitHub deposu",
+      "github": "GITHUB deposu",
       "mode": "Mod",
       "marketing": "Pazarlama",
       "engineer": "Mühendis",
@@ -2222,10 +2222,10 @@
         "targetsLabel": "Sistem",
         "targets": {
           "mac": "macOS",
-          "linux": "Linux",
+          "linux": "LINUX",
           "wsl": "WSL",
           "k8s": "K8s",
-          "elestio": "Elest.io"
+          "elestio": "ELEST.IO"
         },
         "k8sBefore": "Helm chart’ları ücretsiz edinin: ",
         "k8sLink": "GitHub",
@@ -2247,7 +2247,7 @@
       "engineerNote": "Apache-2.0 · kendi sunucularınızda veya Almanya’da"
     },
     "plain": {
-      "heading": "Ekipleriniz ne kazanır.",
+      "heading": "Ekiplerinizin kazandıkları.",
       "points": [
         {
           "title": "Dosyalarınızdan çıkan iş",
@@ -2308,8 +2308,8 @@
         {
           "id": "0427",
           "inbound": "outlook/mail",
-          "agent": "procurement-assistant",
-          "knowledge": "/contracts /suppliers",
+          "agent": "satin-alma-asistani",
+          "knowledge": "/sozlesmeler /tedarikciler",
           "model": "llama-local",
           "tools": "erp.search mail.send",
           "node": "de-dus-k8s-03",
@@ -2319,7 +2319,7 @@
           "id": "0428",
           "inbound": "whatsapp/+49…",
           "agent": "support-desk",
-          "knowledge": "/handbook /faq",
+          "knowledge": "/el-kitabi /sss",
           "model": "cloud/gpt",
           "tools": "crm.lookup ticket.create",
           "node": "eu-fra-vm-01",
@@ -2328,8 +2328,8 @@
         {
           "id": "0429",
           "inbound": "web/widget",
-          "agent": "booking-concierge",
-          "knowledge": "/rooms /rates",
+          "agent": "rezervasyon-asistani",
+          "knowledge": "/odalar /fiyatlar",
           "model": "cloud/claude",
           "tools": "calendar.check booking.hold",
           "node": "de-dus-k8s-03",
@@ -2338,8 +2338,8 @@
         {
           "id": "0430",
           "inbound": "api/v1",
-          "agent": "invoice-extractor",
-          "knowledge": "/invoices /vendors",
+          "agent": "fatura-okuyucu",
+          "knowledge": "/faturalar /tedarikciler",
           "model": "mistral-local",
           "tools": "ocr.read erp.post",
           "node": "onprem-rack-02",
@@ -2362,7 +2362,7 @@
         {
           "key": "mail",
           "label": "E-posta",
-          "desc": "Gelen talepleri sıralayın, yanıt taslakları hazırlayın."
+          "desc": "Gelen talepleri sınıflandırın, yanıt taslakları hazırlayın."
         },
         {
           "key": "whatsapp",
@@ -2510,7 +2510,7 @@
       "engineerTitle": "Her yerde çalıştırın",
       "heading": "Docker veya Kubernetes ile kurun.",
       "engineerHeading": "Kendi sunucunuzda yapay zekâ: bugün Docker, yarın Kubernetes.",
-      "text": "Basit yol. Docker, bir dizüstünde veya tek bir sunucuda çalıştırır. Hazır bir kümeniz varsa Kubernetes çalıştırır. Aynı program, lisans ücreti yok. Komut aşağıda.",
+      "text": "Basit yol. Docker, Synaplan’ı bir dizüstünde veya tek bir sunucuda çalıştırır. Hazır bir kümeniz varsa bunu Kubernetes yapar. Aynı program, lisans ücreti yok. Komut aşağıda.",
       "engineerText": "Açık kaynak yapay zekâ platformunun tamamı Docker’a uyarlanmıştır ve Apache-2.0 lisanslıdır. Bir dizüstünde başlayın, şirket içi bir sunucuya geçin, herkese açık Helm chart ile Kubernetes üzerinde ölçekleyin — ya da Almanya’da barındırmayı bize bırakın.",
       "tabs": {
         "compose": "Docker Compose",
@@ -2548,10 +2548,10 @@
     },
     "source": {
       "num": "06",
-      "title": "Kaynak",
+      "title": "Kaynak kodu",
       "heading": "Kaynak kodu herkese açık. Lisansı Apache-2.0.",
       "text": "Platform, Helm chart’lar, masaüstü istemcisi, Outlook eklentisi — Apache-2.0 altında herkese açık depolar. Kendi sunucunuzda barındırın, fork’layın, denetleyin. Verileriniz nereye koyduysanız orada kalır.",
-      "stars": "GitHub yıldızı",
+      "stars": "GITHUB yıldızı",
       "forks": "Fork",
       "license": "Lisans",
       "cta": "Depoyu aç",
@@ -2879,7 +2879,7 @@
               },
               {
                 "label": "Koltuk ve kullanım",
-                "text": "Platform koltukları: aylık başlangıç {fromPrice}. Model kullanımı yanıtın üzerinde ayrıca gösterilir."
+                "text": "Platform koltukları: aylık başlangıç fiyatı {fromPrice}. Model kullanımı yanıtın üzerinde ayrıca gösterilir."
               },
               {
                 "label": "Güncellemeler verilerinizi korur",
@@ -2898,7 +2898,7 @@
       "deploy": {
         "eyebrow": "KURULUM",
         "title": "Docker veya Kubernetes ile kurun.",
-        "lead": "Basit yol. Docker, Synaplan’ı bir dizüstünde veya tek bir sunucuda çalıştırır. Hazır bir kümeniz varsa Kubernetes çalıştırır. Hiçbir şey kurmak istemiyorsanız aynı programı Almanya’da biz barındırırız.",
+        "lead": "Basit yol. Docker, Synaplan’ı bir dizüstünde veya tek bir sunucuda çalıştırır. Hazır bir kümeniz varsa bunu Kubernetes yapar. Hiçbir şey kurmak istemiyorsanız aynı programı Almanya’da biz barındırırız.",
         "tiers": [
           {
             "id": "T-01",
@@ -2930,7 +2930,7 @@
             "text": "Birden fazla sunucu için. Web sitesinin birkaç kopyası, bir veritabanı ve kendi makinelerinizde kalan bir model için yer.",
             "facts": [
               "oci://ghcr.io/metadist/synaplan-charts",
-              "Galera için güvenli geçişler",
+              "Galera için güvenli veritabanı geçişleri",
               "İsteğe bağlı Triton / Ollama GPU düğümleri"
             ]
           },
@@ -2969,7 +2969,7 @@
           "title": "Kurulum kılavuzu baştan sona yazılı.",
           "text": "İlk başlatma, gerçek bir sunucu, Kubernetes ve ek parçalar — hepsi docs.synaplan.com’da.",
           "primary": "Kurulum kılavuzu",
-          "secondary": "GitHub’da Helm chart’lar"
+          "secondary": "GITHUB’da Helm chart’lar"
         },
         "optionsLabel": "Kurulum seçenekleri"
       },
@@ -3000,7 +3000,7 @@
           {
             "id": "CH-04",
             "name": "E-posta",
-            "text": "Gelen iletileri konuya göre sıralayın ve ekibiniz için yanıtlar hazırlayın."
+            "text": "Gelen iletileri konuya göre ayırın ve ekibiniz için yanıtlar hazırlayın."
           },
           {
             "id": "CH-05",
@@ -3173,7 +3173,7 @@
         "cta": {
           "title": "Yıldızlayın. Fork’layın. Çalıştırın.",
           "text": "Depo, ürünün kendisidir. Belgeler kullanım kılavuzudur. Kamu yönetimine yönelik egemen sürüm synaplan.eu’da.",
-          "primary": "GitHub’da aç",
+          "primary": "GITHUB’da aç",
           "secondary": "Egemen sürüm"
         }
       },
@@ -3254,7 +3254,7 @@
           {
             "id": "Üzeri",
             "name": "3,95 €",
-            "text": "150 koltuğun üzerinde, koltuk başına ve yıllık temel fiyat. Fiyat her yıl kararlaştırılır."
+            "text": "150 koltuğun üzerinde, koltuk başına yıllık temel fiyat. Fiyat her yıl kararlaştırılır."
           }
         ],
         "distributorTitle": "Kendi iş ortağı ağı olan bir distribütör müsünüz?",
@@ -3409,7 +3409,7 @@
       "title": "Sinyal bulunamadı",
       "text": "Bu sayfa uçuş planında yok. Bağlantı eski olabilir veya adres yanlış yazılmış olabilir.",
       "parrot": "Her yere baktım. /var/log dizinine bile.",
-      "home": "Mission Control’e dön",
+      "home": "MISSION CONTROL’e dön",
       "docs": "Belgelerde ara"
     },
     "error": {
@@ -3418,7 +3418,7 @@
       "text": "Bunun olmaması gerekiyordu. Mühendisler çağrıldı.",
       "parrot": "Papağana haber verildi.",
       "retry": "Tekrar dene",
-      "home": "Mission Control’e dön"
+      "home": "MISSION CONTROL’e dön"
     }
   },
   "blogPage": {
