@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { prisma } from '@/lib/prisma'
 import { getGithubReleases, formatReleaseDate, releaseExcerpt } from '@/lib/github-releases'
-import { buildBreadcrumbSchema, canonicalUrl, SITE_URL } from '@/lib/jsonld'
-import { OG_IMAGE } from '@/lib/seo'
+import { buildBreadcrumbSchema, canonicalUrl, homeCrumb } from '@/lib/jsonld'
+import { postLocale } from '@/i18n/locales'
+import { blogPath, formatPostDate, postLang } from '@/lib/posts'
+import { OG_IMAGE, postListAlternates } from '@/lib/seo'
 import { LINKS } from '@/lib/constants'
 import { ArrowRight, ExternalLink, Tag } from 'lucide-react'
 import { GithubIcon, DiscordIcon } from '@/components/icons'
@@ -22,17 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t('metaTitle'),
     description: t('metaDescription'),
     alternates: {
-      canonical: canonicalUrl(locale, '/news'),
-      languages: {
-        en: canonicalUrl('en', '/news'),
-        de: canonicalUrl('de', '/news'),
-        'x-default': canonicalUrl('en', '/news'),
-      },
+      canonical: canonicalUrl(postLocale(locale), '/news'),
+      languages: postListAlternates('/news'),
     },
     openGraph: {
       title: t('metaTitle'),
       description: t('metaDescription'),
-      url: canonicalUrl(locale, '/news'),
+      url: canonicalUrl(postLocale(locale), '/news'),
       images: [OG_IMAGE],
     },
     twitter: {
@@ -48,12 +46,12 @@ export default async function NewsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'newsPage' })
-  const isDE = locale === 'de'
-  const blogPrefix = isDE ? '/de/blog' : '/blog'
+  const tBlog = await getTranslations({ locale, namespace: 'blogPage' })
+  const lang = postLang(locale)
 
   const [posts, releases] = await Promise.all([
     prisma.post.findMany({
-      where: { status: 'PUBLISHED', locale },
+      where: { status: 'PUBLISHED', locale: postLocale(locale) },
       orderBy: { publishedAt: 'desc' },
       take: 6,
       select: {
@@ -69,12 +67,12 @@ export default async function NewsPage({ params }: Props) {
     getGithubReleases(3),
   ])
 
-  const newsUrl = canonicalUrl(locale, '/news')
+  const newsUrl = canonicalUrl(postLocale(locale), '/news')
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       buildBreadcrumbSchema([
-        { name: isDE ? 'Startseite' : 'Home', url: SITE_URL },
+        homeCrumb(locale),
         { name: 'News', url: newsUrl },
       ]),
     ],
@@ -95,13 +93,17 @@ export default async function NewsPage({ params }: Props) {
               {t('blogTitle')}
             </h1>
             <Link
-              href="/blog"
+              href={blogPath(locale)}
               className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {t('blogViewAll')}
               <ArrowRight className="size-3.5" />
             </Link>
           </div>
+
+          {lang && posts.length > 0 ? (
+            <p className="mb-6 text-sm font-medium text-muted-foreground">{tBlog('postsInEnglish')}</p>
+          ) : null}
 
           {posts.length === 0 ? (
             <div className="rounded-2xl border border-dashed bg-muted/20 p-16 text-center">
@@ -112,6 +114,7 @@ export default async function NewsPage({ params }: Props) {
               {posts.map((post) => (
                 <article
                   key={post.slug}
+                  lang={lang}
                   className="group flex flex-col rounded-2xl border border-border bg-background transition-all hover:border-brand-300 hover:shadow-md"
                 >
                   {post.coverImage && (
@@ -139,7 +142,7 @@ export default async function NewsPage({ params }: Props) {
                     )}
 
                     <h2 className="mb-2 line-clamp-2 text-lg font-semibold leading-snug transition-colors group-hover:text-brand-600">
-                      <Link href={`${blogPrefix}/${post.slug}`}>
+                      <Link href={blogPath(locale, post.slug)}>
                         {post.title}
                       </Link>
                     </h2>
@@ -153,11 +156,8 @@ export default async function NewsPage({ params }: Props) {
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>{post.author.name}</span>
                       {post.publishedAt && (
-                        <time dateTime={post.publishedAt.toISOString()}>
-                          {new Date(post.publishedAt).toLocaleDateString(
-                            isDE ? 'de-DE' : 'en-GB',
-                            { day: 'numeric', month: 'long', year: 'numeric' },
-                          )}
+                        <time lang={lang ? locale : undefined} dateTime={post.publishedAt.toISOString()}>
+                          {formatPostDate(post.publishedAt, locale)}
                         </time>
                       )}
                     </div>
@@ -200,6 +200,7 @@ export default async function NewsPage({ params }: Props) {
               {releases.map((release) => (
                 <a
                   key={release.id}
+                  lang={locale === 'en' ? undefined : 'en'}
                   href={release.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -224,6 +225,7 @@ export default async function NewsPage({ params }: Props) {
 
                   <div className="mt-4 flex items-center justify-between">
                     <time
+                      lang={locale === 'en' ? undefined : locale}
                       dateTime={release.published_at}
                       className="text-xs text-muted-foreground/70"
                     >

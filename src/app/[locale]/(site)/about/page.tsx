@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SolutionArticleShell } from "@/components/solutions/solution-article-shell";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/jsonld";
+import { buildBreadcrumbSchema, homeCrumb, buildServiceSchema } from "@/lib/jsonld";
 import { ArrowRight, Code2, ShieldCheck, Eye } from "lucide-react";
 
 export const dynamic = "force-static";
@@ -39,7 +39,7 @@ export default async function AboutPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "aboutPage" });
-  const isDE = locale === "de";
+  const tc = await getTranslations({ locale, namespace: "common" });
   const pageUrl = canonicalUrl(locale, PATH);
 
   const jsonLd = {
@@ -52,7 +52,7 @@ export default async function AboutPage({
         locale,
       }),
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
+        homeCrumb(locale),
         { name: t("breadcrumbAbout"), url: pageUrl },
       ]),
       {
@@ -87,7 +87,7 @@ export default async function AboutPage({
       />
       <SolutionArticleShell
         breadcrumbItems={[
-          { label: isDE ? "Startseite" : "Home", href: "/" },
+          { label: tc("home"), href: "/" },
           { label: t("breadcrumbAbout") },
         ]}
       >

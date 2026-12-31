@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PluginsHubPage } from "@/components/solutions/plugins/plugins-hub-page";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildServiceSchema, SITE_URL } from "@/lib/jsonld";
+import { seoTranslator } from "@/lib/seo-copy";
+import { buildBreadcrumbSchema, homeCrumb, buildServiceSchema } from "@/lib/jsonld";
 
 const PATH = "/solutions/plugins";
 
@@ -37,7 +38,7 @@ export default async function PluginsSolutionPage({
 
   const t = await getTranslations({ locale, namespace: "pluginsPage" });
   const pageUrl = canonicalUrl(locale, PATH);
-  const isDE = locale === "de";
+  const seo = seoTranslator(locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -49,9 +50,9 @@ export default async function PluginsSolutionPage({
         locale,
       }),
       buildBreadcrumbSchema([
-        { name: isDE ? "Startseite" : "Home", url: SITE_URL },
-        { name: isDE ? "Lösungen" : "Solutions", url: `${SITE_URL}${isDE ? "/de" : ""}/solutions` },
-        { name: "Plugins", url: pageUrl },
+        homeCrumb(locale),
+        { name: seo("solutions"), url: canonicalUrl(locale, "/solutions") },
+        { name: t("breadcrumbPlugins"), url: pageUrl },
       ]),
     ],
   };

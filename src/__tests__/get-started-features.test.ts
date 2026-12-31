@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "@/i18n/locales";
 import { GET_STARTED_COPY } from "@/lib/get-started-copy";
 import { GET_STARTED_FEATURES as FEATURES } from "@/lib/get-started-features";
 import { LEGACY_REDIRECTS } from "@/lib/legacy-redirects";
@@ -22,8 +23,8 @@ function pageExists(pathname: string): boolean {
 }
 
 describe("the get-started features", () => {
-  it("has a tag, a title and a text for every tile, in English and German", () => {
-    for (const locale of ["en", "de"] as const) {
+  it("has a tag, a title and a text for every tile, in every language", () => {
+    for (const locale of LOCALES) {
       const items = GET_STARTED_COPY[locale].getStarted.features
         .items as Record<string, { tag: string; title: string; text: string }>;
       expect(Object.keys(items).sort(), locale).toEqual(

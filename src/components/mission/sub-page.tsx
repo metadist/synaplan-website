@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Lamp, Reveal, Ruler, SearchTerms, SectionHead } from "./primitives";
 
@@ -7,9 +8,10 @@ export type CtaLink = { label: string; href: string; external?: boolean; newTab?
 
 /** Compact breadcrumb row used on migrated deep-content pages. */
 export function MissionCrumbs({ items }: { items: Crumb[] }) {
+  const t = useTranslations("common");
   if (items.length === 0) return null;
   return (
-    <nav aria-label="Breadcrumb" className="mc-wrap pt-8">
+    <nav aria-label={t("breadcrumb")} className="mc-wrap pt-8">
       <ol className="flex flex-wrap items-center gap-2 text-base">
         {items.map((item, i) => (
           <li key={`${item.label}-${i}`} className="flex items-center gap-2">

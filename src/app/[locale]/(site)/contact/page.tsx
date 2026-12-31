@@ -19,7 +19,8 @@ import { DiscordIcon, GithubIcon, WhatsAppIcon } from "@/components/icons";
 import { OliverUsEmailLink } from "@/components/oliver-us-email";
 import { LINKS } from "@/lib/constants";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
-import { buildBreadcrumbSchema, PUBLISHER, SITE_URL } from "@/lib/jsonld";
+import { localeInfo } from "@/i18n/locales";
+import { buildBreadcrumbSchema, homeCrumb, PUBLISHER, SITE_URL } from "@/lib/jsonld";
 
 export const dynamic = "force-static";
 
@@ -92,7 +93,7 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "contactPage" });
-  const isDE = locale === "de";
+  const tc = await getTranslations({ locale, namespace: "common" });
   const pageUrl = canonicalUrl(locale, PATH);
 
   const jsonLd = {
@@ -104,7 +105,7 @@ export default async function ContactPage({
         url: pageUrl,
         name: t("metaTitle"),
         description: t("metaDescription"),
-        inLanguage: isDE ? "de-DE" : "en-US",
+        inLanguage: localeInfo(locale).tag,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: { "@id": "https://metadist.de/#organization" },
         mainEntity: {
@@ -114,7 +115,7 @@ export default async function ContactPage({
         },
       },
       buildBreadcrumbSchema([
-        { name: t("breadcrumbHome"), url: isDE ? `${SITE_URL}/de` : SITE_URL },
+        homeCrumb(locale),
         { name: t("breadcrumbContact"), url: pageUrl },
       ]),
     ],
@@ -169,7 +170,7 @@ export default async function ContactPage({
         <div className="border-b border-[rgb(196_197_215/0.2)] bg-gradient-to-b from-background to-soft-accent/30">
           <div className="container-narrow section-padding py-14 md:py-20">
             <nav
-              aria-label="Breadcrumb"
+              aria-label={tc("breadcrumb")}
               className="mb-6 flex items-center gap-2 text-sm text-muted-foreground"
             >
               <Link href="/" className="transition-colors hover:text-foreground">

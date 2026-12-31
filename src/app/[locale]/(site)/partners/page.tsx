@@ -3,10 +3,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PartnerSwitch, StepRail } from "@/components/mission/partner-offer";
 import { Lamp, SectionHead } from "@/components/mission/primitives";
 import { LINKS } from "@/lib/constants";
+import { localeInfo } from "@/i18n/locales";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
 
 /**
- * Unlisted partner preview. Reachable at /partners and /de/partners.
+ * Unlisted partner preview. Reachable at /partners in every language.
  * Omitted from navigation, the sitemap, and the search index until the
  * programme is ready to announce.
  */
@@ -42,7 +43,7 @@ export async function generateMetadata({
       url: canonicalUrl(locale, PATH),
       type: "website",
       siteName: "Synaplan",
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: localeInfo(locale).og,
       images: [OG_IMAGE],
     },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },

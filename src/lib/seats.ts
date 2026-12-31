@@ -66,9 +66,13 @@ export const USD_CHECKOUT_LIVE = false;
 
 export type SeatCurrency = "EUR" | "USD";
 
-/** German pages always read euros; English pages read dollars once Checkout bills them. */
+function isEnglish(locale: string): boolean {
+  return locale.startsWith("en");
+}
+
+/** English pages read dollars once Checkout bills them; every other language always reads euros. */
 export function seatCurrency(locale: string, usdLive: boolean = USD_CHECKOUT_LIVE): SeatCurrency {
-  return usdLive && !locale.startsWith("de") ? "USD" : "EUR";
+  return usdLive && isEnglish(locale) ? "USD" : "EUR";
 }
 
 /** The start page of the hosted app with that seat chosen, in the language of the page. */
@@ -86,12 +90,12 @@ const NO_BREAK_SPACE = "\u00a0";
 
 /**
  * An amount in euros the way the language writes it: "€10" in English and
- * "10 €" in German. Written by hand so that the server and the browser
+ * "10 €" in every other language of the site. Written by hand so that the server and the browser
  * always agree on the same characters.
  */
 export function formatEuro(amount: number, locale: string): string {
   const digits = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
-  return locale.startsWith("de") ? `${digits.replace(".", ",")}${NO_BREAK_SPACE}€` : `€${digits}`;
+  return isEnglish(locale) ? `€${digits}` : `${digits.replace(".", ",")}${NO_BREAK_SPACE}€`;
 }
 
 /** An amount in the seat currency of the page: "$30", "€30" or "30 €". */
@@ -104,9 +108,11 @@ export function formatSeatAmount(
   return `$${Number.isInteger(amount) ? String(amount) : amount.toFixed(2)}`;
 }
 
-/** A percentage the way the language writes it: "2.5%" and "2,5 %". */
+/** A percentage the way the language writes it: "2.5%", "2,5 %" and, in Turkish, "%2,5". */
 export function formatPercent(value: number, locale: string): string {
-  return locale.startsWith("de") ? `${String(value).replace(".", ",")}${NO_BREAK_SPACE}%` : `${value}%`;
+  if (isEnglish(locale)) return `${value}%`;
+  const digits = String(value).replace(".", ",");
+  return locale === "tr" ? `%${digits}` : `${digits}${NO_BREAK_SPACE}%`;
 }
 
 /** "EDU €10, CORE €30, PRO €50": one amount of every seat, in seat order. */

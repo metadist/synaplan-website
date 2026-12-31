@@ -1,3 +1,5 @@
+import { LOCALES, localePrefix } from "../i18n/locales";
+
 /** Classic-menu routes whose content now lives on a Mission Control page. */
 export const LEGACY_REDIRECTS = [
   { source: "/features", destination: "/product" },
@@ -9,8 +11,11 @@ export const LEGACY_REDIRECTS = [
 ] as const;
 
 export function nextConfigLegacyRedirects() {
-  return LEGACY_REDIRECTS.flatMap(({ source, destination }) => [
-    { source, destination, permanent: true as const },
-    { source: `/de${source}`, destination: `/de${destination}`, permanent: true as const },
-  ]);
+  return LEGACY_REDIRECTS.flatMap(({ source, destination }) =>
+    LOCALES.map((locale) => ({
+      source: `${localePrefix(locale)}${source}`,
+      destination: `${localePrefix(locale)}${destination}`,
+      permanent: true as const,
+    })),
+  );
 }

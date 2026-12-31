@@ -38,11 +38,13 @@ src/
 │   └── icons.tsx          # Brand SVG icons
 ├── i18n/                 # routing, request, navigation
 ├── lib/                  # utils, constants
-└── messages/             # en.json, de.json
+└── messages/             # en, de, fr, es, tr (+ get-started/, affiliates/, seo/)
 ```
 
 ## i18n
-- Default locale: `en` (no prefix). German: `/de/...`
+- Locales: `en` (default, no prefix), `de`, `fr`, `es`, `tr` (`/de/...`). The list lives in `src/i18n/locales.ts`.
+- A new key goes into all five languages; `src/__tests__/messages.test.ts` fails otherwise.
+- Blog posts exist only in `en` and `de`. The other languages show the English posts, marked as English.
 - Translation keys: `namespace.key` format
 - Use `useTranslations("namespace")` in client, `getTranslations()` in server
 

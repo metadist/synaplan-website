@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSynaplanGithubRepoStats } from "@/lib/github-synaplan-repo";
-import { buildFaqSchema, buildHowToSchema, buildSoftwareAppSchema, SITE_URL } from "@/lib/jsonld";
+import { buildFaqSchema, buildHowToSchema, buildSoftwareAppSchema, canonicalUrl, SITE_URL } from "@/lib/jsonld";
+import { localeInfo } from "@/i18n/locales";
 import { missionMetadata } from "@/lib/mission-seo";
 import {
   BriefingSection,
@@ -31,7 +32,7 @@ export default async function MissionHomePage({ params }: { params: Promise<{ lo
   const faqItems = tf.raw("items") as { q: string; a: string }[];
   const tm = await getTranslations({ locale, namespace: "mission.meta.home" });
 
-  const isDE = locale === "de";
+  const pageUrl = canonicalUrl(locale, "/");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -40,14 +41,14 @@ export default async function MissionHomePage({ params }: { params: Promise<{ lo
       buildHowToSchema(locale),
       {
         "@type": "WebPage",
-        "@id": `${SITE_URL}${isDE ? "/de" : ""}/#webpage`,
-        url: isDE ? `${SITE_URL}/de` : SITE_URL,
+        "@id": `${pageUrl}/#webpage`,
+        url: pageUrl,
         name: tm("title"),
         description: tm("description"),
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#software` },
         publisher: { "@id": "https://metadist.de/#organization" },
-        inLanguage: isDE ? "de-DE" : "en-US",
+        inLanguage: localeInfo(locale).tag,
       },
     ],
   };

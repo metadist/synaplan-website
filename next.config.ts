@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { LOCALES, localePrefix } from "./src/i18n/locales";
 import { nextConfigLegacyRedirects } from "./src/lib/legacy-redirects";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
@@ -160,21 +161,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Trailing-slash normalisation — avoids duplicate content penalties
-      {
-        source: "/de/",
-        destination: "/de",
+      ...LOCALES.map(localePrefix)
+        .filter(Boolean)
+        .map((prefix) => ({ source: `${prefix}/`, destination: prefix, permanent: true })),
+      ...LOCALES.map(localePrefix).map((prefix) => ({
+        source: `${prefix}/classic`,
+        destination: prefix || "/",
         permanent: true,
-      },
-      {
-        source: "/classic",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/de/classic",
-        destination: "/de",
-        permanent: true,
-      },
+      })),
       ...nextConfigLegacyRedirects(),
     ];
   },

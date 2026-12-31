@@ -1,6 +1,7 @@
-import { routing } from "@/i18n/routing";
+import { localeInfo, type PostLocale } from "@/i18n/locales";
 import { canonicalUrl, SITE_URL } from "@/lib/jsonld";
 import { prisma } from "@/lib/prisma";
+import { seoTranslator } from "@/lib/seo-copy";
 
 const FEED_LIMIT = 12;
 
@@ -49,19 +50,14 @@ function mimeFromPath(url: string): string {
 
 /** Self-referencing feed URL for a locale, matching the site's as-needed prefix. */
 function feedSelfUrl(locale: string): string {
-  return locale === routing.defaultLocale
-    ? `${SITE_URL}/feed.xml`
-    : `${SITE_URL}/${locale}/feed.xml`;
+  return canonicalUrl(locale, "/feed.xml");
 }
 
 function buildFeedXml(locale: string, posts: FeedPost[]): string {
-  const isDE = locale === "de";
   const channelTitle = "Synaplan Blog";
-  const channelDescription = isDE
-    ? "Neuigkeiten, Releases und Insights vom Synaplan-Team."
-    : "News, releases and insights from the Synaplan team.";
+  const channelDescription = seoTranslator(locale)("blog.feed");
   const channelLink = canonicalUrl(locale, "/news");
-  const language = isDE ? "de-DE" : "en-US";
+  const language = localeInfo(locale).tag;
   const lastBuild = posts[0]?.publishedAt ?? new Date();
 
   const items = posts
@@ -113,20 +109,17 @@ ${items}
 }
 
 /**
- * Build an RSS 2.0 (WordPress-compatible) feed Response for one locale.
+ * Build an RSS 2.0 (WordPress-compatible) feed Response for one language
+ * posts are written in. The other languages of the site have no feed.
  * Locale is taken from the URL path (`/feed.xml` = default, `/<locale>/feed.xml`),
  * never from a query parameter, so each feed has exactly one canonical URL.
  */
-export async function buildFeedResponse(locale: string): Promise<Response> {
-  const safeLocale = routing.locales.includes(locale as "en" | "de")
-    ? locale
-    : routing.defaultLocale;
-
+export async function buildFeedResponse(locale: PostLocale): Promise<Response> {
   let posts: FeedPost[] = [];
 
   try {
     posts = await prisma.post.findMany({
-      where: { status: "PUBLISHED", locale: safeLocale },
+      where: { status: "PUBLISHED", locale },
       orderBy: { publishedAt: "desc" },
       take: FEED_LIMIT,
       select: {
@@ -144,7 +137,7 @@ export async function buildFeedResponse(locale: string): Promise<Response> {
     // DB unavailable (e.g. CI build without DATABASE_URL) — return an empty but valid feed
   }
 
-  return new Response(buildFeedXml(safeLocale, posts), {
+  return new Response(buildFeedXml(locale, posts), {
     status: 200,
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",

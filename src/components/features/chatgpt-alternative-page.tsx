@@ -7,6 +7,7 @@ import { LINKS } from "@/lib/constants"
 import { GithubIcon } from "@/components/icons"
 import type { SynaplanGithubRepoStats } from "@/lib/github-synaplan-repo"
 import { createPortal } from "react-dom"
+import { localeInfo } from "@/i18n/locales"
 import { Link } from "@/i18n/navigation"
 import { ArrowRight, Brain, FileText, Globe, Lock, RefreshCw, Server, X } from "lucide-react"
 import {
@@ -98,6 +99,7 @@ export function ChatGptAlternativePage({
 }: ChatGptAlternativePageProps) {
   const t = useTranslations("tryChat")
   const tc = useTranslations("chatgptAlt")
+  const tCommon = useTranslations("common")
   const locale = useLocale()
   const [status, setStatus] = useState<DemoStatusPayload | null>(null)
   const [rows, setRows] = useState<ChatRow[]>([])
@@ -188,7 +190,7 @@ export function ChatGptAlternativePage({
     setRows((r) => [...r, { role: "assistant", content: "" }])
     setStreaming(true)
 
-    const langHint = locale !== "en" ? `[Please reply in ${locale === "de" ? "German" : locale}] ` : ""
+    const langHint = locale !== "en" ? `[Please reply in ${localeInfo(locale).englishName}] ` : ""
 
     try {
       const res = await fetch("/api/demo-chat/send", {
@@ -345,7 +347,7 @@ export function ChatGptAlternativePage({
               type="button"
               onClick={() => setIsFullscreen(false)}
               className="flex size-10 items-center justify-center rounded-full bg-white/90 text-[#221823] shadow-lg transition-colors hover:bg-white"
-              aria-label="Close"
+              aria-label={tCommon("close")}
             >
               <X className="size-5" />
             </button>

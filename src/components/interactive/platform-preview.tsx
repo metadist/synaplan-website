@@ -10,6 +10,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { localeInfo } from "@/i18n/locales";
 
 const MODELS = [
   {
@@ -107,7 +108,7 @@ export function PlatformPreview() {
                   <span className="text-[10px] font-medium">{t("requests")}</span>
                 </div>
                 <p className="mt-2 text-xl font-bold tabular-nums tracking-tight text-zinc-900 dark:text-white">
-                  {requestCount.toLocaleString(locale === "de" ? "de-DE" : "en-US")}
+                  {requestCount.toLocaleString(localeInfo(locale).tag)}
                 </p>
               </div>
               <div className="rounded-xl border border-zinc-100 bg-gradient-to-b from-zinc-50/80 to-white p-3 dark:border-zinc-800 dark:from-zinc-800/40 dark:to-zinc-900">

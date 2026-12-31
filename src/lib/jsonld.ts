@@ -8,15 +8,12 @@
  */
 
 import { storeLinksFor } from "@/lib/constants";
+import { localeInfo, LOCALES, LOCALE_INFO } from "@/i18n/locales";
+import { canonicalUrl, SITE_URL } from "@/lib/seo";
+import { seoTranslator } from "@/lib/seo-copy";
 import { SEATS, formatEuro, lowestSeatPrice, type SeatCode } from "@/lib/seats";
 
-export const SITE_URL = "https://www.synaplan.com";
-
-/** Build a canonical URL for a given locale + path. */
-export function canonicalUrl(locale: string, path: string): string {
-  const prefix = locale === "de" ? "/de" : "";
-  return `${SITE_URL}${prefix}${path}`;
-}
+export { canonicalUrl, SITE_URL };
 
 // ─── Shared identity ────────────────────────────────────────────────────────
 
@@ -100,8 +97,8 @@ export function buildWebSiteSchema(locale: string) {
     name: "Synaplan",
     alternateName: "Own the flow",
     slogan: "Own the flow.",
-    url: locale === "de" ? `${SITE_URL}/de` : SITE_URL,
-    inLanguage: locale === "de" ? "de-DE" : "en-US",
+    url: canonicalUrl(locale, "/"),
+    inLanguage: localeInfo(locale).tag,
     publisher: { "@id": "https://metadist.de/#organization" },
     sameAs: [
       "https://github.com/metadist/synaplan",
@@ -116,6 +113,7 @@ export function buildWebSiteSchema(locale: string) {
 /** Schema.org SoftwareApplication — makes Synaplan eligible for app rich results */
 export function buildSoftwareAppSchema(locale: string) {
   const stores = storeLinksFor(locale);
+  const t = seoTranslator(locale);
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -135,11 +133,8 @@ export function buildSoftwareAppSchema(locale: string) {
     applicationSubCategory: "AI Platform",
     operatingSystem: "Web, iOS, Android, self-hosted via Docker",
     softwareVersion: "2.4.1",
-    inLanguage: ["de-DE", "en-US"],
-    description:
-      locale === "de"
-        ? "Own the flow. Offene KI-Plattform: die Dateien bleiben, das Modell wählen Sie, der Preis steht auf der Antwort. DSGVO-konform, selbst gehostet."
-        : "Own the flow. Open AI platform: the files stay put, you choose the model, and the price is on the answer. GDPR-compliant, self-hosted.",
+    inLanguage: LOCALES.map((code) => LOCALE_INFO[code].tag),
+    description: t("software.description"),
     featureList: [
       "Multi-model AI routing (OpenAI, Anthropic, Groq, Gemini, Ollama)",
       "Embeddable chat widget for any website",
@@ -160,13 +155,9 @@ export function buildSoftwareAppSchema(locale: string) {
         name: "Open Source",
         price: "0",
         priceCurrency: "EUR",
-        description: "Self-hosted, free forever",
+        description: t("software.openSource"),
       },
-      ...seatOffers(() =>
-        locale === "de"
-          ? "Sitz auf der gehosteten Plattform, Preis pro Monat"
-          : "Seat on the hosted platform, price per month",
-      ),
+      ...seatOffers(() => t("software.seat")),
     ],
     author: { "@id": "https://metadist.de/#organization" },
     publisher: { "@id": "https://metadist.de/#organization" },
@@ -221,7 +212,7 @@ export function buildServiceSchema({ name, description, url, locale }: ServiceSc
     name,
     description,
     url,
-    inLanguage: locale === "de" ? "de-DE" : "en-US",
+    inLanguage: localeInfo(locale).tag,
     provider: { "@id": "https://metadist.de/#organization" },
     serviceType: "AI Software Service",
     areaServed: ["DE", "AT", "CH", "EU"],
@@ -234,20 +225,16 @@ export function buildServiceSchema({ name, description, url, locale }: ServiceSc
  * seat.
  */
 export function buildChatWidgetServiceSchema(locale: string, pageUrl: string) {
-  const isDE = locale === "de";
+  const t = seoTranslator(locale);
   const fromPrice = formatEuro(lowestSeatPrice(), locale);
   return {
     "@type": "Service",
     "@id": `${pageUrl}#service`,
-    name: isDE ? "KI Chatbot & Chat-Widget für Websites" : "AI Chatbot & Chat Widget for Websites",
-    alternateName: isDE
-      ? ["KI Kundenservice", "Chatbot Website", "DSGVO Chatbot"]
-      : ["AI customer service", "website chatbot", "GDPR chatbot"],
-    description: isDE
-      ? `Einbettbarer KI-Chatbot für Websites. DSGVO-konform, RAG auf Ihren Dokumenten, White-Label-Design, ab ${fromPrice}/Monat.`
-      : `Embeddable AI chatbot for websites. GDPR-compliant, RAG on your documents, white-label design, from ${fromPrice}/month.`,
+    name: t("chatWidget.name"),
+    alternateName: [t("chatWidget.alt1"), t("chatWidget.alt2"), t("chatWidget.alt3")],
+    description: t("chatWidget.description", { fromPrice }),
     url: pageUrl,
-    inLanguage: isDE ? "de-DE" : "en-US",
+    inLanguage: localeInfo(locale).tag,
     provider: { "@id": "https://metadist.de/#organization" },
     serviceType: "AI Chatbot Service",
     areaServed: ["DE", "AT", "CH", "EU"],
@@ -255,26 +242,23 @@ export function buildChatWidgetServiceSchema(locale: string, pageUrl: string) {
       "@type": "Offer",
       price: String(lowestSeatPrice()),
       priceCurrency: "EUR",
-      description: isDE ? "Monatliches Abonnement, jederzeit kündbar" : "Monthly subscription, cancel anytime",
+      description: t("chatWidget.offer"),
     },
   };
 }
 
 /** Schema.org MobileApplication entries — iOS + Android for the /app page */
 export function buildMobileAppSchemas(locale: string): Record<string, unknown>[] {
-  const isDE = locale === "de";
-  const pageUrl = isDE ? `${SITE_URL}/de/app` : `${SITE_URL}/app`;
+  const pageUrl = canonicalUrl(locale, "/app");
   const stores = storeLinksFor(locale);
-  const description = isDE
-    ? "Die Synaplan-App für iPhone und Android. Gleiches Konto, gleiche Chats und Dokumente — unterwegs."
-    : "The Synaplan app for iPhone and Android. Same account, same chats and documents — on the go.";
+  const description = seoTranslator(locale)("app.description");
 
   const shared = {
     "@type": "MobileApplication",
     name: "Synaplan",
     applicationCategory: "BusinessApplication",
     url: pageUrl,
-    inLanguage: isDE ? "de-DE" : "en-US",
+    inLanguage: localeInfo(locale).tag,
     description,
     author: { "@id": "https://metadist.de/#organization" },
     publisher: { "@id": "https://metadist.de/#organization" },
@@ -304,6 +288,11 @@ export function buildMobileAppSchemas(locale: string): Record<string, unknown>[]
   ];
 }
 
+/** Breadcrumb of the homepage in the page's language. */
+export function homeCrumb(locale: string) {
+  return { name: seoTranslator(locale)("home"), url: canonicalUrl(locale, "/") };
+}
+
 /** Schema.org BreadcrumbList */
 export function buildBreadcrumbSchema(
   crumbs: { name: string; url: string }[],
@@ -327,67 +316,22 @@ export function buildBreadcrumbSchema(
  * Eligible for a rich result showing numbered steps directly in Google Search.
  */
 export function buildHowToSchema(locale: string) {
-  const isDE = locale === "de";
+  const t = seoTranslator(locale);
+  const steps = [
+    { name: t("howTo.step1Name"), text: t("howTo.step1Text"), url: "https://web.synaplan.com" },
+    { name: t("howTo.step2Name"), text: t("howTo.step2Text"), url: canonicalUrl(locale, "/features/multi-model") },
+    { name: t("howTo.step3Name"), text: t("howTo.step3Text"), url: canonicalUrl(locale, "/solutions/chat-widget") },
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "@id": `${SITE_URL}${isDE ? "/de" : ""}/#howto`,
-    name: isDE
-      ? "Synaplan einrichten: KI-Chatbot in 3 Schritten"
-      : "Set up Synaplan: AI chatbot in 3 steps",
-    description: isDE
-      ? "So richtest du Synaplan als KI-Plattform oder Chat-Widget für deine Website ein."
-      : "How to set up Synaplan as an AI platform or chat widget for your website.",
+    "@id": `${canonicalUrl(locale, "/")}/#howto`,
+    name: t("howTo.name"),
+    description: t("howTo.description"),
     totalTime: "PT10M",
-    inLanguage: isDE ? "de-DE" : "en-US",
+    inLanguage: localeInfo(locale).tag,
     author: { "@id": "https://metadist.de/#organization" },
-    step: isDE
-      ? [
-          {
-            "@type": "HowToStep",
-            position: 1,
-            name: "Konto erstellen",
-            text: "Registriere dich auf web.synaplan.com mit einem kostenpflichtigen Tarif oder einem Einladungscode, oder lade die Open-Source-Version von GitHub herunter und starte sie per Docker.",
-            url: "https://web.synaplan.com",
-          },
-          {
-            "@type": "HowToStep",
-            position: 2,
-            name: "KI-Modell verbinden",
-            text: "Wähle dein bevorzugtes KI-Modell (OpenAI, Claude, Groq, Gemini oder lokal via Ollama) und verbinde es mit deinem API-Schlüssel.",
-            url: `${SITE_URL}/de/features/multi-model`,
-          },
-          {
-            "@type": "HowToStep",
-            position: 3,
-            name: "Chat-Widget einbinden",
-            text: "Kopiere einen einzeiligen Script-Tag und füge ihn in deine Website ein. Das Widget ist sofort einsatzbereit — kein Coding nötig.",
-            url: `${SITE_URL}/de/solutions/chat-widget`,
-          },
-        ]
-      : [
-          {
-            "@type": "HowToStep",
-            position: 1,
-            name: "Create an account",
-            text: "Sign up at web.synaplan.com with a paid plan or an invitation code, or download the open-source version from GitHub and run it via Docker.",
-            url: "https://web.synaplan.com",
-          },
-          {
-            "@type": "HowToStep",
-            position: 2,
-            name: "Connect an AI model",
-            text: "Choose your preferred AI model (OpenAI, Claude, Groq, Gemini, or local via Ollama) and connect it with your API key.",
-            url: `${SITE_URL}/features/multi-model`,
-          },
-          {
-            "@type": "HowToStep",
-            position: 3,
-            name: "Embed the chat widget",
-            text: "Copy a one-line script tag and paste it into your website. The widget is ready immediately — no coding required.",
-            url: `${SITE_URL}/solutions/chat-widget`,
-          },
-        ],
+    step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, ...step })),
   };
 }
 
@@ -395,20 +339,18 @@ export function buildHowToSchema(locale: string) {
 
 /** Schema.org Blog + CollectionPage — registers /blog as a structured content hub */
 export function buildBlogSchema(locale: string) {
-  const isDE = locale === "de";
-  const url = isDE ? `${SITE_URL}/de/blog` : `${SITE_URL}/blog`;
+  const t = seoTranslator(locale);
+  const url = canonicalUrl(locale, "/blog");
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": ["Blog", "CollectionPage"],
         "@id": `${url}#blog`,
-        name: isDE ? "Synaplan Blog — KI-Insights & Neuigkeiten" : "Synaplan Blog — AI Insights & News",
-        description: isDE
-          ? "Artikel zu KI-Strategie, Multi-Model-Routing, DSGVO-Compliance und mehr vom Synaplan-Team."
-          : "Articles on AI strategy, multi-model routing, GDPR compliance and more from the Synaplan team.",
+        name: t("blog.name"),
+        description: t("blog.description"),
         url,
-        inLanguage: isDE ? "de-DE" : "en-US",
+        inLanguage: localeInfo(locale).tag,
         publisher: { "@id": "https://metadist.de/#organization" },
         author: { "@id": "https://metadist.de/#organization" },
         isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -421,58 +363,17 @@ export function buildBlogSchema(locale: string) {
 
 /** FAQPage for /pricing — enables FAQ rich results on the pricing page */
 export function buildPricingFaqSchema(locale: string) {
-  const isDE = locale === "de";
+  const t = seoTranslator(locale);
   const fromPrice = formatEuro(lowestSeatPrice(), locale);
-  const items = isDE
-    ? [
-        {
-          q: "Ist Synaplan wirklich kostenlos?",
-          a: `Die Open-Source-Version von Synaplan ist komplett kostenlos. Du kannst sie von GitHub herunterladen und auf deiner eigenen Infrastruktur betreiben. Für das verwaltete Chat-Widget auf web.synaplan.com fallen ab ${fromPrice}/Monat Kosten an.`,
-        },
-        {
-          q: "Was kostet das Chat-Widget?",
-          a: `Das Synaplan Chat-Widget für Websites ist ab ${fromPrice}/Monat erhältlich. Der Preis beinhaltet Hosting, Updates und Support. Modellnutzung über das hinaus, was der Sitz enthält, wird extra berechnet. Das Abonnement ist monatlich kündbar.`,
-        },
-        {
-          q: "Gibt es eine kostenlose Testphase?",
-          a: "Die Open-Source-Version kannst du kostenlos selbst hosten. Auf web.synaplan.com registrierst du dich mit einem kostenpflichtigen Tarif. Freunde und Partner können einen Einladungscode anfragen, um die Plattform zu testen.",
-        },
-        {
-          q: "Was kostet die Enterprise-Lösung?",
-          a: "Der Preis für die Enterprise-Installation (On-Premise auf eurer eigenen Infrastruktur) ist individuell und hängt von Unternehmensgröße, Anforderungen und gewünschten Plugins ab. Kontaktiert uns für ein Angebot.",
-        },
-        {
-          q: "Welche Zahlungsmethoden werden akzeptiert?",
-          a: "Für die Platform-Pläne akzeptieren wir Kreditkarte und SEPA-Lastschrift. Enterprise-Kunden können per Rechnung zahlen.",
-        },
-      ]
-    : [
-        {
-          q: "Is Synaplan really free?",
-          a: `The open-source version of Synaplan is completely free. You can download it from GitHub and run it on your own infrastructure. The managed chat widget on web.synaplan.com starts at ${fromPrice}/month.`,
-        },
-        {
-          q: "How much does the chat widget cost?",
-          a: `The Synaplan chat widget for websites starts at ${fromPrice}/month. The price includes hosting, updates and support. Model usage beyond what the seat includes is billed separately. Cancel anytime.`,
-        },
-        {
-          q: "Is there a free trial?",
-          a: "The open-source version is free to self-host. On web.synaplan.com you sign up with a paid plan. Friends and partners can ask for an invitation code to try the platform.",
-        },
-        {
-          q: "How much does the Enterprise solution cost?",
-          a: "The price for an Enterprise installation (on-premise on your own infrastructure) is individual and depends on company size, requirements and desired plugins. Contact us for a quote.",
-        },
-        {
-          q: "What payment methods are accepted?",
-          a: "For platform plans we accept credit card and SEPA direct debit. Enterprise customers can pay by invoice.",
-        },
-      ];
+  const items = ([1, 2, 3, 4, 5] as const).map((n) => ({
+    q: t(`pricing.q${n}`),
+    a: t(`pricing.a${n}`, { fromPrice }),
+  }));
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE_URL}${isDE ? "/de" : ""}/pricing#faq`,
+    "@id": `${canonicalUrl(locale, "/pricing")}#faq`,
     mainEntity: items.map(({ q, a }) => ({
       "@type": "Question",
       name: q,
@@ -496,7 +397,7 @@ type PricingCopy = {
  * Enterprise has no public price, so it is not published as an offer.
  */
 export function buildProductPricingSchema(locale: string, copy: PricingCopy) {
-  const url = locale === "de" ? `${SITE_URL}/de/pricing` : `${SITE_URL}/pricing`;
+  const url = canonicalUrl(locale, "/pricing");
   const offers = [
     { "@type": "Offer", ...copy.openSource, price: "0", priceCurrency: "EUR" },
     ...seatOffers(copy.seatDescription),
@@ -506,10 +407,7 @@ export function buildProductPricingSchema(locale: string, copy: PricingCopy) {
     "@type": "Product",
     "@id": `${SITE_URL}/#product`,
     name: "Synaplan",
-    description:
-      locale === "de"
-        ? "Open-Source-KI-Plattform für Unternehmen — Chat-Widget, RAG, Multi-Model-Routing, DSGVO-konform."
-        : "Open-source AI platform for businesses — chat widget, RAG, multi-model routing, GDPR-compliant.",
+    description: seoTranslator(locale)("pricing.description"),
     url,
     brand: { "@id": "https://metadist.de/#organization" },
     manufacturer: { "@id": "https://metadist.de/#organization" },

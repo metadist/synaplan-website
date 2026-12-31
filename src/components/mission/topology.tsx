@@ -68,9 +68,10 @@ function Diagram({
   onActivate: (key: string) => void;
   className?: string;
 }) {
+  const t = useTranslations("mission.core");
   const { width, height, core, nodes, nodeW, nodeH } = layout;
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={className} aria-label="Synaplan topology">
+    <svg viewBox={`0 0 ${width} ${height}`} className={className} aria-label={t("topologyLabel")}>
       {nodes.map((n, i) => {
         const a = anchor(n, core, nodeW, nodeH);
         const d = edgePath(a, core);

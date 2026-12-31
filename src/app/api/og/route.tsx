@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
+import { seoTranslator } from "@/lib/seo-copy";
 
 export const runtime = "edge";
 
@@ -9,7 +10,6 @@ export async function GET(req: NextRequest) {
   const description = searchParams.get("description") ?? "Own the flow.";
   const locale = searchParams.get("locale") ?? "en";
 
-  const isDE = locale === "de";
   const tagline = "Own the flow.";
 
   return new ImageResponse(
@@ -104,7 +104,7 @@ export async function GET(req: NextRequest) {
 
         {/* Bottom badges */}
         <div style={{ display: "flex", gap: "12px", marginTop: "40px" }}>
-          {["Open Source", "Self-Hosted", isDE ? "DSGVO-konform" : "GDPR-Compliant"].map(
+          {["Open Source", "Self-Hosted", seoTranslator(locale)("ogBadge")].map(
             (badge) => (
               <div
                 key={badge}

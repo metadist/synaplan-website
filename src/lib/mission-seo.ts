@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeInfo } from "@/i18n/locales";
 import { alternateLanguageUrls, canonicalUrl, OG_IMAGE } from "@/lib/seo";
 import { SITE_URL, buildBreadcrumbSchema } from "@/lib/jsonld";
 
@@ -23,7 +24,7 @@ export function missionMetadata(
       url,
       type: "website",
       siteName: "Synaplan",
-      locale: locale === "de" ? "de_DE" : "en_US",
+      locale: localeInfo(locale).og,
       images: [OG_IMAGE],
     },
     twitter: {
@@ -41,9 +42,7 @@ export function missionMetadata(
 
 /** WebPage + BreadcrumbList JSON-LD for a Mission Control sub-page. */
 export function missionPageJsonLd(locale: string, path: string, name: string, description: string) {
-  const isDE = locale === "de";
   const url = canonicalUrl(locale, path);
-  const home = isDE ? `${SITE_URL}/de` : SITE_URL;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -56,10 +55,10 @@ export function missionPageJsonLd(locale: string, path: string, name: string, de
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#software` },
         publisher: { "@id": "https://metadist.de/#organization" },
-        inLanguage: isDE ? "de-DE" : "en-US",
+        inLanguage: localeInfo(locale).tag,
       },
       buildBreadcrumbSchema([
-        { name: "Synaplan", url: home },
+        { name: "Synaplan", url: canonicalUrl(locale, "/") },
         { name, url },
       ]),
     ],
