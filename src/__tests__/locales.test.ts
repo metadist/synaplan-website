@@ -22,6 +22,10 @@ describe("the languages of the site", () => {
     expect(routing.localeCookie).toBe(false);
   });
 
+  it("are named as alternates by each page, not by a header that claims all five everywhere", () => {
+    expect(routing.alternateLinks).toBe(false);
+  });
+
   it("each have a canonical URL, and name each other as alternates", () => {
     expect(canonicalUrl("en", "/")).toBe(SITE);
     expect(canonicalUrl("fr", "/")).toBe(`${SITE}/fr`);

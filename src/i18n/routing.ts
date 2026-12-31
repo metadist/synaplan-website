@@ -12,9 +12,13 @@ export const routing = defineRouting({
   //
   // Together these guarantee that choosing English on a /de page actually
   // lands the visitor on the English page, instead of being silently
-  // re-routed back to German by a leftover cookie or a browser-language sniffer. If you ever feel
-  // tempted to flip these on for "convenience", DON'T — it's the exact bug
-  // we removed.
+  // re-routed back to German by a leftover cookie or a browser-language
+  // sniffer. If you ever feel tempted to flip these on for "convenience",
+  // DON'T — it's the exact bug we removed.
   localeDetection: false,
   localeCookie: false,
+  // Every page names its own hreflang alternates in its metadata. The Link
+  // header of next-intl would claim all five languages for every address,
+  // also for blog posts that exist only in English and German.
+  alternateLinks: false,
 });
